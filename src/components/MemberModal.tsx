@@ -7,13 +7,6 @@ import type { CommitteeMember, CommitteeBio } from "@/lib/committee";
 import type { Locale } from "@/lib/sampleData";
 import { FacebookIcon, LinkedinIcon, XIcon } from "@/components/icons";
 
-const avatarTones = [
-  "from-navy to-navy-dark",
-  "from-red to-navy",
-  "from-green to-navy",
-  "from-navy to-green",
-];
-
 function initials(name: string) {
   return name
     .replace("MD:", "")
@@ -116,55 +109,53 @@ export default function MemberModal({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 transition-opacity duration-200 ${
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-navy-dark/70 p-4 transition-opacity duration-200 ${
         closing ? "opacity-0" : "opacity-100"
       }`}
       onClick={close}
     >
       <div
         ref={panelRef}
-        className="relative grid w-full max-w-4xl gap-8 rounded-2xl bg-white p-6 sm:grid-cols-[220px_1fr] sm:p-10 max-h-[85vh] overflow-y-auto"
+        className="laminate laminate-hero relative grid w-full max-w-4xl gap-8 bg-paper p-6 sm:grid-cols-[220px_1fr] sm:p-10 max-h-[85vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={close}
           aria-label="Close"
-          className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-navy text-white hover:bg-navy-dark transition-colors"
+          className="absolute top-3 right-3 flex h-11 w-11 items-center justify-center rounded-md bg-navy text-2xl text-white transition-colors hover:bg-red"
         >
           ×
         </button>
 
-        <div className="mx-auto w-40 sm:mx-0 sm:w-full">
+        <div className="id-frame mx-auto h-fit w-40 sm:mx-0 sm:w-full">
           {member.photo ? (
-            <div className="relative aspect-3/4 w-full overflow-hidden rounded-2xl bg-navy/8">
-              <Image src={member.photo} alt={member.name} fill sizes="(min-width: 640px) 220px, 160px" className="object-cover" />
+            <div className="relative aspect-3/4 w-full overflow-hidden bg-navy">
+              <Image src={member.photo} alt={member.name} fill sizes="(min-width: 640px) 220px, 160px" className="object-cover object-top" />
             </div>
           ) : (
-            <span
-              className={`flex aspect-3/4 w-full items-center justify-center rounded-2xl bg-linear-to-br ${avatarTones[renderIndex % avatarTones.length]} text-white font-heading font-bold text-4xl`}
-            >
+            <span className="flex aspect-3/4 w-full items-center justify-center bg-navy font-heading text-4xl font-bold text-white">
               {initials(member.name)}
             </span>
           )}
         </div>
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-green">{member.role}</p>
-          <h2 className="mt-2 font-heading text-2xl sm:text-3xl font-bold text-navy leading-snug">
+          <p className="text-sm font-semibold text-red">{member.role}</p>
+          <h2 className="mt-2 font-heading text-3xl font-extrabold text-navy leading-tight">
             {member.name}
           </h2>
-          {member.outlet && <p className="mt-4 text-black/70 leading-relaxed">{member.outlet}</p>}
+          {member.outlet && <p className="mt-4 text-ink/85 leading-relaxed">{member.outlet}</p>}
           {member.extra?.map((e) => (
-            <p key={e} className="mt-2 text-sm text-black/50 leading-relaxed">
+            <p key={e} className="mt-2 text-sm text-ink/75 leading-relaxed">
               {e}
             </p>
           ))}
 
           {bioText && (
-            <div className="mt-5 space-y-4 border-t border-black/8 pt-5">
+            <div className="mt-5 space-y-4 border-t border-navy/15 pt-5">
               {bioText.split("\n\n").map((p, i) => (
-                <p key={i} className="text-sm leading-relaxed text-black/70">
+                <p key={i} className="text-base leading-relaxed text-ink/85">
                   {p}
                 </p>
               ))}
@@ -187,7 +178,7 @@ export default function MemberModal({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={label}
-                      className="flex h-9 w-9 items-center justify-center rounded-full bg-navy/10 text-navy hover:bg-navy hover:text-white transition-colors"
+                      className="flex h-11 w-11 items-center justify-center rounded-md bg-navy/10 text-navy transition-colors hover:bg-navy hover:text-white"
                     >
                       <Icon />
                     </a>
@@ -195,7 +186,7 @@ export default function MemberModal({
                     <span
                       key={key}
                       aria-hidden="true"
-                      className="flex h-9 w-9 items-center justify-center rounded-full bg-navy/5 text-navy/25"
+                      className="flex h-11 w-11 items-center justify-center rounded-md bg-navy/5 text-navy/35"
                     >
                       <Icon />
                     </span>

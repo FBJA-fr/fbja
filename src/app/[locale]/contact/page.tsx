@@ -1,55 +1,52 @@
 import { useTranslations } from "next-intl";
+import PageHead from "@/components/PageHead";
+import Field from "@/components/Field";
 
 export default function ContactPage() {
   const t = useTranslations("nav");
   const tc = useTranslations("contact");
+  const tf = useTranslations("footer");
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-16 grid gap-10 sm:grid-cols-2">
-      <div>
-        <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-navy">
-          {t("contact")}
-        </h1>
-        <div className="mt-6 space-y-4 text-sm text-black/70">
-          <div>
-            <p className="font-semibold text-navy">{tc("addressLabel")}</p>
-            <p>43 Rue des Panoyaux, 75020 Paris</p>
-          </div>
-          <div>
-            <p className="font-semibold text-navy">{tc("emailLabel")}</p>
-            <p>contact.fbja@gmail.com</p>
-          </div>
-          <div>
-            <p className="font-semibold text-navy">{tc("legalLabel")}</p>
-            <p>SIRET : 988 278 289 00018</p>
-            <p>RNA : W751279634</p>
-          </div>
-        </div>
-      </div>
+    <div>
+      <PageHead title={t("contact")} />
 
-      <form className="grid gap-4">
-        <input
-          type="text"
-          placeholder={tc("formName")}
-          className="rounded-lg border border-black/15 px-4 py-2.5 text-sm"
-        />
-        <input
-          type="email"
-          placeholder={tc("formEmail")}
-          className="rounded-lg border border-black/15 px-4 py-2.5 text-sm"
-        />
-        <textarea
-          placeholder={tc("formMessage")}
-          rows={5}
-          className="rounded-lg border border-black/15 px-4 py-2.5 text-sm"
-        />
-        <button
-          type="submit"
-          className="justify-self-start rounded-md bg-navy px-7 py-3 text-sm font-semibold text-white hover:bg-navy-dark transition-colors"
-        >
-          {tc("formSubmit")}
-        </button>
-      </form>
+      <div className="mx-auto grid max-w-6xl gap-5 px-4 pb-16 sm:pb-20 lg:grid-cols-[1fr_1.3fr]">
+        <div className="laminate guilloche-dark overflow-hidden text-white">
+          <span className="bridge-stripe" aria-hidden="true" />
+          <dl className="space-y-6 p-6 sm:p-9">
+            <div>
+              <dt className="text-sm font-semibold text-white/75">{tc("addressLabel")}</dt>
+              <dd className="mt-1 text-lg">{tf("address")}</dd>
+            </div>
+            <div>
+              <dt className="text-sm font-semibold text-white/75">{tc("emailLabel")}</dt>
+              <dd className="mt-1 wrap-break-word font-heading text-2xl font-bold">
+                <a href={`mailto:${tf("email")}`} className="underline decoration-white/40 underline-offset-4 hover:decoration-white">
+                  {tf("email")}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-sm font-semibold text-white/75">{tc("legalLabel")}</dt>
+              <dd className="mt-1 tabular-nums">{tf("siret")}</dd>
+              <dd className="tabular-nums">{tf("rna")}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form className="laminate-flat grid gap-5 p-6 sm:p-9">
+          <Field label={tc("formName")} name="name" required />
+          <Field label={tc("formEmail")} name="email" type="email" required />
+          <Field label={tc("formMessage")} name="message" multiline required />
+          <button
+            type="submit"
+            className="caps min-h-12 justify-self-start rounded-md bg-red px-8 font-heading text-lg font-bold text-white transition-colors hover:bg-navy"
+          >
+            {tc("formSubmit")}
+          </button>
+        </form>
+      </div>
     </div>
   );
 }

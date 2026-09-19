@@ -114,7 +114,26 @@
     "latestPress": "Latest press releases",
     "emailUs": "Email us",
     "visitUs": "Visit us",
-    "legalTitle": "Legal information"
+    "legalTitle": "Legal information",
+    "cardSeat": "Seat",
+    "cardNumber": "Association no.",
+    "cardLanguages": "Languages",
+    "cardLanguagesValue": "বাংলা · Français · English",
+    "committeeLead": "The people behind the card",
+    "viewCommittee": "See the full committee",
+    "pressDeskTitle": "Press desk",
+    "pressDeskBody": "Interview requests, statements, partnership questions. Write to the association.",
+    "joinFaqTitle": "Before you apply",
+    "navMenu": "Menu",
+    "navClose": "Close",
+    "skip": "Skip to content",
+    "roles": {
+      "coordinator": "Coordinator of FBJA",
+      "spokesperson": "Spokesperson of FBJA",
+      "planning": "Planning and Event Management Cell",
+      "member": "Member of FBJA"
+    },
+    "sampleNote": "Sample items shown until real news, events and releases are published."
   },
   "about": {
     "intro": "FBJA brings together French-Bangladeshi journalists in France to defend professionalism, press freedom, and solidarity among peers.",

@@ -1,304 +1,363 @@
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import type { Locale } from "@/lib/sampleData";
-import { newsItems, statements, events, partners, galleryImages, pressItems } from "@/lib/sampleData";
+import { committee, type CommitteeMember } from "@/lib/committee";
+import { newsItems, statements, events, pressItems, partners, type Locale } from "@/lib/sampleData";
 import Reveal from "@/components/Reveal";
 import HomeHero from "@/components/HomeHero";
-import { ArrowRightIcon, PressReleaseIcon } from "@/components/icons";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
+import { ArrowRightIcon } from "@/components/icons";
 
 const partnerLogos: Record<string, string> = {
   RFI: "/images/partner-rfi.svg",
   "France 24": "/images/partner-france24.svg",
   "France Médias Monde": "/images/partner-fmm.svg",
 };
-const eventPhotos = [
-  "/images/hero-press-1.jpg",
-  "/images/hero-press-2.jpg",
-  "/images/news-workshop.jpg",
-  "/images/news-members.jpg",
-  "/images/hero-press-3.jpg",
-  "/images/news-assembly.jpg",
+
+const eventPhotos = ["/images/news-assembly.jpg", "/images/news-workshop.jpg", "/images/news-solidarity.jpg"];
+
+type Program = { title: string; body: string };
+type Faq = { q: string; a: string };
+
+// Cardholders shown on the homepage: six equal cards, no ranking.
+const featuredSlugs = [
+  "mohammad-mahbub-hossain",
+  "mohammad-arif-ullah",
+  "sarder-hasan-yelias-tanim",
+  "momin-bin-mahmud-ansari",
+  "yeashir-arafat",
+  "saiful-islam",
 ];
-const eventTags = ["Workshop", "Conference", "Networking", "Workshop", "Networking", "Assembly"];
-const keyEventPhotos = [
-  "/images/news-assembly.jpg",
-  "/images/news-workshop.jpg",
-  "/images/news-solidarity.jpg",
-  "/images/news-partnership.jpg",
-  "/images/news-members.jpg",
-  "/images/news-pressconf.jpg",
-];
+
+const featured = featuredSlugs
+  .map((slug) => committee.find((m) => m.slug === slug))
+  .filter((m): m is CommitteeMember & { photo: string } => Boolean(m?.photo));
+
+const roleKeys: Record<string, string> = {
+  "Coordinator of FBJA": "coordinator",
+  "Spokesperson of FBJA": "spokesperson",
+  "Member of FBJA": "member",
+};
+
+function roleKey(role: string) {
+  return roleKeys[role] ?? (role.startsWith("Planning and Event") ? "planning" : "member");
+}
+
+function CardHolder({ member, role }: { member: CommitteeMember & { photo: string }; role: string }) {
+  return (
+    <Link href="/about/committee" className="laminate-flat group flex h-full flex-col p-3">
+      <span className="id-frame block">
+        <span className="relative block aspect-3/4 overflow-hidden bg-navy/10">
+          <Image
+            src={member.photo}
+            alt={member.name}
+            fill
+            sizes="(min-width: 1024px) 16vw, (min-width: 640px) 30vw, 46vw"
+            className="object-cover object-top"
+          />
+        </span>
+      </span>
+      <span className="mt-3 flex flex-1 flex-col">
+        <span className="font-heading text-lg font-extrabold leading-tight text-navy group-hover:underline">
+          {member.name}
+        </span>
+        <span className="mt-1 text-sm font-semibold text-red">{role}</span>
+      </span>
+    </Link>
+  );
+}
 
 export default function Home() {
   const t = useTranslations("home");
+  const tAbout = useTranslations("about");
   const tNav = useTranslations("nav");
+  const tf = useTranslations("footer");
   const locale = useLocale() as Locale;
+  const fmt = (d: string) =>
+    new Date(d).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
 
-  const newsFeed = [
-    ...newsItems.map((n) => ({ ...n, href: `/news/${n.slug}` as const })),
-    ...statements.slice(0, 2).map((s) => ({ ...s, href: `/news/statements/${s.slug}` as const })),
-  ];
+  const feed = [
+    ...newsItems.map((n) => ({
+      key: n.slug,
+      href: `/news/${n.slug}` as const,
+      image: n.image,
+      date: n.date,
+      title: n.title[locale],
+    })),
+    ...statements.map((st) => ({
+      key: st.slug,
+      href: `/news/statements/${st.slug}` as const,
+      image: st.image ?? "/images/news-generic-v2.jpg",
+      date: st.date,
+      title: st.title[locale],
+    })),
+  ]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 4);
+
+  const programs = t.raw("programs") as Program[];
+  const faq = t.raw("faq") as Faq[];
 
   return (
     <div>
-      {/* Hero */}
       <HomeHero />
 
-      {/* Forthcoming events */}
-      <section className="border-y border-border bg-cream">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
+      {/* Dispatches: news, events, press releases, partners */}
+      <section className="px-4 pb-16 sm:pb-20">
+        <div className="mx-auto grid max-w-6xl gap-5 lg:grid-cols-3">
+          {/* News: framed thumbnails */}
           <Reveal>
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-red">{tNav("events")}</p>
-                <h2 className="font-heading mt-1.5 text-2xl font-extrabold uppercase text-navy sm:text-3xl">
-                  {t("forthcomingEvents")}
-                </h2>
+            <div className="laminate-flat flex h-full flex-col overflow-hidden">
+              <div className="flex flex-1 flex-col p-6">
+                <h2 className="font-heading text-2xl font-bold sm:text-3xl text-navy">{tNav("news")}</h2>
+                <ul className="mt-3 divide-y divide-navy/15">
+                  {feed.map((n) => (
+                    <li key={n.key}>
+                      <Link href={n.href} className="group flex items-start gap-4 py-4">
+                        <span className="id-frame block w-20 shrink-0">
+                          <span className="relative block aspect-square overflow-hidden bg-navy/10">
+                            <Image src={n.image} alt="" fill sizes="80px" className="object-cover object-top" />
+                          </span>
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-sm font-semibold tabular-nums text-red">{fmt(n.date)}</span>
+                          <span className="mt-1 block font-heading text-xl font-semibold leading-snug text-navy group-hover:underline">
+                            {n.title}
+                          </span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/news"
+                  className="group mt-auto inline-flex min-h-11 items-center gap-1.5 pt-3 font-semibold text-navy underline decoration-navy/30 hover:decoration-navy"
+                >
+                  {t("viewAll")}
+                  <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
               </div>
-              <Link href="/events" className="group hidden items-center gap-1.5 border-b border-transparent text-sm font-semibold text-navy hover:border-navy sm:inline-flex">
-                {t("viewAllEvents")}
-                <ArrowRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            </div>
+          </Reveal>
+
+          {/* Events: photo cards */}
+          <Reveal delay={80}>
+            <div className="flex h-full flex-col">
+              <div className="flex items-end justify-between gap-4 pb-3">
+                <h2 className="font-heading text-2xl font-bold sm:text-3xl text-navy">{tNav("events")}</h2>
+                <Link
+                  href="/events"
+                  className="group inline-flex min-h-11 items-center gap-1.5 font-semibold text-navy underline decoration-navy/30 hover:decoration-navy"
+                >
+                  {t("viewAll")}
+                  <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </div>
+              <div className="grid flex-1 gap-5">
+                {events.slice(0, 3).map((e, i) => (
+                  <Link key={e.slug} href="/events" className="laminate group relative block min-h-36 overflow-hidden">
+                    <Image
+                      src={eventPhotos[i]}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 33vw, 100vw"
+                      className="object-cover"
+                    />
+                    <span className="absolute inset-0 bg-linear-to-t from-navy-dark via-navy-dark/55 to-transparent" />
+                    <span className="absolute inset-x-0 bottom-0 p-5 text-white">
+                      <span className="block text-sm font-semibold tabular-nums text-white/85">{fmt(e.startDate)}</span>
+                      <span className="mt-1 block font-heading text-2xl font-bold leading-snug group-hover:underline">
+                        {e.title[locale]}
+                      </span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Press releases */}
+          <Reveal delay={160}>
+            <div className="laminate-flat flex h-full flex-col overflow-hidden">
+              <div className="flex flex-1 flex-col p-6">
+                <h2 className="font-heading text-2xl font-bold sm:text-3xl text-navy">{t("latestPress")}</h2>
+                <ul className="mt-3 divide-y divide-navy/15">
+                  {pressItems.slice(0, 4).map((p) => (
+                    <li key={p.title.en}>
+                      <Link href="/press" className="group block py-4">
+                        <span className="block text-sm font-semibold tabular-nums text-red">{fmt(p.date)}</span>
+                        <span className="mt-1 block font-heading text-xl font-semibold leading-snug text-navy group-hover:underline">
+                          {p.title[locale]}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto pt-5">
+                  <div className="guilloche-dark rounded-lg p-4 text-white">
+                    <p className="caps font-heading text-lg font-bold">{t("pressDeskTitle")}</p>
+                    <a
+                      href={`mailto:${tf("email")}`}
+                      className="mt-1 block wrap-break-word underline decoration-white/40 underline-offset-4 hover:decoration-white"
+                    >
+                      {tf("email")}
+                    </a>
+                    <p className="mt-2 text-sm text-white/80">{tf("address")}</p>
+                  </div>
+                </div>
+                <Link
+                  href="/press"
+                  className="group inline-flex min-h-11 items-center gap-1.5 pt-3 font-semibold text-navy underline decoration-navy/30 hover:decoration-navy"
+                >
+                  {t("viewAll")}
+                  <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+
+        {/* Partners: logo strip */}
+        <div className="mx-auto mt-5 max-w-6xl">
+          <Reveal>
+            <div className="laminate-flat flex flex-col items-start gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:px-9">
+              <h2 className="font-heading text-2xl font-bold sm:text-3xl text-navy">{tNav("partners")}</h2>
+              <ul className="flex flex-wrap items-center gap-x-10 gap-y-4">
+                {partners
+                  .filter((p) => partnerLogos[p.name])
+                  .map((p) => (
+                    <li key={p.name} className="relative h-10 w-28">
+                      <Image src={partnerLogos[p.name]} alt={p.name} fill sizes="112px" className="object-contain" />
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          </Reveal>
+          <p className="mt-3 text-sm text-ink/70">{t("sampleNote")}</p>
+        </div>
+      </section>
+
+      {/* Cardholders: the people behind the card */}
+      <section className="px-4 pb-16 sm:pb-20">
+        <div className="mx-auto max-w-6xl">
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+              <h2 className="font-heading text-2xl font-bold sm:text-3xl text-navy">
+                {t("teamTitle")}
+              </h2>
+              <Link
+                href="/about/committee"
+                className="group inline-flex min-h-11 items-center gap-1.5 font-semibold text-navy underline decoration-navy/30 hover:decoration-navy"
+              >
+                {t("viewCommittee")}
+                <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
-              {/* Featured event — large card */}
-              {events[0] && (
-                <Link href="/events" className="group relative block h-72 overflow-hidden rounded-2xl shadow-[0_8px_24px_rgba(11,37,69,0.12)] ring-1 ring-black/5 sm:col-span-2 sm:row-span-2 sm:h-full">
-                  <Image src={eventPhotos[0]} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-300 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-linear-to-t from-navy-dark/90 via-navy-dark/20 to-transparent" />
-                  <span className="absolute left-4 top-4 rounded-full bg-red px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white">
-                    {eventTags[0]}
-                  </span>
-                  <div className="absolute bottom-5 left-5 right-5">
-                    <p className="text-sm font-semibold text-white/70">
-                      {new Date(events[0].startDate).toLocaleDateString(locale, { day: "2-digit", month: "long", year: "numeric" })}
-                    </p>
-                    <p className="font-heading mt-1 text-xl font-bold leading-snug text-white group-hover:underline">
-                      {events[0].title[locale]}
-                    </p>
-                  </div>
-                </Link>
-              )}
-
-              {events.slice(1, 6).map((ev, i) => (
-                <Link href="/events" key={ev.slug} className="group relative block h-44 overflow-hidden rounded-2xl shadow-[0_4px_16px_rgba(11,37,69,0.1)] ring-1 ring-black/5">
-                  <Image src={eventPhotos[i + 1]} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-300 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-linear-to-t from-navy-dark/90 via-navy-dark/25 to-transparent" />
-                  <span className="absolute left-3 top-3 rounded-full bg-red px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
-                    {eventTags[i + 1]}
-                  </span>
-                  <div className="absolute bottom-3 left-3 right-3">
-                    <p className="text-xs font-semibold text-white/70">
-                      {new Date(ev.startDate).toLocaleDateString(locale, { day: "2-digit", month: "short", year: "numeric" })}
-                    </p>
-                    <p className="mt-0.5 text-sm font-bold leading-snug text-white group-hover:underline">
-                      {ev.title[locale]}
-                    </p>
-                  </div>
-                </Link>
+            <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+              {featured.map((m) => (
+                <li key={m.slug}>
+                  <CardHolder member={m} role={t(`roles.${roleKey(m.role)}`)} />
+                </li>
               ))}
-            </div>
-            <Link href="/events" className="group mt-6 inline-flex items-center gap-1.5 border-b border-transparent text-sm font-semibold text-navy hover:border-navy sm:hidden">
-              {t("viewAllEvents")}
-              <ArrowRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-            </Link>
+            </ul>
           </Reveal>
         </div>
       </section>
 
-      {/* Newsroom — three-column desk: news feed / live + key events / join + partners */}
-      <section className="bg-cream">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
-          <div className="grid gap-12 lg:grid-cols-3">
-            {/* Column 1 — featured statement + news list */}
-            <Reveal className="lg:col-span-1">
-              <div>
-                <Link href={`/news/statements/${statements[0].slug}`} className="group relative block h-64 overflow-hidden rounded-2xl shadow-[0_8px_24px_rgba(11,37,69,0.12)] ring-1 ring-black/5 p-7">
-                  <Image src="/images/news-pressconf.jpg" alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover transition-transform duration-300 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-linear-to-t from-navy-dark via-navy-dark/85 to-navy-dark/30" />
-                  <div className="relative flex h-full flex-col justify-end">
-                    <Badge className="absolute top-0 bg-red text-white">{t("statementEyebrow")}</Badge>
-                    <h3 className="font-heading text-xl font-bold leading-snug text-white group-hover:underline">
-                      {statements[0].title[locale]}
-                    </h3>
-                    <p className="mt-3 text-sm text-white/60">
-                      {new Date(statements[0].date).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" })}
-                    </p>
-                  </div>
-                </Link>
-
-                <h3 className="font-heading mt-12 text-xl font-extrabold uppercase text-navy">{tNav("news")}</h3>
-                <Separator className="mt-5" />
-                <div className="divide-y divide-border">
-                  {newsFeed.map((item) => (
-                    <Link href={item.href} key={item.slug} className="group flex items-start gap-5 py-6">
-                      <span className="relative h-24 w-24 shrink-0 overflow-hidden bg-navy/8">
-                        <Image src="/images/news-generic-v2.jpg" alt="" fill sizes="96px" className="object-cover" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-lg font-semibold leading-snug text-navy group-hover:underline">
-                          {item.title[locale]}
-                        </p>
-                        <p className="mt-2 text-sm text-muted-foreground">
-                          {new Date(item.date).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" })}
-                        </p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-                <Link href="/news" className="group mt-5 inline-flex items-center gap-1.5 border-b border-transparent text-sm font-semibold text-navy hover:border-navy">
-                  {t("viewAll")}
-                  <ArrowRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                </Link>
-
-                <h3 className="font-heading mt-12 text-xl font-extrabold uppercase text-navy">{t("newsDeskTitle")}</h3>
-                <Separator className="mt-5" />
-                <div className="divide-y divide-border">
-                  {newsItems.map((item) => (
-                    <div key={item.slug} className="flex gap-5 py-6">
-                      <span className="relative h-24 w-24 shrink-0 overflow-hidden bg-navy/8">
-                        <Image src={item.image} alt="" fill sizes="96px" className="object-cover" />
-                      </span>
-                      <div className="min-w-0">
-                        <Link href={`/news/${item.slug}`} className="font-heading text-lg font-bold leading-snug text-navy hover:underline">
-                          {item.title[locale]}
-                        </Link>
-                        <p className="mt-1.5 text-sm text-muted-foreground">
-                          {new Date(item.date).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" })}
-                        </p>
-                        <p className="mt-2.5 text-sm leading-relaxed text-black/65">
-                          {item.excerpt[locale]}{" "}
-                          <Link href={`/news/${item.slug}`} className="font-semibold text-red">
-                            [{t("more")}]
-                          </Link>
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
-
-            {/* Column 2 — live + key events */}
-            <Reveal className="lg:col-span-1" delay={100}>
-              <div>
-                <div className="relative flex h-64 items-center justify-center overflow-hidden rounded-2xl shadow-[0_8px_24px_rgba(11,37,69,0.12)] ring-1 ring-black/5 p-7">
-                  <Image src="/images/news-workshop.jpg" alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
-                  <div className="absolute inset-0 bg-navy-dark/55" />
-                  <span className="absolute left-7 top-7 rounded-full bg-red px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white">
-                    {t("live")}
-                  </span>
-                  <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-red">
-                    <svg className="ml-0.5 h-7 w-7 text-white" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </span>
-                </div>
-                <p className="mt-4 text-base text-muted-foreground">{t("liveCaption")}</p>
-
-                <h3 className="font-heading mt-12 text-xl font-extrabold uppercase text-navy">{t("keyEvents")}</h3>
-                <div className="mt-5 space-y-5">
-                  {galleryImages.map((img, i) => (
-                    <div key={img.caption[locale]} className="group relative h-56 overflow-hidden rounded-2xl shadow-[0_4px_16px_rgba(11,37,69,0.1)] ring-1 ring-black/5">
-                      <Image src={keyEventPhotos[i]} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover transition-transform duration-300 group-hover:scale-105" />
-                      <div className="absolute inset-0 bg-linear-to-t from-navy-dark/85 via-navy-dark/10 to-transparent" />
-                      <p className="absolute bottom-4 left-4 right-4 text-base font-semibold text-white">{img.caption[locale]}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
-
-            {/* Column 3 — join the club + partners */}
-            <Reveal className="lg:col-span-1" delay={200}>
-              <div>
-                <div className="relative h-64 overflow-hidden p-7">
-                  <Image src="/images/news-members.jpg" alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
-                  <div className="absolute inset-0 bg-navy/90" />
-                  <div className="relative flex h-full flex-col justify-center">
-                    <h3 className="font-heading text-xl font-extrabold uppercase text-white">{t("joinClub")}</h3>
-                    <p className="mt-3 text-base text-white/70">{t("joinClubBody")}</p>
-                    <Button size="lg" className="mt-6 h-12 w-fit bg-red px-6 text-base text-white hover:bg-red/90" render={<Link href="/membership" />}>
-                      {t("joinClubCta")}
-                    </Button>
-                  </div>
-                </div>
-
-                <h3 className="font-heading mt-12 text-xl font-extrabold uppercase text-navy">{tNav("partners")}</h3>
-                <div className="mt-5 grid grid-cols-2 gap-4">
-                  {partners.map((p, i) => {
-                    const logo = partnerLogos[p.name];
-                    return (
-                      <div
-                        key={p.name}
-                        className="flex h-32 flex-col items-center justify-center gap-2 border border-border bg-white px-4 text-center"
-                      >
-                        {logo ? (
-                          <span className="relative h-10 w-full">
-                            <Image src={logo} alt={p.name} fill sizes="80px" className="object-contain" />
-                          </span>
-                        ) : (
-                          <span
-                            className="flex h-11 w-11 items-center justify-center rounded-full text-base font-heading font-extrabold text-white"
-                            style={{ backgroundColor: i % 2 === 0 ? "var(--color-navy)" : "var(--color-red)" }}
-                          >
-                            {p.name.charAt(0)}
-                          </span>
-                        )}
-                        <span className="text-xs font-heading font-semibold text-navy/70">{p.name}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <div className="mt-12 space-y-4">
-                  <Link href="/events" className="flex items-center justify-between border border-border bg-white p-5 hover:border-navy/30">
-                    <p className="font-heading text-lg font-semibold text-navy">{t("eventsBanner")}</p>
-                    <span className="text-xl text-navy/40">→</span>
-                  </Link>
-                  <Link href="/membership" className="flex items-center justify-between border border-border bg-white p-5 hover:border-navy/30">
-                    <p className="font-heading text-lg font-semibold text-navy">{t("membershipBanner")}</p>
-                    <span className="text-xl text-navy/40">→</span>
-                  </Link>
-                  <Link href="/about" className="flex items-center justify-between bg-navy p-5">
-                    <div>
-                      <p className="font-heading text-lg font-semibold text-white">{t("welcomeBanner")}</p>
-                      <p className="mt-1 text-sm text-white/70">{t("welcomeBannerCta")}</p>
-                    </div>
-                    <span className="text-xl text-white/50">→</span>
+      {/* Back of the card: mission and programmes */}
+      <section className="px-4 pb-16 sm:pb-20">
+        <div className="mx-auto max-w-6xl">
+          <Reveal>
+            <div className="laminate guilloche-dark overflow-hidden text-white">
+              <span className="bridge-stripe" aria-hidden="true" />
+              <div className="grid gap-10 px-5 py-10 sm:px-10 sm:py-14 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+                <div>
+                  <h2 className="caps font-heading text-4xl font-extrabold sm:text-5xl">{tAbout("missionTitle")}</h2>
+                  <p className="mt-5 max-w-md text-lg leading-relaxed text-white/85">{tAbout("missionBody")}</p>
+                  <Link
+                    href="/about"
+                    className="group mt-7 inline-flex min-h-11 items-center gap-1.5 font-semibold text-white underline decoration-white/40 hover:decoration-white"
+                  >
+                    {t("ctaSecondary")}
+                    <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 </div>
 
-                <h3 className="font-heading mt-12 text-xl font-extrabold uppercase text-navy">{t("latestPress")}</h3>
-                <Separator className="mt-5" />
-                <div className="divide-y divide-border">
-                  {pressItems.map((p) => (
-                    <Link
-                      href="/press"
-                      key={p.title[locale]}
-                      className="group flex items-center gap-4 py-5 hover:bg-white"
-                    >
-                      <span className="relative h-24 w-24 shrink-0 overflow-hidden bg-navy/8">
-                        <Image src="/images/press-release.jpg" alt="" fill sizes="96px" className="object-cover transition-transform duration-300 group-hover:scale-105" />
-                        <span className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-sm bg-red">
-                          <PressReleaseIcon className="h-3 w-3 text-white" />
-                        </span>
-                      </span>
-                      <div>
-                        <p className="text-lg font-semibold leading-snug text-navy group-hover:underline">{p.title[locale]}</p>
-                        <p className="mt-2 text-sm text-muted-foreground">{new Date(p.date).toLocaleDateString(locale)}</p>
-                      </div>
-                    </Link>
+                <dl>
+                  {programs.map((p) => (
+                    <div key={p.title} className="border-t border-white/20 py-5 first:border-t-0 first:pt-0 sm:grid sm:grid-cols-[13rem_1fr] sm:gap-6">
+                      <dt className="caps font-heading text-2xl font-bold leading-tight">{p.title}</dt>
+                      <dd className="mt-1.5 text-white/80 sm:mt-0">{p.body}</dd>
+                    </div>
                   ))}
+                </dl>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Two card actions: join, or reach the press desk */}
+      <section className="px-4 pb-4 sm:pb-8">
+        <div className="mx-auto grid max-w-6xl gap-5 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+          <Reveal>
+            <div className="laminate-flat h-full p-6 sm:p-9">
+              <h2 className="font-heading text-2xl font-bold sm:text-3xl text-navy">{t("joinTitle")}</h2>
+              <p className="mt-4 max-w-lg text-lg text-ink/80">{t("joinBody")}</p>
+              <Link
+                href="/membership"
+                className="caps mt-6 inline-flex min-h-12 items-center rounded-md bg-red px-7 font-heading text-lg font-bold text-white transition-colors hover:bg-navy"
+              >
+                {t("cta")}
+              </Link>
+
+              <h3 className="mt-10 font-heading text-2xl font-bold text-navy">{t("joinFaqTitle")}</h3>
+              <div className="mt-3 divide-y divide-navy/15 border-y border-navy/15">
+                {faq.map((item) => (
+                  <details key={item.q} className="group py-1">
+                    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-navy [&::-webkit-details-marker]:hidden">
+                      {item.q}
+                      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-red transition-transform group-open:rotate-45" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                        <path d="M12 5v14M5 12h14" />
+                      </svg>
+                    </summary>
+                    <p className="pb-3 pr-8 text-ink/80">{item.a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={100}>
+            <div className="laminate h-full overflow-hidden bg-navy text-white">
+              <span className="bridge-stripe" aria-hidden="true" />
+              <div className="flex h-full flex-col p-6 sm:p-9">
+                <h2 className="font-heading text-2xl font-bold sm:text-3xl">{t("pressDeskTitle")}</h2>
+                <p className="mt-4 text-lg text-white/85">{t("pressDeskBody")}</p>
+                <a
+                  href={`mailto:${tf("email")}`}
+                  className="mt-6 block wrap-break-word font-heading text-2xl font-bold underline decoration-white/40 underline-offset-4 hover:decoration-white"
+                >
+                  {tf("email")}
+                </a>
+                <p className="mt-2 text-white/75">{tf("address")}</p>
+                <div className="mt-auto flex flex-wrap gap-3 pt-10">
+                  <Link
+                    href="/press"
+                    className="caps inline-flex min-h-12 items-center rounded-md border-2 border-white px-6 font-heading text-lg font-bold transition-colors hover:bg-white hover:text-navy"
+                  >
+                    {tNav("press")}
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="caps inline-flex min-h-12 items-center rounded-md border-2 border-white/40 px-6 font-heading text-lg font-bold transition-colors hover:border-white"
+                  >
+                    {tNav("contact")}
+                  </Link>
                 </div>
               </div>
-            </Reveal>
-          </div>
+            </div>
+          </Reveal>
         </div>
       </section>
     </div>

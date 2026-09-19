@@ -17,14 +17,12 @@ export const navItems = [
 
 // Primary header nav — matches the requested main-nav spec.
 export const mainNavKeys = [
-  "home",
   "about",
   "members",
   "news",
   "events",
   "training",
   "press",
-  "membership",
   "contact",
 ] as const;
 

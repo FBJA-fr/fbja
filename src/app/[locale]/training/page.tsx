@@ -2,12 +2,10 @@ import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import type { Locale } from "@/lib/sampleData";
 import { trainings } from "@/lib/sampleData";
+import PageHead from "@/components/PageHead";
+import SampleNote from "@/components/SampleNote";
 
-const trainingPhotos = [
-  "/images/news-workshop.jpg",
-  "/images/hero-press-2.jpg",
-  "/images/news-pressconf.jpg",
-];
+const trainingPhotos = ["/images/news-workshop.jpg", "/images/news-pressconf.jpg", "/images/news-members.jpg"];
 
 export default function TrainingPage() {
   const t = useTranslations("nav");
@@ -15,41 +13,32 @@ export default function TrainingPage() {
 
   return (
     <div>
-      {/* Title band */}
-      <section className="bg-cream border-b border-black/8">
-        <div className="mx-auto max-w-6xl px-4 py-8">
-          <p className="text-sm text-black/50">FBJA</p>
-          <h1 className="mt-2 font-heading text-3xl sm:text-4xl font-bold tracking-tight text-navy">
-            {t("training")}
-          </h1>
-        </div>
-      </section>
+      <PageHead title={t("training")} />
 
-      <div className="mx-auto max-w-6xl px-4 py-16">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto max-w-6xl px-4 pb-16 sm:pb-20">
+        <ul className="laminate-flat divide-y divide-navy/15 px-6 sm:px-9">
           {trainings.map((tr, i) => (
-            <div
-              key={tr.slug}
-              className="group relative flex h-80 flex-col justify-end overflow-hidden rounded-2xl shadow-[0_4px_16px_rgba(11,37,69,0.1)] ring-1 ring-black/5"
-            >
-              <Image
-                src={trainingPhotos[i % trainingPhotos.length]}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 33vw, 50vw"
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-linear-to-t from-navy-dark/95 via-navy-dark/40 to-transparent" />
-              <span className="absolute left-4 top-4 inline-block rounded-full bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wide text-navy">
-                {tr.level[locale]}
+            <li key={tr.slug} className="grid gap-5 py-7 sm:grid-cols-[13rem_1fr]">
+              <span className="id-frame hidden h-fit sm:block">
+                <span className="relative block aspect-4/3 overflow-hidden bg-navy/10">
+                  <Image
+                    src={trainingPhotos[i % trainingPhotos.length]}
+                    alt=""
+                    fill
+                    sizes="208px"
+                    className="object-cover"
+                  />
+                </span>
               </span>
-              <div className="relative p-5">
-                <h2 className="font-heading text-lg font-bold leading-snug text-white">{tr.title[locale]}</h2>
-                <p className="mt-2 text-sm text-white/75 leading-relaxed">{tr.description[locale]}</p>
+              <div>
+                <p className="text-sm font-semibold text-red">{tr.level[locale]}</p>
+                <h2 className="mt-1 font-heading text-2xl font-bold leading-snug text-navy">{tr.title[locale]}</h2>
+                <p className="mt-2 max-w-prose text-ink/80">{tr.description[locale]}</p>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
+        <SampleNote />
       </div>
     </div>
   );

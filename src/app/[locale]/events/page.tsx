@@ -3,16 +3,8 @@ import Image from "next/image";
 import type { Locale } from "@/lib/sampleData";
 import { events } from "@/lib/sampleData";
 import { PinIcon } from "@/components/icons";
-
-const eventPhotos = [
-  "/images/hero-press-1.jpg",
-  "/images/hero-press-2.jpg",
-  "/images/news-workshop.jpg",
-  "/images/news-members.jpg",
-  "/images/hero-press-3.jpg",
-  "/images/news-assembly.jpg",
-];
-const eventTags = ["Workshop", "Conference", "Networking", "Workshop", "Networking", "Assembly"];
+import PageHead from "@/components/PageHead";
+import SampleNote from "@/components/SampleNote";
 
 export default function EventsPage() {
   const t = useTranslations("nav");
@@ -20,50 +12,31 @@ export default function EventsPage() {
   const locale = useLocale() as Locale;
 
   const [next, ...rest] = events;
+  const day = (d: string) => new Date(d).toLocaleDateString(locale, { day: "numeric" });
+  const month = (d: string) => new Date(d).toLocaleDateString(locale, { month: "short" });
+  const year = (d: string) => new Date(d).toLocaleDateString(locale, { year: "numeric" });
 
   return (
     <div>
-      {/* Title band */}
-      <section className="bg-cream border-b border-black/8">
-        <div className="mx-auto max-w-6xl px-4 py-8">
-          <p className="text-sm text-black/50">FBJA</p>
-          <h1 className="mt-2 font-heading text-3xl sm:text-4xl font-bold tracking-tight text-navy">
-            {t("events")}
-          </h1>
-        </div>
-      </section>
+      <PageHead title={t("events")} />
 
-      <div className="mx-auto max-w-6xl px-4 py-16">
-        {/* Next event, featured */}
+      <div className="mx-auto max-w-6xl space-y-5 px-4 pb-16 sm:pb-20">
         {next && (
-          <div className="group relative block h-80 overflow-hidden rounded-2xl shadow-[0_8px_24px_rgba(11,37,69,0.12)] ring-1 ring-black/5 sm:h-96">
-            <Image
-              src={eventPhotos[0]}
-              alt=""
-              fill
-              sizes="100vw"
-              priority
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-linear-to-t from-navy-dark/90 via-navy-dark/25 to-transparent" />
-            <span className="absolute left-4 top-4 rounded-full bg-red px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white">
+          <div className="laminate relative block min-h-80 overflow-hidden sm:min-h-96">
+            <Image src="/images/news-assembly.jpg" alt="" fill sizes="100vw" priority className="object-cover" />
+            <div className="absolute inset-0 bg-linear-to-t from-navy-dark via-navy-dark/50 to-transparent" />
+            <span className="caps absolute left-5 top-5 rounded-md bg-red px-3 py-1.5 font-heading text-base font-bold text-white">
               {te("next")}
             </span>
-            <div className="absolute bottom-6 left-6 right-6 flex items-end gap-4">
-              <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl bg-white text-navy">
-                <span className="text-xl font-heading font-bold leading-none">
-                  {new Date(next.startDate).getDate()}
-                </span>
-                <span className="text-[10px] uppercase mt-0.5">
-                  {new Date(next.startDate).toLocaleDateString(locale, { month: "short" })}
-                </span>
+            <div className="absolute inset-x-0 bottom-0 flex items-end gap-5 p-6 sm:p-8">
+              <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-md bg-paper text-navy">
+                <span className="font-heading text-3xl font-extrabold leading-none">{day(next.startDate)}</span>
+                <span className="caps mt-1 font-heading text-sm font-semibold">{month(next.startDate)}</span>
               </div>
-              <div>
-                <p className="font-heading text-xl sm:text-2xl font-bold leading-snug text-white">
-                  {next.title[locale]}
-                </p>
-                <p className="mt-1.5 flex items-center gap-1.5 text-sm text-white/70">
-                  <PinIcon className="h-3.5 w-3.5" />
+              <div className="text-white">
+                <p className="font-heading text-2xl font-bold leading-snug sm:text-4xl">{next.title[locale]}</p>
+                <p className="mt-2 flex items-center gap-1.5 text-base text-white/90">
+                  <PinIcon className="h-4 w-4" />
                   {next.location}
                 </p>
               </div>
@@ -71,42 +44,26 @@ export default function EventsPage() {
           </div>
         )}
 
-        {/* Rest — photo grid */}
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {rest.map((e, i) => {
-            const date = new Date(e.startDate);
-            return (
-              <div
-                key={e.slug}
-                className="group relative block h-56 overflow-hidden rounded-2xl shadow-[0_4px_16px_rgba(11,37,69,0.1)] ring-1 ring-black/5"
-              >
-                <Image
-                  src={eventPhotos[i + 1]}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 33vw, 50vw"
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-navy-dark/90 via-navy-dark/25 to-transparent" />
-                <span className="absolute left-3 top-3 rounded-full bg-red px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
-                  {eventTags[i + 1]}
+        <ul className="laminate-flat divide-y divide-navy/15 px-6 sm:px-9">
+          {rest.map((e) => (
+            <li key={e.slug} className="grid grid-cols-[4.5rem_1fr] items-start gap-5 py-5 sm:grid-cols-[6rem_1fr]">
+              <span className="flex flex-col items-center rounded-md bg-navy py-2 text-white">
+                <span className="font-heading text-3xl font-extrabold leading-none">{day(e.startDate)}</span>
+                <span className="caps mt-1 font-heading text-sm font-semibold">{month(e.startDate)}</span>
+                <span className="text-xs tabular-nums text-white/80">{year(e.startDate)}</span>
+              </span>
+              <span>
+                <span className="block font-heading text-2xl font-bold leading-snug text-navy">{e.title[locale]}</span>
+                <span className="mt-1 flex items-center gap-1.5 text-ink/80">
+                  <PinIcon className="h-4 w-4" />
+                  {e.location}
                 </span>
-                <div className="absolute bottom-4 left-4 right-4">
-                  <p className="text-xs font-semibold text-white/70">
-                    {date.toLocaleDateString(locale, { day: "2-digit", month: "long", year: "numeric" })}
-                  </p>
-                  <p className="mt-1 font-heading text-lg font-bold leading-snug text-white">
-                    {e.title[locale]}
-                  </p>
-                  <p className="mt-1.5 flex items-center gap-1.5 text-sm text-white/70">
-                    <PinIcon className="h-3.5 w-3.5" />
-                    {e.location}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <SampleNote />
       </div>
     </div>
   );

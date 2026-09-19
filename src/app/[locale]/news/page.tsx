@@ -3,46 +3,62 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/lib/sampleData";
 import { newsItems } from "@/lib/sampleData";
+import PageHead from "@/components/PageHead";
+import SampleNote from "@/components/SampleNote";
 
 export default function NewsPage() {
   const t = useTranslations("nav");
   const th = useTranslations("home");
   const locale = useLocale() as Locale;
 
+  const [lead, ...rest] = newsItems;
+  const date = (d: string) =>
+    new Date(d).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
+
   return (
     <div>
-      {/* Title band */}
-      <section className="bg-cream border-b border-black/8">
-        <div className="mx-auto max-w-6xl px-4 py-8">
-          <p className="text-sm text-black/50">FBJA</p>
-          <h1 className="mt-2 font-heading text-3xl sm:text-4xl font-bold tracking-tight text-navy">
-            {t("news")}
-          </h1>
-        </div>
-      </section>
+      <PageHead title={t("news")} />
 
-      <div className="mx-auto max-w-6xl px-4 py-16">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-          {newsItems.map((item) => (
-            <article key={item.slug} className="flex flex-col">
-              <div className="relative h-72 w-full overflow-hidden bg-navy/8">
-                <Image src={item.image} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
-              </div>
-              <Link href={`/news/${item.slug}`}>
-                <h2 className="mt-5 font-heading text-xl font-bold uppercase tracking-wide text-navy leading-snug hover:underline">
-                  {item.title[locale]}
+      <div className="mx-auto max-w-6xl space-y-5 px-4 pb-16 sm:pb-20">
+        {lead && (
+          <article className="laminate-flat overflow-hidden">
+            <Link href={`/news/${lead.slug}`} className="group grid lg:grid-cols-[1.3fr_1fr]">
+              <span className="relative block aspect-video overflow-hidden bg-navy/10 lg:aspect-auto lg:min-h-80">
+                <Image src={lead.image} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" priority className="object-cover" />
+              </span>
+              <span className="flex flex-col justify-center p-6 sm:p-9">
+                <span className="text-sm font-semibold tabular-nums text-red">{date(lead.date)}</span>
+                <h2 className="mt-2 font-heading text-3xl font-bold leading-tight text-navy group-hover:underline sm:text-4xl">
+                  {lead.title[locale]}
                 </h2>
+                <span className="mt-4 text-lg text-ink/80">{lead.excerpt[locale]}</span>
+                <span className="mt-5 font-semibold text-navy underline decoration-navy/30">{th("readMore")}</span>
+              </span>
+            </Link>
+          </article>
+        )}
+
+        <ul className="laminate-flat divide-y divide-navy/15 px-6 sm:px-9">
+          {rest.map((item) => (
+            <li key={item.slug}>
+              <Link href={`/news/${item.slug}`} className="group flex items-start gap-5 py-6">
+                <span className="id-frame hidden w-32 shrink-0 sm:block">
+                  <span className="relative block aspect-4/3 overflow-hidden bg-navy/10">
+                    <Image src={item.image} alt="" fill sizes="128px" className="object-cover" />
+                  </span>
+                </span>
+                <span className="min-w-0">
+                  <span className="text-sm font-semibold tabular-nums text-red">{date(item.date)}</span>
+                  <h2 className="mt-1 font-heading text-2xl font-bold leading-snug text-navy group-hover:underline">
+                    {item.title[locale]}
+                  </h2>
+                  <span className="mt-2 block max-w-prose text-ink/80">{item.excerpt[locale]}</span>
+                </span>
               </Link>
-              <p className="mt-3 text-sm text-black/65 leading-relaxed">{item.excerpt[locale]}</p>
-              <Link
-                href={`/news/${item.slug}`}
-                className="mt-4 inline-block self-center rounded-sm bg-red px-5 py-2 text-xs font-bold uppercase tracking-wide text-white hover:bg-red/90"
-              >
-                {th("readMore")}
-              </Link>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
+        <SampleNote />
       </div>
     </div>
   );

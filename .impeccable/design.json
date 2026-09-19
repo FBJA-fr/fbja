@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-20T12:00:00Z",
+  "title": "Design System: FBJA",
+  "extensions": {
+    "colorMeta": {
+      "navy": { "role": "primary", "displayName": "Passport Navy", "canonical": "#0b2545", "tonalRamp": ["#040c17", "#071a33", "#0b2545", "#22456f", "#4a6a95", "#7f98b8", "#b6c4d8", "#e7edf3"] },
+      "press-red": { "role": "primary", "displayName": "Credential Red", "canonical": "#a32433", "tonalRamp": ["#2a0a0f", "#520f19", "#7c1a26", "#a32433", "#c4515e", "#d98790", "#eabcc1", "#f7e6e8"] },
+      "bangladesh-green": { "role": "secondary", "displayName": "Bangladesh Green", "canonical": "#006a4e", "tonalRamp": ["#00170f", "#00382a", "#004f3b", "#006a4e", "#3a8f77", "#78b4a1", "#b3d5ca", "#e3f1ec"] },
+      "bridge-red": { "role": "secondary", "displayName": "Bridge Red", "canonical": "#c8202f", "tonalRamp": ["#2f0a0e", "#5e121a", "#921a25", "#c8202f", "#dc5561", "#e98f97", "#f3c4c9", "#fbeaec"] },
+      "laminate-ground": { "role": "neutral", "displayName": "Laminate Ground", "canonical": "#e7edf3", "tonalRamp": ["#1c2228", "#3e4852", "#66727e", "#8d99a5", "#b0bac4", "#cbd4dd", "#e7edf3", "#f6f9fc"] },
+      "card-paper": { "role": "neutral", "displayName": "Card Paper", "canonical": "#f6f9fc", "tonalRamp": ["#2a2e32", "#555b61", "#82898f", "#a9b0b6", "#c9cfd4", "#e0e5e9", "#eef2f6", "#f6f9fc"] },
+      "ink": { "role": "neutral", "displayName": "Night Ink", "canonical": "#0c1a2c", "tonalRamp": ["#050b12", "#0c1a2c", "#22344a", "#3d5069", "#62748a", "#8c9bad", "#b9c3cf", "#e3e8ee"] },
+      "navy-deep": { "role": "neutral", "displayName": "Deep Navy", "canonical": "#071a33", "tonalRamp": ["#020a14", "#071a33", "#0b2545", "#20416a", "#48688f", "#7d95b3", "#b5c3d5", "#e4eaf1"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Homepage h1 and mission title, uppercase Barlow Condensed 800." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings, sentence case." },
+      "title": { "displayName": "Title", "purpose": "Field values and row titles." },
+      "body": { "displayName": "Body", "purpose": "Paragraphs in Barlow." },
+      "label": { "displayName": "Label", "purpose": "Buttons and nav, uppercase condensed." }
+    },
+    "shadows": [
+      { "name": "laminate", "value": "inset 0 1px 0 rgb(255 255 255 / 0.85), 0 1px 2px rgb(11 37 69 / 0.14), 0 18px 32px -16px rgb(11 37 69 / 0.38)", "purpose": "Banded, mission and dark panels." },
+      { "name": "laminate-flat", "value": "0 1px 2px rgb(11 37 69 / 0.12), 0 6px 14px -8px rgb(11 37 69 / 0.28)", "purpose": "Default secondary card." },
+      { "name": "laminate-hero", "value": "inset 0 1px 0 rgb(255 255 255 / 0.85), 0 2px 4px rgb(11 37 69 / 0.16), 0 14px 24px -10px rgb(11 37 69 / 0.4), 0 44px 64px -28px rgb(11 37 69 / 0.5)", "purpose": "Hero and page header card." }
+    ],
+    "motion": [
+      { "name": "card-in", "value": "0.9s cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Hero and page header entrance." },
+      { "name": "reveal", "value": "0.7s cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Scroll reveal; disabled under reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "In-content join action, the only red fill.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Become a member</a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:6px;background:#a32433;color:#fff;font-family:var(--font-heading),Arial,sans-serif;font-size:1.125rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;transition:background-color .2s}.ds-btn-primary:hover{background:#0b2545}.ds-btn-primary:focus-visible{outline:2px solid #006a4e;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Navy outline for press desk and other secondary actions.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Press desk</a>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;border:2px solid #0b2545;color:#0b2545;font-family:var(--font-heading),Arial,sans-serif;font-size:1.125rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;transition:background-color .2s,color .2s}.ds-btn-secondary:hover{background:#0b2545;color:#fff}.ds-btn-secondary:focus-visible{outline:2px solid #006a4e;outline-offset:3px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Sticky paper bar, red inset underline on active, navy CTA, bridge stripe below.",
+      "html": "<header class=\"ds-nav\"><nav><a class=\"ds-nav-link ds-active\" href=\"#\">About</a><a class=\"ds-nav-link\" href=\"#\">Members</a><a class=\"ds-nav-link\" href=\"#\">Press</a><a class=\"ds-nav-cta\" href=\"#\">Join</a></nav><span class=\"ds-stripe\"></span></header>",
+      "css": ".ds-nav{background:#f6f9fc;box-shadow:0 1px 2px rgb(11 37 69/.12)}.ds-nav nav{display:flex;align-items:center;padding:8px 16px}.ds-nav-link{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:rgb(11 37 69/.7);font-family:var(--font-heading),Arial,sans-serif;font-weight:600;font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;text-decoration:none}.ds-nav-link:hover{color:#0b2545}.ds-nav-link:focus-visible,.ds-nav-cta:focus-visible{outline:2px solid #006a4e;outline-offset:3px}.ds-active{color:#0b2545;box-shadow:inset 0 -3px 0 #a32433}.ds-nav-cta{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;background:#0b2545;color:#fff;font-family:var(--font-heading),Arial,sans-serif;font-weight:700;font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;transition:background-color .2s}.ds-nav-cta:hover{background:#a32433}.ds-stripe{display:block;height:6px;background:linear-gradient(90deg,#0b2545 0 34%,#c8202f 34% 50%,#006a4e 50% 84%,#c8202f 84% 100%)}"
+    },
+    {
+      "name": "Page Header",
+      "kind": "custom",
+      "refersTo": "page-head",
+      "description": "Opens every inner page: navy band with title, bridge stripe, guilloche lead.",
+      "html": "<header class=\"ds-head\"><div class=\"ds-band\">Committee</div><span class=\"ds-stripe2\"></span><div class=\"ds-lead\"><p>Lead paragraph in ink at 80%.</p></div></header>",
+      "css": ".ds-head{overflow:hidden;border-radius:14px;box-shadow:inset 0 1px 0 rgb(255 255 255/.85),0 2px 4px rgb(11 37 69/.16),0 14px 24px -10px rgb(11 37 69/.4),0 44px 64px -28px rgb(11 37 69/.5)}.ds-band{background:#0b2545;color:#fff;padding:24px 32px;font-family:var(--font-heading),Arial,sans-serif;font-weight:800;font-size:3rem;line-height:1;text-transform:uppercase;letter-spacing:.04em}.ds-stripe2{display:block;height:6px;background:linear-gradient(90deg,#0b2545 0 34%,#c8202f 34% 50%,#006a4e 50% 84%,#c8202f 84% 100%)}.ds-lead{padding:24px 32px;background-color:#f6f9fc;background-image:repeating-radial-gradient(circle at 14% 130%,transparent 0 7px,rgb(11 37 69/.07) 7px 8px),repeating-radial-gradient(circle at 88% -30%,transparent 0 8px,rgb(0 106 78/.07) 8px 9px);color:rgb(12 26 44/.8);font-size:1.125rem;line-height:1.6}.ds-lead p{margin:0;max-width:42rem}"
+    },
+    {
+      "name": "Flat Card with Ruled Rows",
+      "kind": "card",
+      "refersTo": "card-flat",
+      "description": "Default secondary surface: one flat panel, sentence-case heading, ruled rows.",
+      "html": "<section class=\"ds-flat\"><h2>Latest news</h2><ul><li>Statement on press freedom</li><li>New members welcomed</li></ul></section>",
+      "css": ".ds-flat{padding:24px 32px;border-radius:14px;background:#f6f9fc;box-shadow:0 1px 2px rgb(11 37 69/.12),0 6px 14px -8px rgb(11 37 69/.28);color:#0b2545}.ds-flat h2{margin:0;font-family:var(--font-heading),Arial,sans-serif;font-weight:700;font-size:1.875rem}.ds-flat ul{list-style:none;margin:12px 0 0;padding:0}.ds-flat li{padding:12px 0;border-top:1px solid rgb(11 37 69/.15);font-family:var(--font-heading),Arial,sans-serif;font-weight:600;font-size:1.125rem}"
+    },
+    {
+      "name": "ID Portrait",
+      "kind": "card",
+      "refersTo": "card-flat",
+      "description": "Team member: equal framed portrait, white mat with navy hairline.",
+      "html": "<div class=\"ds-portrait\"><span class=\"ds-frame\"><span class=\"ds-photo\"></span></span><p>Name</p></div>",
+      "css": ".ds-portrait{width:180px;padding:12px;border-radius:14px;background:#f6f9fc;box-shadow:0 1px 2px rgb(11 37 69/.12),0 6px 14px -8px rgb(11 37 69/.28);color:#0b2545}.ds-frame{display:block;background:#fff;padding:5px;border-radius:3px;box-shadow:0 0 0 1px rgb(11 37 69/.3)}.ds-photo{display:block;aspect-ratio:3/4;background:#b6c4d8}.ds-portrait p{margin:8px 0 0;font-family:var(--font-heading),Arial,sans-serif;font-weight:600;font-size:1.125rem}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field-input",
+      "description": "Text input with a persistent visible label.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-n\">Full name</label><input id=\"ds-n\" type=\"text\"></div>",
+      "css": ".ds-field label{display:block;font-size:.875rem;font-weight:600;color:#0b2545}.ds-field input{margin-top:6px;width:100%;box-sizing:border-box;min-height:48px;padding:0 16px;border-radius:6px;border:1px solid rgb(11 37 69/.4);background:#fff;color:#0c1a2c;font-size:1rem;transition:border-color .2s}.ds-field input:hover,.ds-field input:focus-visible{border-color:#0b2545}.ds-field input:focus-visible{outline:2px solid #006a4e;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Carte de Presse",
+    "overview": "The site is a credential. Every surface should read as an issued, verifiable document: a name, a seat, a legal number, faces that vouch. It is a cool laminate card on a cool laminate ground, with a navy band, fine security line-work, and a four-colour seam that ties Paris to Dhaka. Density is calm and ordered. Identity data is set like card fields rather than marketing copy. Emphasis is rationed: the full credential treatment marks the structural moments, and everything else is a quiet flat card or a ruled list.",
+    "keyCharacteristics": [
+      "Navy band, paper body, guilloche line pattern, bridge stripe seam, on structural pieces only.",
+      "Condensed display over a humane grotesque body; giant caps for page titles only.",
+      "Fielded identity data (dl rows, framed ID portraits, the official logo) as the signature.",
+      "Lists are ruled rows inside one flat panel, not card grids.",
+      "Trilingual (EN/FR/BN); Bengali switches to Noto Sans Bengali with taller leading and no forced caps."
+    ],
+    "rules": [
+      { "name": "The Small Flag Rule", "body": "Red and green appear as marks (stripe, primary button, focus), never as large fills. Navy carries the mass.", "section": "colors" },
+      { "name": "The Single Action Rule", "body": "Red fill is reserved for the in-content primary action (join); the nav CTA and all secondary actions are navy.", "section": "colors" },
+      { "name": "The Caps Are Rationed Rule", "body": "Uppercase display is for page titles, the hero and the mission title. Section headings are sentence case.", "section": "typography" },
+      { "name": "The No Forced Caps in Bengali Rule", "body": ".caps becomes normal case and zero tracking in bn.", "section": "typography" },
+      { "name": "The Navy Shadow Rule", "body": "Shadows are tinted navy, always soft and offset downward; never black, never hard-offset.", "section": "elevation" },
+      { "name": "The Flat Default Rule", "body": "New secondary surfaces are flat cards. Full guilloche is reserved for the hero, the page header body, mission panels and dark panels.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do open every inner page with PageHead.",
+      "Do use flat cards or ruled rows for secondary content; keep guilloche and stripe for structural pieces.",
+      "Do present identity facts as label/value fields, and use Field for every form input.",
+      "Do keep focus as a 2px green outline with 3px offset.",
+      "Do label sample content with SampleNote.",
+      "Do respect reduced motion (reveal and card animations turn off)."
+    ],
+    "donts": [
+      "Don't use red as a large fill, in the nav, or for secondary actions.",
+      "Don't redraw the FBJA logo; use public/images/fbja-logo.png.",
+      "Don't set section headings in giant caps or put the stripe on list cards.",
+      "Don't revert to a news-portal layout of hero, event tiles, and three-column desk."
+    ]
+  }
+}
