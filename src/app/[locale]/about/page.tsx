@@ -1,5 +1,7 @@
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
+import Heading from "@/components/Heading";
 import PageHead from "@/components/PageHead";
 import { ArrowRightIcon } from "@/components/icons";
 
@@ -18,78 +20,63 @@ export default function AboutPage() {
     <div>
       <PageHead title={tNav("about")} lead={t("intro")} />
 
-      <div className="mx-auto max-w-6xl space-y-5 px-4 pb-16 sm:pb-20">
-        {/* Mission and vision */}
-        <div className="grid gap-5 lg:grid-cols-2">
-          <div className="laminate guilloche-dark overflow-hidden text-white">
-            <span className="bridge-stripe" aria-hidden="true" />
-            <div className="p-6 sm:p-9">
-              <h2 className="caps font-heading text-3xl font-extrabold sm:text-4xl">{t("missionTitle")}</h2>
-              <p className="mt-4 text-lg leading-relaxed text-white/85">{t("missionBody")}</p>
+      {/* What we do beside the group photo, then mission, vision and values as plain text */}
+      <section className="mx-auto max-w-308 px-4 pb-10 sm:pb-14">
+        <div className="grid items-start gap-6 lg:grid-cols-2 lg:gap-14">
+          <div className="frame relative aspect-video overflow-hidden">
+            <Image src="/images/hero-v5.jpg" alt="" fill sizes="(min-width: 1232px) 572px, (min-width: 1024px) 50vw, 100vw" priority className="settle object-cover" />
+          </div>
+          <div>
+            <Heading title={tNav("whatWeDo")} />
+            <div className="space-y-4 leading-relaxed text-ink/85">
+              <p>{t("whatWeDoP1")}</p>
+              <p>{t("whatWeDoP2")}</p>
+              <p>{t("whatWeDoP3")}</p>
             </div>
           </div>
-          <div className="laminate-flat p-6 sm:p-9">
-            <h2 className="font-heading text-2xl font-bold sm:text-3xl text-navy">{t("visionTitle")}</h2>
-            <p className="mt-4 text-lg leading-relaxed text-ink/80">{t("visionBody")}</p>
-          </div>
         </div>
-
-        {/* What we do */}
-        <div className="laminate-flat grid gap-8 p-6 sm:p-9 lg:grid-cols-[1fr_2fr] lg:gap-14">
-          <h2 className="font-heading text-2xl font-bold sm:text-3xl text-navy">{tNav("whatWeDo")}</h2>
-          <div className="max-w-prose space-y-5 text-lg leading-relaxed text-ink/85">
-            <p>{t("whatWeDoP1")}</p>
-            <p>{t("whatWeDoP2")}</p>
-            <p>{t("whatWeDoP3")}</p>
-          </div>
-        </div>
-
-        {/* Values */}
-        <dl className="laminate-flat divide-y divide-navy/15 px-6 sm:px-9">
-          {values.map((v) => (
-            <div key={v.title} className="grid gap-2 py-6 sm:grid-cols-[1fr_2fr] sm:gap-14">
-              <dt className="font-heading text-2xl font-bold text-navy">{v.title}</dt>
-              <dd className="max-w-prose text-lg text-ink/80">{v.body}</dd>
-            </div>
+        <ul className="stagger mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:mt-12 lg:grid-cols-5">
+          {[{ title: t("missionTitle"), body: t("missionBody") }, { title: t("visionTitle"), body: t("visionBody") }, ...values].map((v) => (
+            <li key={v.title}>
+              <h2 className="text-lg font-bold leading-snug text-navy">{v.title}</h2>
+              <p className="mt-1.5 text-ink/80">{v.body}</p>
+            </li>
           ))}
-        </dl>
+        </ul>
+      </section>
 
-        {/* Legal and next steps */}
-        <div className="grid gap-5 lg:grid-cols-[1fr_1.2fr]">
-          <div className="laminate-flat p-6 sm:p-9">
-            <h2 className="font-heading text-2xl font-bold sm:text-3xl text-navy">{t("legalTitle")}</h2>
-            <dl className="mt-4 space-y-1 tabular-nums text-ink/85">
-              <dd>{tf("address")}</dd>
-              <dd>{tf("siret")}</dd>
-              <dd>{tf("rna")}</dd>
-              <dd>
-                <a href={`mailto:${tf("email")}`} className="underline">
-                  {tf("email")}
-                </a>
-              </dd>
-            </dl>
-          </div>
-          <div className="laminate guilloche p-6 sm:p-9">
-            <h2 className="font-heading text-2xl font-bold sm:text-3xl text-navy">{t("ctaJoinTitle")}</h2>
-            <p className="mt-3 text-ink/80">{t("ctaJoinBody")}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href="/membership"
-                className="caps inline-flex min-h-12 items-center rounded-md bg-red px-7 font-heading text-lg font-bold text-white transition-colors hover:bg-navy"
-              >
-                {tNav("membership")}
-              </Link>
-              <Link
-                href="/about/committee"
-                className="caps group inline-flex min-h-12 items-center gap-2 rounded-md border-2 border-navy px-6 font-heading text-lg font-bold text-navy transition-colors hover:bg-navy hover:text-white"
-              >
-                {tNav("committee")}
-                <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            </div>
+      {/* Join and legal details */}
+      <section className="mx-auto grid max-w-308 gap-3 px-4 pb-10 sm:pb-14 lg:grid-cols-[1.6fr_1fr]">
+        <div className="bg-red p-6 text-white sm:p-9">
+          <h2 className="font-heading text-2xl font-bold sm:text-3xl">{t("ctaJoinTitle")}</h2>
+          <p className="mt-3 text-lg leading-relaxed">{t("ctaJoinBody")}</p>
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link
+              href="/membership"
+              className="inline-flex min-h-12 items-center rounded bg-white px-7 text-lg font-bold text-navy transition-colors hover:bg-navy hover:text-white focus-visible:outline-white!"
+            >
+              {tNav("membership")}
+            </Link>
+            <Link href="/about/committee" className="group inline-flex min-h-11 items-center gap-1.5 font-semibold hover:underline focus-visible:outline-white!">
+              {tNav("committee")}
+              <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
           </div>
         </div>
-      </div>
+        <div className="panel p-6 sm:p-9">
+          <h2 className="font-heading text-xl font-bold text-navy">{t("legalTitle")}</h2>
+          <ul className="mt-3 space-y-1 text-ink/85">
+            <li>{tf("address")}</li>
+            <li>{tf("siret")}</li>
+            <li>{tf("rna")}</li>
+            <li>
+              <a href={`mailto:${tf("email")}`} className="underline">
+                {tf("email")}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
     </div>
   );
 }

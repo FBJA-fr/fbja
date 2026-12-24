@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Barlow, Noto_Sans_Bengali } from "next/font/google";
+import { Anek_Bangla, Libre_Franklin } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
@@ -9,22 +9,9 @@ import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import "../globals.css";
 
-const heading = Barlow_Condensed({
-  variable: "--font-heading",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-});
+const franklin = Libre_Franklin({ variable: "--font-franklin", subsets: ["latin", "latin-ext"] });
 
-const body = Barlow({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const notoBengali = Noto_Sans_Bengali({
-  variable: "--font-bengali",
-  subsets: ["bengali"],
-});
+const anek = Anek_Bangla({ variable: "--font-anek", subsets: ["bengali"] });
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("org");
@@ -51,7 +38,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir="ltr"
-      className={`${heading.variable} ${body.variable} ${notoBengali.variable} h-full antialiased`}
+      className={`${franklin.variable} ${anek.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>

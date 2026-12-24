@@ -2,21 +2,10 @@
 
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useLocale } from "next-intl";
-import type { CommitteeMember, CommitteeBio } from "@/lib/committee";
+import { useLocale, useTranslations } from "next-intl";
+import { initials, roleKeys, type CommitteeMember, type CommitteeBio } from "@/lib/committee";
 import type { Locale } from "@/lib/sampleData";
 import { FacebookIcon, LinkedinIcon, XIcon } from "@/components/icons";
-
-function initials(name: string) {
-  return name
-    .replace("MD:", "")
-    .trim()
-    .split(/\s+/)
-    .map((w) => w[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
 
 function bioFor(bio: CommitteeBio | undefined, locale: Locale) {
   if (!bio) return undefined;
@@ -35,6 +24,7 @@ export default function MemberModal({
   originRect?: DOMRect | null;
 }) {
   const locale = useLocale() as Locale;
+  const t = useTranslations("home");
   const [renderIndex, setRenderIndex] = useState(openIndex);
   const [closing, setClosing] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -99,6 +89,19 @@ export default function MemberModal({
     }
   }, [openIndex, originRect]);
 
+  // Keyboard: focus moves into the popup, Escape closes it, and focus goes back to the member afterwards.
+  const isOpen = openIndex !== null;
+  useEffect(() => {
+    if (!isOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenIndex(null);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      opener?.focus({ preventScroll: true });
+    };
+  }, [isOpen, setOpenIndex]);
+
   if (renderIndex === null) return null;
   const member = members[renderIndex];
   const bioText = bioFor(member.bio, locale);
@@ -107,95 +110,97 @@ export default function MemberModal({
     setOpenIndex(null);
   }
 
+  const socials = [
+    { href: member.socials?.facebook, Icon: FacebookIcon, label: "Facebook" },
+    { href: member.socials?.linkedin, Icon: LinkedinIcon, label: "LinkedIn" },
+    { href: member.socials?.x, Icon: XIcon, label: "X" },
+  ].filter((item) => item.href);
+
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-navy-dark/70 p-4 transition-opacity duration-200 ${
+      className={`fixed inset-0 z-50 flex cursor-auto items-center justify-center bg-navy-dark/75 p-4 transition-opacity duration-200 ${
         closing ? "opacity-0" : "opacity-100"
       }`}
       onClick={close}
     >
+      {/* The member's panel itself, grown larger, with the biography beside it (below it on phones). */}
       <div
         ref={panelRef}
-        className="laminate laminate-hero relative grid w-full max-w-4xl gap-8 bg-paper p-6 sm:grid-cols-[220px_1fr] sm:p-10 max-h-[85vh] overflow-y-auto"
+        role="dialog"
+        aria-modal="true"
+        aria-label={member.name}
+        className="relative grid max-h-[88vh] w-full max-w-5xl overflow-y-auto overscroll-contain bg-white shadow-2xl sm:min-h-[min(88vh,36rem)] sm:grid-cols-[minmax(15rem,22rem)_1fr] sm:grid-rows-[minmax(0,1fr)] sm:overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <button
-          type="button"
-          onClick={close}
-          aria-label="Close"
-          className="absolute top-3 right-3 flex h-11 w-11 items-center justify-center rounded-md bg-navy text-2xl text-white transition-colors hover:bg-red"
-        >
-          ×
-        </button>
-
-        <div className="id-frame mx-auto h-fit w-40 sm:mx-0 sm:w-full">
-          {member.photo ? (
-            <div className="relative aspect-3/4 w-full overflow-hidden bg-navy">
-              <Image src={member.photo} alt={member.name} fill sizes="(min-width: 640px) 220px, 160px" className="object-cover object-top" />
-            </div>
-          ) : (
-            <span className="flex aspect-3/4 w-full items-center justify-center bg-navy font-heading text-4xl font-bold text-white">
-              {initials(member.name)}
-            </span>
-          )}
+        <div className="relative flex flex-col overflow-hidden bg-linear-to-b from-[#b9cdf0] to-mist text-center">
+          <div className="px-14 pt-8 sm:px-6">
+            <p className="text-sm leading-snug text-ink/85">
+              {roleKeys[member.role] ? t(`roles.${roleKeys[member.role]}`) : member.role}
+            </p>
+            <h2 className="mt-1.5 text-2xl font-bold leading-tight tracking-[-0.02em] text-navy sm:text-3xl">{member.name}</h2>
+          </div>
+          <div className="relative mt-4 aspect-square w-full overflow-hidden sm:mt-auto sm:aspect-4/5">
+            {member.photo ? (
+              <Image
+                src={`/images/portraits/${member.slug}.webp`}
+                alt=""
+                fill
+                sizes="(min-width: 640px) 352px, 100vw"
+                className="object-cover object-top"
+              />
+            ) : (
+              <span aria-hidden="true" className="flex h-full items-center justify-center font-heading text-8xl font-bold text-navy/30">
+                {initials(member.name)}
+              </span>
+            )}
+          </div>
         </div>
 
-        <div>
-          <p className="text-sm font-semibold text-red">{member.role}</p>
-          <h2 className="mt-2 font-heading text-3xl font-extrabold text-navy leading-tight">
-            {member.name}
-          </h2>
-          {member.outlet && <p className="mt-4 text-ink/85 leading-relaxed">{member.outlet}</p>}
-          {member.extra?.map((e) => (
-            <p key={e} className="mt-2 text-sm text-ink/75 leading-relaxed">
-              {e}
-            </p>
-          ))}
+        <div className={`p-6 sm:overflow-y-auto sm:overscroll-contain sm:px-10 sm:py-9 ${bioText ? "" : "sm:self-center"}`}>
+          {member.outlet && (
+            <p className="font-heading text-xl font-bold leading-snug text-navy sm:pr-12 sm:text-2xl">{member.outlet}</p>
+          )}
+          {member.extra && <p className="mt-2 leading-relaxed text-ink/80 sm:pr-12">{member.extra.join(" · ")}</p>}
 
           {bioText && (
-            <div className="mt-5 space-y-4 border-t border-navy/15 pt-5">
+            <div className="mt-5 max-w-prose space-y-4 border-t border-navy/20 pt-5">
               {bioText.split("\n\n").map((p, i) => (
-                <p key={i} className="text-base leading-relaxed text-ink/85">
+                <p key={i} className="leading-relaxed text-ink/90">
                   {p}
                 </p>
               ))}
             </div>
           )}
 
-          {(() => {
-            const socialItems = [
-              { key: "facebook", href: member.socials?.facebook, Icon: FacebookIcon, label: "Facebook" },
-              { key: "linkedin", href: member.socials?.linkedin, Icon: LinkedinIcon, label: "LinkedIn" },
-              { key: "x", href: member.socials?.x, Icon: XIcon, label: "X" },
-            ];
-            return (
-              <div className="mt-5 flex gap-2">
-                {socialItems.map(({ key, href, Icon, label }) =>
-                  href ? (
-                    <a
-                      key={key}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={label}
-                      className="flex h-11 w-11 items-center justify-center rounded-md bg-navy/10 text-navy transition-colors hover:bg-navy hover:text-white"
-                    >
-                      <Icon />
-                    </a>
-                  ) : (
-                    <span
-                      key={key}
-                      aria-hidden="true"
-                      className="flex h-11 w-11 items-center justify-center rounded-md bg-navy/5 text-navy/35"
-                    >
-                      <Icon />
-                    </span>
-                  )
-                )}
-              </div>
-            );
-          })()}
+          {socials.length > 0 && (
+            <div className="mt-6 flex gap-2">
+              {socials.map(({ href, Icon, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex h-11 w-11 items-center justify-center rounded bg-navy text-white transition-colors hover:bg-red"
+                >
+                  <Icon />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
+
+        <button
+          type="button"
+          autoFocus
+          onClick={close}
+          aria-label="Close"
+          className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded bg-navy text-white transition-colors hover:bg-red"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
       </div>
     </div>
   );

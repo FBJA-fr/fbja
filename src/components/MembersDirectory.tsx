@@ -1,80 +1,78 @@
 "use client";
 
-import { useState } from "react";
+import { useState, ViewTransition } from "react";
 import Image from "next/image";
-import { committee } from "@/lib/committee";
-import { FacebookIcon, LinkedinIcon, XIcon } from "@/components/icons";
+import { useTranslations } from "next-intl";
+import { committee, initials, roleKeys } from "@/lib/committee";
 import MemberModal from "@/components/MemberModal";
 
-function initials(name: string) {
-  return name
-    .replace("MD:", "")
-    .trim()
-    .split(/\s+/)
-    .map((w) => w[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
-
-export default function MembersDirectory() {
+/**
+ * Committee members in rank order as tall panels with cut-out portraits; a click opens the biography.
+ * `preview` is the homepage version: the first five, side by side from lg and swiped sideways below it.
+ * Otherwise everyone, in one long row that TeamRow makes draggable.
+ * Going from one to the other, each portrait travels to its new place (see .member in globals.css).
+ * Names get a strip of fixed height and the cut-outs share one head size and height, so all heads line up.
+ * Widths also follow the window height, so a whole portrait fits on short screens.
+ */
+export default function MembersDirectory({ preview = false }: { preview?: boolean }) {
+  const t = useTranslations("home");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [originRect, setOriginRect] = useState<DOMRect | null>(null);
+  const members = preview ? committee.slice(0, 5) : committee;
 
   return (
     <>
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {committee.map((m, i) => (
-          <li key={m.slug} className="flex">
-            <button
-              type="button"
-              onClick={(e) => {
-                setOriginRect(e.currentTarget.getBoundingClientRect());
-                setOpenIndex(i);
-              }}
-              className="laminate-flat group flex w-full flex-col p-4 text-left"
-            >
-              <span className="id-frame block">
-                <span className="relative block aspect-3/4 w-full overflow-hidden bg-navy/10">
+      <ul
+        className={
+          preview
+            ? "stagger team-preview flex gap-3 overflow-x-auto [scrollbar-width:none] lg:grid lg:grid-cols-5 [&::-webkit-scrollbar]:hidden"
+            : "nudge flex w-max cursor-grab select-none gap-3 px-[max(1rem,calc(50vw-37.5rem))] active:cursor-grabbing"
+        }
+      >
+        {members.map((m, i) => (
+          <li key={m.slug} className={`w-[min(64vw,18.5rem,max(12rem,(100svh-13rem)*0.8))] shrink-0 ${preview ? "lg:w-auto" : "lg:w-[clamp(12rem,(100svh-31.5rem)*0.8,max(18.5rem,21vw))]"}`}>
+            <ViewTransition name={`member-${m.slug}`} share="member" default="none">
+              <button
+                type="button"
+                onClick={(e) => {
+                  setOriginRect(e.currentTarget.getBoundingClientRect());
+                  setOpenIndex(i);
+                }}
+                className={`team-panel relative block w-full @container overflow-hidden pt-28 text-center focus-visible:-outline-offset-4! ${
+                  preview ? "bg-white" : "bg-mist/40 cursor-[inherit]"
+                }`}
+              >
+                <span className="team-name absolute inset-x-0 top-0 z-1 block px-2 pt-4">
+                  <span className="block text-xs leading-snug text-ink/80 @min-[14rem]:text-sm">
+                    {roleKeys[m.role] ? t(`roles.${roleKeys[m.role]}`) : m.role}
+                  </span>
+                  <span className="mt-1.5 block font-heading text-base font-bold leading-tight @min-[12rem]:text-lg @min-[14rem]:text-xl text-navy">
+                    {m.name}
+                  </span>
+                </span>
+                <span className="relative block aspect-4/5">
                   {m.photo ? (
                     <Image
-                      src={m.photo}
-                      alt={m.name}
+                      src={`/images/portraits/${m.slug}.webp`}
+                      alt=""
                       fill
-                      sizes="(min-width: 1024px) 25vw, 50vw"
-                      className="object-cover object-top"
+                      draggable={false}
+                      sizes="(min-width: 1410px) 21vw, (min-width: 480px) 296px, 64vw"
+                      className="object-cover object-bottom"
                     />
                   ) : (
-                    <span className="flex h-full w-full items-center justify-center font-heading text-5xl font-bold text-navy/70">
+                    <span aria-hidden="true" className="flex h-full items-center justify-center font-heading text-7xl font-bold text-navy/25 sm:text-8xl">
                       {initials(m.name)}
                     </span>
                   )}
                 </span>
-              </span>
-
-              <span className="mt-4 flex flex-1 flex-col">
-                <span className="font-heading text-xl font-extrabold leading-tight text-navy group-hover:underline">
-                  {m.name}
-                </span>
-                <span className="mt-1.5 text-sm font-semibold text-red">{m.role}</span>
-                {m.outlet && <span className="mt-1 text-sm text-ink/80">{m.outlet}</span>}
-                <span className="mt-auto flex items-center gap-4 pt-4 text-navy/60" aria-hidden="true">
-                  <FacebookIcon className="h-4 w-4" />
-                  <XIcon className="h-4 w-4" />
-                  <LinkedinIcon className="h-4 w-4" />
-                </span>
-              </span>
-            </button>
+              </button>
+            </ViewTransition>
           </li>
         ))}
       </ul>
 
-      <MemberModal
-        members={committee}
-        openIndex={openIndex}
-        setOpenIndex={setOpenIndex}
-        originRect={originRect}
-      />
+      <MemberModal members={members} openIndex={openIndex} setOpenIndex={setOpenIndex} originRect={originRect} />
     </>
   );
 }

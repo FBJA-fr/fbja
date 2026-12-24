@@ -1,14 +1,17 @@
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { partners } from "@/lib/sampleData";
+import { Tile, Tiles } from "@/components/Tile";
 import PageHead from "@/components/PageHead";
-import SampleNote from "@/components/SampleNote";
 
 const partnerLogos: Record<string, string> = {
   RFI: "/images/partner-rfi.svg",
   "France 24": "/images/partner-france24.svg",
   "France Médias Monde": "/images/partner-fmm.svg",
 };
+
+const acronym = (name: string) =>
+  name.includes(" ") ? name.split(" ").map((w) => w[0].toUpperCase()).join("") : name;
 
 export default function PartnersPage() {
   const t = useTranslations("nav");
@@ -17,21 +20,17 @@ export default function PartnersPage() {
     <div>
       <PageHead title={t("partners")} />
 
-      <div className="mx-auto max-w-6xl px-4 pb-16 sm:pb-20">
-        <ul className="grid grid-cols-2 gap-5 sm:grid-cols-3">
-          {partners.map((p) => (
-            <li key={p.name} className="laminate-flat flex h-32 flex-col items-center justify-center gap-2 px-4 text-center">
-              {partnerLogos[p.name] && (
-                <span className="relative h-10 w-32">
-                  <Image src={partnerLogos[p.name]} alt="" fill sizes="128px" className="object-contain" />
-                </span>
-              )}
-              <span className="font-heading text-lg font-semibold text-navy">{p.name}</span>
-            </li>
-          ))}
-        </ul>
-        <SampleNote />
-      </div>
+      <Tiles cols={3}>
+        {partners.map((p) => (
+          <Tile key={p.name} title={p.name} glyph={partnerLogos[p.name] ? undefined : acronym(p.name)}>
+            {partnerLogos[p.name] && (
+              <span className="relative mx-auto mb-8 mt-auto block h-24 w-56 max-w-[70%] lg:mt-16 lg:h-32">
+                <Image src={partnerLogos[p.name]} alt="" fill sizes="224px" className="object-contain" />
+              </span>
+            )}
+          </Tile>
+        ))}
+      </Tiles>
     </div>
   );
 }

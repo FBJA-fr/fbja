@@ -1,8 +1,11 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import { Link } from "@/i18n/navigation";
-import { newsItems, type Locale } from "@/lib/sampleData";
+import { PortableText } from "next-sanity";
+import { getNews, getNewsItem } from "@/lib/content";
+import type { Locale } from "@/lib/sampleData";
+import Heading from "@/components/Heading";
+import { Tile, Tiles } from "@/components/Tile";
 import PageHead from "@/components/PageHead";
 
 export default async function NewsDetailPage({
@@ -11,50 +14,52 @@ export default async function NewsDetailPage({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug } = await params;
-  const item = newsItems.find((n) => n.slug === slug);
+  const item = await getNewsItem(slug);
   if (!item) notFound();
 
+  const loc = locale as Locale;
   const t = await getTranslations({ locale, namespace: "nav" });
   const th = await getTranslations({ locale, namespace: "home" });
-  const loc = locale as Locale;
-  const others = newsItems.filter((n) => n.slug !== slug);
+  const tNews = await getTranslations({ locale, namespace: "news" });
+  // Same topic first, then the latest of any topic.
+  const [related, latest] = await Promise.all([getNews({ topic: item.topic, count: 4 }), getNews({ count: 4 })]);
+  const others = [...new Map([...related.items, ...latest.items].map((n) => [n.slug, n])).values()]
+    .filter((n) => n.slug !== slug)
+    .slice(0, 3);
+  const body = item.body[loc];
   const date = new Date(item.date).toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric" });
 
   return (
     <div>
-      <PageHead title={item.title[loc]} lead={date} back={{ href: "/news", label: t("news") }} long />
+      <PageHead title={item.title[loc]} lead={`${tNews(`topics.${item.topic}`)} · ${date}`} back={{ href: "/news", label: t("news") }} long />
 
-      <div className="mx-auto grid max-w-6xl gap-5 px-4 pb-16 sm:pb-20 lg:grid-cols-3 lg:items-start">
-        <article className="laminate-flat overflow-hidden lg:col-span-2">
-          <div className="relative aspect-video w-full overflow-hidden bg-navy/10">
-            <Image src={item.image} alt="" fill sizes="(min-width: 1024px) 66vw, 100vw" className="object-cover" />
-          </div>
-          <div className="max-w-prose space-y-5 p-6 text-lg leading-relaxed text-ink/85 sm:p-9">
-            {(item.body ? item.body[loc] : item.excerpt[loc]).split("\n\n").map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-          </div>
-        </article>
+      <article className="mx-auto max-w-5xl px-4">
+        <div className="relative aspect-3/2 w-full sm:aspect-video overflow-hidden">
+          <Image src={item.image} alt="" fill sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover" />
+        </div>
+        <div className="article mx-auto max-w-prose space-y-5 py-8 text-lg leading-relaxed text-ink/85 sm:py-12">
+          <p className="text-xl font-semibold leading-relaxed text-navy">{item.excerpt[loc]}</p>
+          {typeof body === "string" ? body.split("\n\n").map((p) => <p key={p}>{p}</p>) : <PortableText value={body} />}
+        </div>
+      </article>
 
-        <aside className="laminate-flat p-6">
-          <h2 className="font-heading text-2xl font-bold sm:text-3xl text-navy">{t("news")}</h2>
-          <ul className="mt-3 divide-y divide-navy/15">
-            {others.map((n) => (
-              <li key={n.slug}>
-                <Link href={`/news/${n.slug}`} className="group block py-4">
-                  <span className="block text-sm font-semibold tabular-nums text-red">
-                    {new Date(n.date).toLocaleDateString(loc, { day: "numeric", month: "short", year: "numeric" })}
-                  </span>
-                  <span className="mt-1 block font-heading text-xl font-semibold leading-snug text-navy group-hover:underline">
-                    {n.title[loc]}
-                  </span>
-                  <span className="mt-1 block text-sm text-ink/70">{th("readMore")}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </aside>
-      </div>
+      <section className="pt-4">
+        <div className="mx-auto max-w-308 px-4">
+          <Heading title={tNews("readNext")} href="/news" label={th("viewAll")} />
+        </div>
+        <Tiles cols={3}>
+          {others.map((n) => (
+            <Tile
+              key={n.slug}
+              as="h3"
+              href={`/news/${n.slug}`}
+              kicker={new Date(n.date).toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric" })}
+              title={n.title[loc]}
+              photo={n.image}
+            />
+          ))}
+        </Tiles>
+      </section>
     </div>
   );
 }

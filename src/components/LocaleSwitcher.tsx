@@ -2,35 +2,39 @@
 
 import { useLocale } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
 
-const labels: Record<string, { short: string; name: string }> = {
-  fr: { short: "FR", name: "Français" },
-  en: { short: "EN", name: "English" },
-  bn: { short: "বাং", name: "বাংলা" },
-};
+const languages = [
+  { locale: "en", short: "EN", name: "English" },
+  { locale: "bn", short: "বাংলা", name: "বাংলা" },
+  { locale: "fr", short: "FR", name: "Français" },
+] as const;
 
 export default function LocaleSwitcher() {
-  const locale = useLocale();
+  const current = useLocale();
   const pathname = usePathname();
   const router = useRouter();
 
   return (
-    <div className="flex items-center" role="group" aria-label="Language">
-      {routing.locales.map((l) => (
+    <div
+      className="flex h-11 items-center rounded-full bg-white/15 p-1 text-white"
+      role="group"
+      aria-label="Language"
+    >
+      {languages.map(({ locale, short, name }) => (
         <button
-          key={l}
+          key={locale}
           type="button"
-          lang={l}
-          title={labels[l].name}
-          aria-label={labels[l].name}
-          aria-current={l === locale ? "true" : undefined}
-          onClick={() => router.replace(pathname, { locale: l })}
-          className={`min-h-11 min-w-11 rounded-md px-2 font-heading text-[0.95rem] font-semibold transition-colors ${
-            l === locale ? "text-navy shadow-[inset_0_-3px_0_var(--color-navy)]" : "text-navy/60 hover:text-navy"
+          lang={locale}
+          aria-label={name}
+          aria-current={locale === current ? "true" : undefined}
+          onClick={() => router.replace(pathname, { locale })}
+          className={`h-9 min-w-11 cursor-pointer rounded-full px-2 lg:max-xl:min-w-9 lg:max-xl:px-1.5 text-[0.95rem] leading-none font-semibold transition-colors focus-visible:outline-white! ${
+            locale === current
+              ? "bg-white text-navy"
+              : "hover:bg-white/15"
           }`}
         >
-          {labels[l].short}
+          {short}
         </button>
       ))}
     </div>

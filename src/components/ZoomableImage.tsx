@@ -32,7 +32,7 @@ export default function ZoomableImage({
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Close"
-            className="absolute top-4 right-4 sm:top-6 sm:right-6 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white text-xl hover:bg-white/20"
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 flex h-10 w-10 items-center justify-center rounded bg-white/10 text-white text-xl hover:bg-white/20"
           >
             ×
           </button>

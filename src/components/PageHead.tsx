@@ -1,49 +1,39 @@
-import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 
 type Props = {
   title: string;
   lead?: string;
   back?: { href: string; label: string };
-  /** Sentence-length titles (articles, statements) drop the forced caps. */
+  /** Sentence-length titles (articles, statements) are set smaller. */
   long?: boolean;
-  children?: ReactNode;
 };
 
-/** Page header set as the top of a card: navy band, bridge stripe, optional guilloche body. */
-export default function PageHead({ title, lead, back, long = false, children }: Props) {
+/** Page opening: navy title with the letterhead's two slanted bars, over a soft blue glow. */
+export default function PageHead({ title, lead, back, long = false }: Props) {
   return (
-    <section className="pb-8 pt-8 sm:pb-10 sm:pt-12">
-      <div className="mx-auto max-w-6xl px-4">
-        <header className="card-in laminate laminate-hero overflow-hidden">
-          <div className="bg-navy px-5 py-6 text-white sm:px-8 sm:py-8">
-            {back && (
-              <Link
-                href={back.href}
-                className="mb-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-white/85 underline decoration-white/40 hover:text-white hover:decoration-white"
-              >
-                <span aria-hidden="true">←</span> {back.label}
-              </Link>
-            )}
-            <h1
-              className={
-                long
-                  ? "font-heading text-3xl font-bold leading-tight sm:text-5xl"
-                  : "caps font-heading text-4xl font-extrabold leading-none sm:text-6xl"
-              }
-            >
-              {title}
-            </h1>
-          </div>
-          <span className="bridge-stripe" aria-hidden="true" />
-          {(lead || children) && (
-            <div className="guilloche px-5 py-6 sm:px-8 sm:py-8">
-              {lead && <p className="max-w-2xl text-lg leading-relaxed text-ink/80">{lead}</p>}
-              {children}
-            </div>
-          )}
-        </header>
-      </div>
-    </section>
+    <header className="pale-top mx-auto max-w-308 px-4 pb-7 pt-8 sm:pb-9 sm:pt-10 lg:pt-28">
+      {back && (
+        <Link
+          href={back.href}
+          className="mb-2 inline-flex min-h-11 items-center gap-2 font-semibold text-blue underline decoration-blue/40 hover:decoration-blue"
+        >
+          <span aria-hidden="true">←</span> {back.label}
+        </Link>
+      )}
+      <h1
+        className={`rise flex items-center gap-4 font-bold leading-tight text-navy sm:gap-5 ${
+          long ? "max-w-4xl text-3xl tracking-[-0.02em] sm:text-4xl" : "text-4xl tracking-[-0.025em] sm:text-5xl"
+        }`}
+      >
+        {!long && (
+          <span aria-hidden="true" className="flex shrink-0 -skew-x-[20deg] gap-1.5">
+            <span className="h-9 w-2 bg-red sm:h-11" />
+            <span className="h-9 w-2 bg-navy sm:h-11" />
+          </span>
+        )}
+        {title}
+      </h1>
+      {lead && <p className="rise rise-late mt-3 max-w-2xl text-lg leading-relaxed text-ink/85">{lead}</p>}
+    </header>
   );
 }

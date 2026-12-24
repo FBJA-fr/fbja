@@ -10,12 +10,12 @@ export default function MembersPage() {
     <div>
       <PageHead title={tNav("members")} />
 
-      <div className="mx-auto max-w-6xl px-4 pb-16 sm:pb-20">
-        <div className="laminate-flat flex flex-col items-start gap-5 p-6 sm:p-9">
+      <div className="mx-auto max-w-308 px-4 pb-10 sm:pb-14">
+        <div className="panel flex flex-col items-start gap-5 p-6 sm:p-9">
           <p className="text-lg text-ink/80">{tp("comingSoon")}</p>
           <Link
             href="/about/committee"
-            className="caps inline-flex min-h-12 items-center rounded-md border-2 border-navy px-6 font-heading text-lg font-bold text-navy transition-colors hover:bg-navy hover:text-white"
+            className="inline-flex min-h-12 items-center rounded border-2 border-navy px-6 font-heading text-lg font-bold text-navy transition-colors hover:bg-navy hover:text-white"
           >
             {tNav("committee")}
           </Link>

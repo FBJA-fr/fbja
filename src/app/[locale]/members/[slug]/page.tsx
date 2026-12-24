@@ -1,19 +1,8 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import { committee } from "@/lib/committee";
+import { committee, initials } from "@/lib/committee";
 import PageHead from "@/components/PageHead";
-
-function initials(name: string) {
-  return name
-    .replace("MD:", "")
-    .trim()
-    .split(/\s+/)
-    .map((w) => w[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
 
 export default async function MemberDetailPage({
   params,
@@ -30,9 +19,9 @@ export default async function MemberDetailPage({
     <div>
       <PageHead title={member.name} lead={member.role} back={{ href: "/about/committee", label: tNav("committee") }} long />
 
-      <div className="mx-auto max-w-6xl px-4 pb-16 sm:pb-20">
-        <div className="laminate-flat grid gap-8 p-6 sm:grid-cols-[14rem_1fr] sm:p-9">
-          <div className="id-frame w-full max-w-56">
+      <div className="mx-auto max-w-308 px-4 pb-10 sm:pb-14">
+        <div className="panel grid gap-8 p-6 sm:grid-cols-[14rem_1fr] sm:p-9">
+          <div className="overflow-hidden w-full max-w-56">
             <div className="relative aspect-3/4 overflow-hidden bg-navy/10">
               {member.photo ? (
                 <Image src={member.photo} alt={member.name} fill sizes="224px" className="object-cover object-top" />

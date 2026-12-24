@@ -11,37 +11,36 @@ export default function ContactPage() {
     <div>
       <PageHead title={t("contact")} />
 
-      <div className="mx-auto grid max-w-6xl gap-5 px-4 pb-16 sm:pb-20 lg:grid-cols-[1fr_1.3fr]">
-        <div className="laminate guilloche-dark overflow-hidden text-white">
-          <span className="bridge-stripe" aria-hidden="true" />
+      <div className="mx-auto grid max-w-308 grid-cols-[minmax(0,1fr)] gap-3 px-4 pb-10 sm:pb-14 lg:grid-cols-[1fr_1.3fr]">
+        <div className="panel text-navy">
           <dl className="space-y-6 p-6 sm:p-9">
             <div>
-              <dt className="text-sm font-semibold text-white/75">{tc("addressLabel")}</dt>
+              <dt className="text-sm font-semibold text-ink/75">{tc("addressLabel")}</dt>
               <dd className="mt-1 text-lg">{tf("address")}</dd>
             </div>
             <div>
-              <dt className="text-sm font-semibold text-white/75">{tc("emailLabel")}</dt>
-              <dd className="mt-1 wrap-break-word font-heading text-2xl font-bold">
-                <a href={`mailto:${tf("email")}`} className="underline decoration-white/40 underline-offset-4 hover:decoration-white">
+              <dt className="text-sm font-semibold text-ink/75">{tc("emailLabel")}</dt>
+              <dd className="mt-1 wrap-break-word font-heading text-xl font-bold sm:text-2xl">
+                <a href={`mailto:${tf("email")}`} className="underline decoration-navy/40 underline-offset-4 hover:decoration-navy">
                   {tf("email")}
                 </a>
               </dd>
             </div>
             <div>
-              <dt className="text-sm font-semibold text-white/75">{tc("legalLabel")}</dt>
-              <dd className="mt-1 tabular-nums">{tf("siret")}</dd>
-              <dd className="tabular-nums">{tf("rna")}</dd>
+              <dt className="text-sm font-semibold text-ink/75">{tc("legalLabel")}</dt>
+              <dd className="mt-1">{tf("siret")}</dd>
+              <dd>{tf("rna")}</dd>
             </div>
           </dl>
         </div>
 
-        <form className="laminate-flat grid gap-5 p-6 sm:p-9">
+        <form className="panel grid gap-5 p-6 sm:p-9">
           <Field label={tc("formName")} name="name" required />
           <Field label={tc("formEmail")} name="email" type="email" required />
           <Field label={tc("formMessage")} name="message" multiline required />
           <button
             type="submit"
-            className="caps min-h-12 justify-self-start rounded-md bg-red px-8 font-heading text-lg font-bold text-white transition-colors hover:bg-navy"
+            className="min-h-12 justify-self-start rounded bg-red px-8 font-heading text-lg font-bold text-white transition-colors hover:bg-navy"
           >
             {tc("formSubmit")}
           </button>

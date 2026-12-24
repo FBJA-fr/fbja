@@ -1,9 +1,13 @@
+import { sampleArticles } from "@/lib/sampleNews";
+import type { NewsTopic } from "@/lib/topics";
+
 export type Locale = "fr" | "en" | "bn";
 export type LocaleString = Record<Locale, string>;
 
 export const newsItems = [
   {
     slug: "assemblee-generale-2026",
+    topic: "association" as NewsTopic,
     title: {
       fr: "FBJA tient son Assemblée générale annuelle à Paris",
       en: "FBJA holds annual General Assembly in Paris",
@@ -24,6 +28,7 @@ export const newsItems = [
   },
   {
     slug: "partenariat-rfi",
+    topic: "training" as NewsTopic,
     title: {
       fr: "Nouveau partenariat avec RFI pour la formation des jeunes journalistes",
       en: "New partnership with RFI to train young journalists",
@@ -44,6 +49,7 @@ export const newsItems = [
   },
   {
     slug: "soiree-solidarite",
+    topic: "community" as NewsTopic,
     title: {
       fr: "Soirée de solidarité pour les journalistes en exil",
       en: "Solidarity evening for exiled journalists",
@@ -62,6 +68,7 @@ export const newsItems = [
       bn: "নির্বাসিত সাংবাদিকদের পাশে দাঁড়াতে এফবিজেএ প্যারিসে একটি সংহতি সন্ধ্যার আয়োজন করে। অনুষ্ঠানে সদস্য, সহযোগী সংগঠন ও নির্বাসিত সাংবাদিকরা একত্রিত হয়ে অভিজ্ঞতা বিনিময় করেন।\n\nসন্ধ্যায় সংগৃহীত তহবিল দিয়ে দেশত্যাগে বাধ্য হওয়া সহকর্মীদের জন্য একটি সহায়তা কার্যক্রম (আইনি সহায়তা, জরুরি আবাসন, পেশাগত নেটওয়ার্কিং) পরিচালিত হবে।",
     } as LocaleString,
   },
+  ...sampleArticles,
 ];
 
 const statementsData = [
@@ -175,6 +182,13 @@ export const events = [
     location: "Paris",
     startDate: "2027-01-24",
   },
+  { slug: "visite-redaction", title: { fr: "Visite d'une rédaction parisienne", en: "Visit to a Paris newsroom", bn: "প্যারিসের একটি সংবাদকক্ষ পরিদর্শন" } as LocaleString, location: "Paris", startDate: "2027-02-10" },
+  { slug: "journee-langue-maternelle-2027", title: { fr: "Soirée de la langue maternelle", en: "Mother language evening", bn: "মাতৃভাষা দিবসের সন্ধ্যা" } as LocaleString, location: "Paris", startDate: "2027-02-20" },
+  { slug: "atelier-podcast", title: { fr: "Atelier : créer son premier podcast", en: "Workshop: making your first podcast", bn: "কর্মশালা: প্রথম পডকাস্ট তৈরি" } as LocaleString, location: "Paris", startDate: "2027-04-08" },
+  { slug: "journee-liberte-presse-2027", title: { fr: "Rencontre pour la Journée de la liberté de la presse", en: "World Press Freedom Day meeting", bn: "সংবাদমাধ্যম স্বাধীনতা দিবসের আলোচনা" } as LocaleString, location: "Paris", startDate: "2027-05-03" },
+  { slug: "assemblee-generale-ete", title: { fr: "Assemblée générale annuelle", en: "Annual General Assembly", bn: "বার্ষিক সাধারণ সভা" } as LocaleString, location: "Paris", startDate: "2026-06-14" },
+  { slug: "atelier-pige", title: { fr: "Atelier : vivre de la pige", en: "Workshop: making a living as a freelancer", bn: "কর্মশালা: ফ্রিল্যান্স সাংবাদিকতায় জীবিকা" } as LocaleString, location: "Paris", startDate: "2026-04-18" },
+  { slug: "soiree-solidarite-2026", title: { fr: "Soirée de solidarité", en: "Solidarity evening", bn: "সংহতি সন্ধ্যা" } as LocaleString, location: "Paris", startDate: "2026-03-21" },
 ];
 
 export const trainings = [
@@ -220,15 +234,36 @@ export const trainings = [
     } as LocaleString,
     level: { fr: "Tous niveaux", en: "All levels", bn: "সকল স্তর" } as LocaleString,
   },
+  {
+    slug: "formation-verification",
+    title: { fr: "Formation : vérifier photos et vidéos", en: "Training: verifying photos and videos", bn: "প্রশিক্ষণ: ছবি ও ভিডিও যাচাই" } as LocaleString,
+    description: { fr: "Remonter à la source d'une image et reconnaître les montages les plus courants.", en: "Trace an image to its source and spot the most common manipulations.", bn: "ছবির উৎস খুঁজে বের করা এবং প্রচলিত কারসাজি চেনা।" } as LocaleString,
+    level: { fr: "Tous niveaux", en: "All levels", bn: "সকল স্তর" } as LocaleString,
+  },
+  {
+    slug: "formation-podcast",
+    title: { fr: "Formation : raconter en audio", en: "Training: storytelling in audio", bn: "প্রশিক্ষণ: শব্দে গল্প বলা" } as LocaleString,
+    description: { fr: "Écrire pour l'oreille, enregistrer proprement et monter un premier épisode.", en: "Write for the ear, record cleanly and edit a first episode.", bn: "শোনার জন্য লেখা, পরিষ্কার রেকর্ডিং এবং প্রথম পর্ব সম্পাদনা।" } as LocaleString,
+    level: { fr: "Débutant", en: "Beginner", bn: "প্রাথমিক" } as LocaleString,
+  },
+  {
+    slug: "formation-donnees",
+    title: { fr: "Formation : trouver des sujets dans les données", en: "Training: finding stories in data", bn: "প্রশিক্ষণ: তথ্য-উপাত্তে সংবাদ খোঁজা" } as LocaleString,
+    description: { fr: "Lire un tableau de chiffres publics et en tirer une question d'enquête.", en: "Read a table of public figures and turn it into a reporting question.", bn: "সরকারি পরিসংখ্যান পড়া এবং তা থেকে অনুসন্ধানের প্রশ্ন তৈরি।" } as LocaleString,
+    level: { fr: "Intermédiaire", en: "Intermediate", bn: "মধ্যবর্তী" } as LocaleString,
+  },
 ];
 
 export const galleryImages = [
-  { caption: { fr: "AG annuelle 2026", en: "2026 Annual Assembly", bn: "২০২৬ বার্ষিক সাধারণ সভা" } as LocaleString },
-  { caption: { fr: "Atelier fact-checking", en: "Fact-checking workshop", bn: "ফ্যাক্ট-চেকিং কর্মশালা" } as LocaleString },
-  { caption: { fr: "Soirée de solidarité", en: "Solidarity evening", bn: "সংহতি সন্ধ্যা" } as LocaleString },
-  { caption: { fr: "Signature partenariat RFI", en: "RFI partnership signing", bn: "আরএফআই চুক্তি স্বাক্ষর" } as LocaleString },
-  { caption: { fr: "Rencontre des membres", en: "Members meetup", bn: "সদস্যদের মিলনমেলা" } as LocaleString },
-  { caption: { fr: "Conférence de presse", en: "Press conference", bn: "সংবাদ সম্মেলন" } as LocaleString },
+  { caption: { fr: "AG annuelle 2026", en: "2026 Annual Assembly", bn: "২০২৬ বার্ষিক সাধারণ সভা" } as LocaleString, image: "/images/news-assembly.jpg" },
+  { caption: { fr: "Atelier fact-checking", en: "Fact-checking workshop", bn: "ফ্যাক্ট-চেকিং কর্মশালা" } as LocaleString, image: "/images/news-workshop.jpg" },
+  { caption: { fr: "Soirée de solidarité", en: "Solidarity evening", bn: "সংহতি সন্ধ্যা" } as LocaleString, image: "/images/news-solidarity.jpg" },
+  { caption: { fr: "Signature partenariat RFI", en: "RFI partnership signing", bn: "আরএফআই চুক্তি স্বাক্ষর" } as LocaleString, image: "/images/news-partnership.jpg" },
+  { caption: { fr: "Rencontre des membres", en: "Members meetup", bn: "সদস্যদের মিলনমেলা" } as LocaleString, image: "/images/news-members.jpg" },
+  { caption: { fr: "Conférence de presse", en: "Press conference", bn: "সংবাদ সম্মেলন" } as LocaleString, image: "/images/hero-press-1.jpg" },
+  { caption: { fr: "Le bureau et les membres réunis", en: "Committee and members together", bn: "কমিটি ও সদস্যরা একসঙ্গে" } as LocaleString, image: "/images/hero-v5.jpg" },
+  { caption: { fr: "Conférence publique", en: "Public conference", bn: "উন্মুক্ত সম্মেলন" } as LocaleString, image: "/images/hero-press-2.jpg" },
+  { caption: { fr: "Le public d'une rencontre", en: "Audience at a meeting", bn: "আলোচনা সভার শ্রোতারা" } as LocaleString, image: "/images/hero-press-3.jpg" },
 ];
 
 export const resources = [
@@ -244,6 +279,9 @@ export const resources = [
     title: { fr: "Charte de déontologie FBJA", en: "FBJA code of ethics", bn: "এফবিজেএ নীতিমালা সনদ" } as LocaleString,
     type: "PDF",
   },
+  { title: { fr: "Modèle de commande pour pigiste", en: "Commission template for freelancers", bn: "ফ্রিল্যান্সারদের জন্য ফরমাশপত্রের নমুনা" } as LocaleString, type: "PDF" },
+  { title: { fr: "Liste de contrôle : vérifier une image", en: "Checklist: verifying an image", bn: "চেকলিস্ট: ছবি যাচাই" } as LocaleString, type: "PDF" },
+  { title: { fr: "Aide-mémoire sécurité numérique", en: "Digital security cheat sheet", bn: "ডিজিটাল নিরাপত্তার সংক্ষিপ্ত নির্দেশিকা" } as LocaleString, type: "PDF" },
 ];
 
 export const partners = [
@@ -264,4 +302,8 @@ export const pressItems = [
     title: { fr: "FBJA dans les médias : revue de presse", en: "FBJA in the media: press review", bn: "গণমাধ্যমে এফবিজেএ: প্রেস রিভিউ" } as LocaleString,
     date: "2026-04-08",
   },
+  { title: { fr: "Présentation de l'association et de son bureau", en: "About the association and its committee", bn: "সংগঠন ও কমিটির পরিচিতি" } as LocaleString, date: "2026-09-01" },
+  { title: { fr: "Logo FBJA et règles d'utilisation", en: "FBJA logo and how to use it", bn: "এফবিজেএ-র লোগো ও ব্যবহারের নিয়ম" } as LocaleString, date: "2026-07-10" },
+  { title: { fr: "Programme des événements 2026-2027", en: "Events programme 2026-2027", bn: "২০২৬-২০২৭ সালের অনুষ্ঠানসূচি" } as LocaleString, date: "2026-11-15" },
+  { title: { fr: "Demander un entretien ou un intervenant", en: "Requesting an interview or a speaker", bn: "সাক্ষাৎকার বা বক্তার জন্য অনুরোধ" } as LocaleString, date: "2026-10-02" },
 ];

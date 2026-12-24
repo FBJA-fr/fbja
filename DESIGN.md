@@ -1,220 +1,85 @@
 ---
 name: FBJA
-description: A press credential for a Paris-Dhaka journalists' association; cool laminate, navy band, bridge stripe.
+description: Plain, professional press-organisation site; white, navy, pale blue and red blocks, straight edges, whole photos.
 colors:
-  navy: "#0b2545"
-  navy-deep: "#071a33"
-  press-red: "#a32433"
-  bridge-red: "#c8202f"
-  bangladesh-green: "#006a4e"
-  laminate-ground: "#e7edf3"
-  card-paper: "#f6f9fc"
-  ink: "#0c1a2c"
+  navy: "#002060"
+  navy-deep: "#001540"
+  blue: "#2158b8"
+  mist: "#dbe7fa"
+  red: "#c8101c"
+  green: "#006a4e"
+  paper: "#ffffff"
+  ink: "#14203a"
 typography:
   display:
-    fontFamily: "Barlow Condensed, Arial, Helvetica, sans-serif"
-    fontSize: "clamp(2.75rem, 7.2vw, 5.5rem)"
-    fontWeight: 800
-    lineHeight: 0.92
-    letterSpacing: "-0.025em"
-  headline:
-    fontFamily: "Barlow Condensed, Arial, Helvetica, sans-serif"
-    fontSize: "1.5rem"
+    fontFamily: "Libre Franklin, Anek Bangla, Arial, sans-serif"
     fontWeight: 700
-    lineHeight: 1.2
-  title:
-    fontFamily: "Barlow Condensed, Arial, Helvetica, sans-serif"
-    fontSize: "1.125rem"
-    fontWeight: 600
-    lineHeight: 1.375
   body:
-    fontFamily: "Barlow, Arial, Helvetica, sans-serif"
+    fontFamily: "Libre Franklin, Anek Bangla, Arial, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.55
-  label:
-    fontFamily: "Barlow Condensed, Arial, Helvetica, sans-serif"
-    fontSize: "0.95rem"
-    fontWeight: 700
-    letterSpacing: "0.04em"
 rounded:
-  control: "6px"
-  card: "14px"
-  photo-frame: "3px"
-spacing:
-  page-gutter: "16px"
-  card-pad: "32px"
-  stack: "24px"
-components:
-  button-primary:
-    backgroundColor: "{colors.press-red}"
-    textColor: "#ffffff"
-    typography: "{typography.label}"
-    rounded: "{rounded.control}"
-    padding: "0 28px"
-    height: "48px"
-  button-primary-hover:
-    backgroundColor: "{colors.navy}"
-  button-secondary:
-    backgroundColor: "transparent"
-    textColor: "{colors.navy}"
-    rounded: "{rounded.control}"
-    padding: "0 24px"
-    height: "48px"
-  button-secondary-hover:
-    backgroundColor: "{colors.navy}"
-    textColor: "#ffffff"
-  button-nav-cta:
-    backgroundColor: "{colors.navy}"
-    textColor: "#ffffff"
-    rounded: "{rounded.control}"
-    padding: "0 20px"
-    height: "44px"
-  button-nav-cta-hover:
-    backgroundColor: "{colors.press-red}"
-  card-flat:
-    backgroundColor: "{colors.card-paper}"
-    rounded: "{rounded.card}"
-  page-head:
-    backgroundColor: "{colors.navy}"
-    textColor: "#ffffff"
-    rounded: "{rounded.card}"
-  field-input:
-    backgroundColor: "#ffffff"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    height: "48px"
-  nav-bar:
-    backgroundColor: "{colors.card-paper}"
-    textColor: "{colors.navy}"
-    height: "44px"
-  footer:
-    backgroundColor: "{colors.navy-deep}"
-    textColor: "#ffffff"
+  button: "4px"
+  field: "6px"
+  photo: "0"
 ---
 
 # Design System: FBJA
 
 ## Overview
 
-**Creative North Star: "Carte de Presse"**
-
-The site is a credential. Every surface should read as an issued, verifiable document: a name, a seat, a legal number, faces that vouch. It is a cool laminate card on a cool laminate ground, with a navy band, fine security line-work, and a four-colour seam that ties Paris to Dhaka.
-
-Density is calm and ordered. Identity data is set like card fields (small label, condensed value) rather than marketing copy. Emphasis is rationed: the full credential treatment (navy band, stripe, guilloche) marks the structural moments, and everything else is a quiet flat card or a ruled list. The system should be recognizable with all copy removed.
-
-**Key Characteristics:**
-- Navy band, paper body, guilloche line pattern, bridge stripe seam, on structural pieces only.
-- Condensed display over a humane grotesque body; giant caps for page titles only.
-- Fielded identity data (dl rows, framed ID portraits, the official logo) as the signature.
-- Lists are ruled rows inside one flat panel, not card grids.
-- Trilingual (EN/FR/BN); Bengali switches to Noto Sans Bengali with taller leading and no forced caps.
+A plain press-organisation site, modelled on real ones: hero from the National Press Club of Australia, news from RSF, photo and colour blocks from CPJ, navigation bar from a reference the user supplied. The site is light: white pages with a soft blue glow at the top, everything inside the content column, pale panels, small type steps and room between sections. The homepage is the reference. Edge-to-edge panels, navy plates behind titles and giant numbers were tried and rejected as heavy. Themed looks ("Carte de Presse", "Métro Enamel", "Congress House") were rejected as unprofessional.
 
 ## Colors
 
-Cool blue-grey laminate with a navy anchor and two flag reds/greens used as small, deliberate marks.
-
-### Primary
-- **Passport Navy** (navy): page-header and hero band, headings, nav CTA, secondary outline, selection, scrollbar, guilloche-dark.
-- **Credential Red** (press-red): the in-content primary action fill, active nav underline, hero tagline accent, nav CTA hover.
-
-### Secondary
-- **Bangladesh Green** (bangladesh-green): focus ring, green guilloche arc, stripe segment.
-- **Bridge Red** (bridge-red): stripe segments only.
-
-### Neutral
-- **Laminate Ground** (laminate-ground): page background.
-- **Card Paper** (card-paper): flat cards, sticky header, action strip.
-- **Night Ink** (ink): body text (often at 80% opacity), field text.
-- **Deep Navy** (navy-deep): footer.
-
-### Named Rules
-**The Small Flag Rule.** Red and green appear as marks (stripe, primary button, focus), never as large fills. Navy carries the mass.
-**The Single Action Rule.** Red fill is reserved for the in-content primary action (join); the nav CTA and all secondary actions are navy.
+- **Navy**: menu bar, titles and headings, main buttons, upcoming event dates.
+- **Deep navy**: footer, menu bar once scrolled, homepage hero gradient.
+- **Blue**: dates, roles, text links.
+- **Mist**: the glow behind page openings; at 40% for panels; at 50% for the homepage team band.
+- **Red**: join button, join blocks, submit buttons, the "Next event" tag, the current menu item. Nothing else.
+- **Green**: focus ring on light surfaces. Focus is white on navy and red.
 
 ## Typography
 
-**Display Font:** Barlow Condensed (Arial fallback), weights 500-800
-**Body Font:** Barlow (Arial fallback), weights 400-700
-**Bengali:** Noto Sans Bengali replaces both under `lang=bn`.
-
-**Character:** Condensed, tight display like a printed card; plain readable body.
-
-### Hierarchy
-- **Display** (800, clamp 2.75rem-5.5rem, 0.92, uppercase): homepage h1 and mission title (2.25-3rem). Bengali hero caps to clamp 2rem-3.75rem.
-- **Page title** (800, 2.25rem, 3.75rem from sm, uppercase): PageHead h1. Long titles (articles, statements) use 700, 1.875-3rem, sentence case.
-- **Headline** (700, 1.5-1.875rem, sentence case): every section heading.
-- **Title** (600, 1.125rem, snug): field values, row titles.
-- **Body** (400, 1.0625rem, 1.55; Bengali 1.75): paragraphs, lead max ~42rem.
-- **Label** (600-700, 0.95rem, +0.04em, uppercase): buttons and nav; field keys are 0.875rem semibold navy at 75%.
-
-### Named Rules
-**The Caps Are Rationed Rule.** Uppercase display is for page titles, the hero and the mission title. Section headings are sentence case.
-**The No Forced Caps in Bengali Rule.** `.caps` becomes normal case and zero tracking in `bn`.
+Libre Franklin for everything; Anek Bangla takes over for Bengali characters, with taller leading. Mixed case only. Section headings are 30px, 36px from 640px, with -0.02em tracking.
 
 ## Layout
 
-Single centered column, max width 72rem (`max-w-6xl`), 16px page gutters. Every inner page opens with the PageHead card; the homepage opens with the hero card, split 1.35fr / 1fr at 1024px and up, stacking below. Spacing rhythm is 8/12/16/24/32px inside cards, ~56px between sections. News, statements, events and training are ruled rows (1px navy at 15%) inside one flat panel; news carries one lead story. Committee and homepage team are equal-size framed portraits with no lead card. Touch targets are at least 44px (nav) and 48px (actions, fields).
-
-## Elevation & Depth
-
-Layered soft shadows on cards, tonal contrast elsewhere. Photos do not zoom on hover.
-
-### Shadow Vocabulary
-- **Laminate** (`inset 0 1px 0 rgb(255 255 255/.85), 0 1px 2px rgb(11 37 69/.14), 0 18px 32px -16px rgb(11 37 69/.38)`): panels with band, mission and dark panels, image tiles.
-- **Laminate flat** (`0 1px 2px rgb(11 37 69/.12), 0 6px 14px -8px rgb(11 37 69/.28)`): the default secondary surface, on card paper.
-- **Laminate hero** (four-layer, to `0 44px 64px -28px rgb(11 37 69/.5)`): the hero and the PageHead card.
-- **Header hairline** (`0 1px 2px rgb(11 37 69/.12)`).
-
-### Named Rules
-**The Navy Shadow Rule.** Shadows are tinted navy, always soft and offset downward; never black, never hard-offset.
-**The Flat Default Rule.** New secondary surfaces are flat cards. Full guilloche is reserved for the hero, the page header body, mission panels and dark panels.
+Content column is `max-w-308` with 16px gutters (1200px of content). Homepage sections use `py-10 sm:py-14`; inner pages end with `pb-10 sm:pb-14`. Panels sit 12px apart inside the column. Only the draggable committee row runs past it. One strong colour block per page at most (the red Join block).
 
 ## Shapes
 
-Small laminate corners: 14px on cards, 6px on buttons and fields, 3px on ID photo frames (5px white mat with 1px navy hairline). The bridge stripe (6px tall, four segments: navy, red, green, red) is a structural seam: under the header and in nav dropdowns, under the PageHead and hero bands, on mission and press-desk panels, on contact, and above the footer. It does not appear on list cards. A guilloche radial-line pattern textures paper and navy surfaces.
+Straight edges. Buttons, tags and small controls have a 4px radius, form fields 6px. Shadows only on things that float (dropdowns, the member dialog, scroll-to-top).
+
+## Photos
+
+Show the whole photo: keep the box close to the photo's own shape (16:9 for the group photo). Below 1024px a photo stacks above its text at full width. Portraits are transparent cut-outs standing at the bottom of their panel.
 
 ## Components
 
-### Buttons
-- **Shape:** 6px radius, min height 48px, condensed uppercase.
-- **Primary:** Credential Red fill, white text, 28px horizontal padding; hover to navy. In-content only.
-- **Secondary:** 2px navy outline, navy text; hover fills navy with white text.
-- **Nav CTA:** navy fill, white text, 44px high; hover to red.
+- **Primary button**: red with white bold text on light surfaces; white with navy text on navy and red.
+- **PageHead**: navy title with the letterhead's two slanted bars, optional lead, no photo, over the glow. Articles, statements and member pages (`long`) have a smaller title without the bars.
+- **Heading**: section title with smaller bars and a hairline running to an optional "view all".
+- **Tiles / Tile**: row of 2 or 3 pale panels in the column. Centred text on top, then a photo (3:2) or pale characters (a day, "PDF", initials). Linked tiles shade blue and turn their photo grey on hover.
+- **Homepage news**: the lead story large on the left, the others stacked beside it, photo on the right. Same panels and hover as Tile, text aligned left. The user asked to keep this arrangement instead of three equal tiles.
+- **.panel**: flat pale block for forms, contact and legal details, member details.
+- **Events** (`EventBoard`): the next event as a photo card with its date and countdown; the others as pale tiles with the day, paler once past. The sweep on hover is only on the homepage.
+- **Press** (`PressBoard`): releases as a ruled list beside a pale press desk panel.
+- **Navigation**: logo, About, News, Activities, Press Room, Contact, EN/বাংলা/FR toggle (current language white), red join button. From 768px a white masthead (large logo, tagline, and from 1024px the email) sits above a solid navy full-width strip; as the page scrolls that same logo shrinks straight down into the bar, the menu slides right to make room, and the strip becomes a floating deep navy pill (scroll-linked, in globals.css; instant with reduced motion). Logo, first menu label and join button sit on the edges of the content column; the pill overhangs it by 20px each side. The earlier translucent glass bar was rejected: it changed tint with every photo and nothing lined up. The open or current item is a white pill. A group opens a rounded white card with a photo and links with one-line descriptions, on hover, tap or keyboard. Three steps: from 1024px everything is in the bar; from 768px the links stay in the bar while language and join button move into a small menu card behind an icon button; below 768px everything is in the menu card, links as an accordion. From 1024px pages start underneath the bar; below that it has its own navy row. `src/lib/nav.ts` is the single list for header, mobile menu and footer; each page appears once.
+- **Homepage statement**: only the latest one, centred. The word "Statement" sits between one red and one navy slanted bar, with thin red and navy lines that slide in on load and fade towards the edges, over a soft pale blue glow; the headline is the largest text on the page after the hero (`.ink-in`), then the date, a button and "view all". The thick letterhead bars were dropped as dated. Statements are not repeated in the news list. Rejected: navy block with the scanned letter, long text, several statements, a band attached to the hero, a pulsing dot.
+- **News page**: topic pills (current one navy), one large story with the photo left and text right, then tiles in rows of three, ten stories a page, then page numbers (current one navy, gaps as an ellipsis). Topic and page live in the address. An article ends with three others, same topic first.
+- **Committee portraits** (`MembersDirectory`): tall panels with cut-out portraits (`public/images/portraits/<slug>.webp`, 640x800, transparent, made from `public/images/members`; every head the same: hair at 45px, chin at 545px, face centred, so the row lines up), modelled on a video the user supplied. In colour by default; pointing shades the panel and turns the photo grey. Homepage: the first five, side by side, role and name appear on hover (always shown on touch), no dragging. "See the full committee" opens the committee page with the portraits travelling from the homepage into its row (view transition), after which the row shifts sideways and back to show it can be dragged. Committee page (`TeamRow`): no photo header; a large navy title on pale blue, then everyone in one draggable row, sized by window height so whole portraits fit on short screens, with a red "Drag" disc at the mouse and arrow buttons, names always shown. The biography popup (`MemberModal`) is the same shaded panel grown larger, with the text beside it. A member with a new photo needs a cut-out too.
+- **Photo frames** (`.frame`): the site's own lively touch. As a photo scrolls in, the logo's red and navy bars sweep across it diagonally and uncover it. Section title bars slide in and their line draws out; event cards, portraits and short text columns rise one after another. Scrolling only starts these; each then plays at its own calm speed (about 1 to 2 seconds). Tying them to the scroll distance was rejected as too fast. A copy of a reference video (stepped section edges, a frozen photo with cards travelling over it) was rejected.
+- **Hero slideshow**: four photos, 6s each, crossfade, thumbnails and a pause button; reduced motion shows the first only.
 
-### Page Header (signature)
-Laminate-hero card: navy band with the title, bridge stripe, guilloche body with an optional lead paragraph and back link. Opens every inner page.
+## Motion
 
-### Hero Card
-Navy band with name and association number, bridge stripe, guilloche body with display h1, the three official names as a `dl`, seat and languages, and the official FBJA logo in the right column (never redrawn), then a paper action strip. Entrance is a 0.9s rise with one glare sweep.
-
-### Cards / Containers
-Flat card (14px, card paper, flat shadow, no stripe) is the default. Team members are `.id-frame` portraits, equal size. Lists are divided rows inside one flat panel.
-
-### Inputs / Fields
-Field component: always-visible label above (0.875rem semibold navy), white control, 6px radius, 1px navy border at 40% (full on hover/focus), 48px minimum height.
-
-### Navigation
-Sticky paper bar with logo, condensed uppercase links in navy at 70% (100% on hover), active link marked by a 3px red inset underline. Dropdowns are paper panels with a bridge stripe top. Below 1024px a Menu button opens a full-width list. Bridge stripe closes the header.
-
-### Footer
-Deep navy with bridge stripe on top; logo, address, email, links and legal identifiers (SIRET, RNA) in white at 75%.
-
-### Sample Note
-A small ink-70% line that labels placeholder content as sample data.
+Calm and short, defined once in globals.css. Hero photos zoom slowly; titles rise in on load; cards rise in as they scroll into view, plain text and list rows stay still; large photos settle to their real framing; menus and questions open smoothly; linked panels shade blue and their photo turns grey on hover. Only homepage event cards have `.sweep`: navy slides in from the left and the text turns white. Sliding everywhere was rejected as too much. No bouncing, spinning or typing effects. Everything is off with reduced motion, and content never depends on it.
 
 ## Do's and Don'ts
 
-### Do:
-- **Do** open every inner page with PageHead.
-- **Do** use flat cards or ruled rows for secondary content; keep guilloche and stripe for structural pieces.
-- **Do** present identity facts as label/value fields, and use Field for every form input.
-- **Do** keep focus as a 2px green outline with 3px offset.
-- **Do** label sample content with SampleNote.
-- **Do** respect reduced motion (reveal and card animations turn off).
-
-### Don't:
-- **Don't** use red as a large fill, in the nav, or for secondary actions.
-- **Don't** redraw the FBJA logo; use public/images/fbja-logo.png.
-- **Don't** set section headings in giant caps or put the stripe on list cards.
-- **Don't** revert to a news-portal layout of hero, event tiles, and three-column desk.
+- Do open every inner page with PageHead.
+- Don't put buttons in the homepage hero.
+- Don't add curves, pills or decorative themes to page content. The navigation bar is the only pill-shaped element.
+- Don't redraw the logo; use public/images/fbja-logo.png.

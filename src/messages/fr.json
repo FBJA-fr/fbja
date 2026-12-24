@@ -22,7 +22,21 @@
     "membership": "Adhésion",
     "partners": "Partenaires",
     "press": "Espace presse",
-    "contact": "Contact"
+    "contact": "Contact",
+    "aboutFbja": "La FBJA",
+    "newsMedia": "Actualités",
+    "activities": "Activités",
+    "desc": {
+      "aboutFbja": "Notre mission, notre vision, nos valeurs",
+      "committee": "Les personnes qui dirigent l'association",
+      "partners": "Médias et organisations autour de la FBJA",
+      "news": "Les dernières nouvelles de l'association",
+      "statements": "Positions officielles et condoléances",
+      "gallery": "Photos de nos événements",
+      "events": "Assemblées, conférences et rencontres",
+      "training": "Ateliers pour les journalistes",
+      "resources": "Statuts, guides et documents"
+    }
   },
   "footer": {
     "address": "43 Rue des Panoyaux, 75020 Paris",
@@ -115,10 +129,6 @@
     "emailUs": "Écrivez-nous",
     "visitUs": "Nous rendre visite",
     "legalTitle": "Informations légales",
-    "cardSeat": "Siège",
-    "cardNumber": "N° d'association",
-    "cardLanguages": "Langues",
-    "cardLanguagesValue": "বাংলা · Français · English",
     "committeeLead": "Les personnes derrière la carte",
     "viewCommittee": "Voir tout le bureau",
     "pressDeskTitle": "Salle de presse",
@@ -126,14 +136,26 @@
     "joinFaqTitle": "Avant de candidater",
     "navMenu": "Menu",
     "navClose": "Fermer",
+    "slidesPause": "Mettre le diaporama en pause",
+    "slidesPlay": "Lancer le diaporama",
+    "slidesShow": "Afficher la photo {n}",
     "skip": "Aller au contenu",
+    "teamDrag": "Glisser",
+    "teamPrevious": "Membres précédents",
+    "teamNext": "Membres suivants",
     "roles": {
+      "training": "Cellule Formation et développement des compétences de la FBJA",
+      "communicationsAssistant": "Assistant, cellule Communication de la FBJA",
+      "eventsHead": "Responsable de la cellule Événementiel de la FBJA",
+      "itHead": "Responsable de la cellule Informatique et technologies de la FBJA",
+      "coCoordinator": "Co-coordinateur de la FBJA",
+      "jointSpokesperson": "Porte-parole adjoint de la FBJA",
+      "treasurer": "Trésorier et secrétaire aux finances de la FBJA",
+      "communications": "Cellule communication et relations publiques de la FBJA",
       "coordinator": "Coordinateur de la FBJA",
       "spokesperson": "Porte-parole de la FBJA",
-      "planning": "Cellule planification et événements",
       "member": "Membre de la FBJA"
-    },
-    "sampleNote": "Éléments d'exemple affichés en attendant la publication de vraies actualités, événements et communiqués."
+    }
   },
   "about": {
     "intro": "FBJA rassemble les journalistes franco-bangladais en France pour défendre le professionnalisme, la liberté de la presse et la solidarité entre confrères.",
@@ -181,8 +203,26 @@
     "formMessage": "Message",
     "formSubmit": "Envoyer"
   },
+  "news": {
+    "all": "Tous",
+    "topics": {
+      "association": "Vie de l'association",
+      "freedom": "Liberté de la presse",
+      "training": "Formation",
+      "profession": "Métier",
+      "community": "Communauté"
+    },
+    "none": "Aucun article sur ce sujet pour le moment.",
+    "topicsLabel": "Sujets",
+    "pagesLabel": "Pages",
+    "previous": "Page précédente",
+    "following": "Page suivante",
+    "readNext": "À lire aussi",
+    "pdf": "Télécharger le PDF"
+  },
   "events": {
-    "next": "Prochain événement"
+    "next": "Prochain événement",
+    "past": "Événement passé"
   },
   "placeholder": {
     "comingSoon": "Contenu à venir."

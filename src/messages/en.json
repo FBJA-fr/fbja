@@ -22,7 +22,21 @@
     "membership": "Membership",
     "partners": "Partners",
     "press": "Press Room",
-    "contact": "Contact"
+    "contact": "Contact",
+    "aboutFbja": "About FBJA",
+    "newsMedia": "News",
+    "activities": "Activities",
+    "desc": {
+      "aboutFbja": "Our mission, vision and values",
+      "committee": "The people who run the association",
+      "partners": "Media and organisations around FBJA",
+      "news": "Latest stories from the association",
+      "statements": "Official positions and condolences",
+      "gallery": "Photos from our events",
+      "events": "Assemblies, conferences and meetups",
+      "training": "Workshops for working journalists",
+      "resources": "Bylaws, guides and documents"
+    }
   },
   "footer": {
     "address": "43 Rue des Panoyaux, 75020 Paris, France",
@@ -115,10 +129,6 @@
     "emailUs": "Email us",
     "visitUs": "Visit us",
     "legalTitle": "Legal information",
-    "cardSeat": "Seat",
-    "cardNumber": "Association no.",
-    "cardLanguages": "Languages",
-    "cardLanguagesValue": "বাংলা · Français · English",
     "committeeLead": "The people behind the card",
     "viewCommittee": "See the full committee",
     "pressDeskTitle": "Press desk",
@@ -126,14 +136,26 @@
     "joinFaqTitle": "Before you apply",
     "navMenu": "Menu",
     "navClose": "Close",
+    "slidesPause": "Pause slideshow",
+    "slidesPlay": "Play slideshow",
+    "slidesShow": "Show photo {n}",
     "skip": "Skip to content",
+    "teamDrag": "Drag",
+    "teamPrevious": "Previous members",
+    "teamNext": "Next members",
     "roles": {
+      "training": "Training and Skill Development Cell of FBJA",
+      "communicationsAssistant": "Assistant, Communications Cell of FBJA",
+      "eventsHead": "Head of Event Management Cell of FBJA",
+      "itHead": "Head of Information and Technology Cell of FBJA",
+      "coCoordinator": "Co-Coordinator of FBJA",
+      "jointSpokesperson": "Joint Spokesperson of FBJA",
+      "treasurer": "Treasurer and Finance Secretary of FBJA",
+      "communications": "Communications and Public Relations Cell of FBJA",
       "coordinator": "Coordinator of FBJA",
       "spokesperson": "Spokesperson of FBJA",
-      "planning": "Planning and Event Management Cell",
       "member": "Member of FBJA"
-    },
-    "sampleNote": "Sample items shown until real news, events and releases are published."
+    }
   },
   "about": {
     "intro": "FBJA brings together French-Bangladeshi journalists in France to defend professionalism, press freedom, and solidarity among peers.",
@@ -181,8 +203,26 @@
     "formMessage": "Message",
     "formSubmit": "Send"
   },
+  "news": {
+    "all": "All",
+    "topics": {
+      "association": "Association",
+      "freedom": "Press freedom",
+      "training": "Training",
+      "profession": "Profession",
+      "community": "Community"
+    },
+    "none": "No articles on this topic yet.",
+    "topicsLabel": "Topics",
+    "pagesLabel": "Pages",
+    "previous": "Previous page",
+    "following": "Next page",
+    "readNext": "Read next",
+    "pdf": "Download the PDF"
+  },
   "events": {
-    "next": "Next event"
+    "next": "Next event",
+    "past": "Past event"
   },
   "placeholder": {
     "comingSoon": "Content coming soon."

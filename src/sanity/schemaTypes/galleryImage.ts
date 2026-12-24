@@ -5,8 +5,8 @@ export default defineType({
   title: "Galerie / Gallery",
   type: "document",
   fields: [
-    defineField({ name: "image", title: "Image", type: "image", options: { hotspot: true } }),
+    defineField({ name: "image", title: "Image", type: "image", options: { hotspot: true }, validation: (rule) => rule.required() }),
     defineField({ name: "caption", title: "Légende", type: "localeString" }),
-    defineField({ name: "eventRef", title: "Événement lié (optionnel)", type: "reference", to: [{ type: "event" }] }),
   ],
+  preview: { select: { title: "caption.en", fr: "caption.fr", bn: "caption.bn", media: "image" }, prepare: ({ title, fr, bn, media }) => ({ title: title || fr || bn, media }) },
 });
