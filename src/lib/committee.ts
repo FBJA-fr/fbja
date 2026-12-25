@@ -125,7 +125,7 @@ const rawCommittee: Omit<CommitteeMember, "slug">[] = [
     socials: { facebook: "", linkedin: "", x: "" },
   },
   {
-    name: "MD: Nazmul Hasan",
+    name: "MD. Nazmul Hasan",
     role: "Training and Skill Development Cell of FBJA",
     outlet: "Freelance Journalist, Columnist",
     photo: "/images/members/nazmul-hasan.jpeg",
@@ -163,12 +163,6 @@ const rawCommittee: Omit<CommitteeMember, "slug">[] = [
     socials: { facebook: "", linkedin: "", x: "" },
   },
   {
-    name: "Abdullah Al Mamun",
-    role: "Member of FBJA",
-    outlet: "24CityPost.com",
-    socials: { facebook: "", linkedin: "", x: "" },
-  },
-  {
     name: "Yeashir Arafat",
     role: "Head of Event Management Cell of FBJA",
     outlet: "Desh Rupantor · Bangla Vision",
@@ -177,17 +171,6 @@ const rawCommittee: Omit<CommitteeMember, "slug">[] = [
       en: "Yeashir Arafat was born in Cox's Bazar town, Bangladesh. His ancestral home is in Malumghat Union of Cox's Bazar District.\n\nHe earned a Master's degree in Sociology from Cox's Bazar City College in 2015. He began his journalism career at Dainik Himchhari. He later worked as a journalist for several media outlets, including Dainik Mukto Khobor, Dainik Jaijaidin, and BD Times News.\n\nHe currently serves as the France correspondent for Bangladesh's popular television channel Banglavision and the national daily newspaper Desh Rupantor. Based in France, he covers a wide range of important national and international issues, including the lives and concerns of Bangladeshi expatriates, Bangladesh–France relations, migration, culture, and social activities.\n\nThrough his reporting, he regularly highlights issues affecting the Bangladeshi community in France and brings important developments in France and Bangladesh to the attention of audiences in Bangladesh.",
       fr: "Yeashir Arafat est né dans la ville de Cox's Bazar, au Bangladesh. Sa famille est originaire de l'Union de Malumghat, dans le district de Cox's Bazar.\n\nIl a obtenu en 2015 un master en sociologie au Cox's Bazar City College. Il a commencé sa carrière dans le journalisme au quotidien Dainik Himchhari. Il a ensuite travaillé comme journaliste pour plusieurs médias, notamment Dainik Mukto Khobor, Dainik Jaijaidin et BD Times News.\n\nIl est actuellement correspondant en France de la chaîne de télévision bangladaise Banglavision et du quotidien national Desh Rupantor. Depuis la France, il couvre différents sujets d'actualité nationale et internationale, notamment les questions liées à la communauté bangladaise expatriée, aux relations entre le Bangladesh et la France, à l'immigration, à la culture et aux activités sociales.\n\nÀ travers ses reportages, il s'intéresse particulièrement aux enjeux auxquels sont confrontés les Bangladais vivant en France et aux événements importants qui concernent le Bangladesh, la France et leurs relations.",
       bn: "ইয়াছির আরাফাত কক্সবাজার শহরে জন্মগ্রহণ করেন। তার আদি নিবাস কক্সবাজার জেলার মালুমঘাট ইউনিয়নে। তিনি সমাজবিজ্ঞান বিষয়ে ২০১৫ সালে কক্সবাজার সিটি কলেজ থেকে মাস্টার্স ডিগ্রি অর্জন করেন। দৈনিক হিমছড়ি পত্রিকায় কাজের মধ্য দিয়ে তার সাংবাদিকতা জীবনের সূচনা। পরবর্তীতে দৈনিক মুক্তখবর, দৈনিক যায়যায়দিন, বিডিটাইমস নিউজসহ বিভিন্ন গণমাধ্যমে সাংবাদিক হিসেবে দায়িত্ব পালন করেন।\n\nবর্তমানে তিনি বাংলাদেশের জনপ্রিয় টেলিভিশন চ্যানেল বাংলাভিশন এবং জাতীয় দৈনিক দেশ রূপান্তর-এর ফ্রান্স প্রতিনিধি হিসেবে দায়িত্ব পালন করছেন। ফ্রান্সে থেকে তিনি প্রবাসী বাংলাদেশিদের বিভিন্ন বিষয়, বাংলাদেশ-ফ্রান্স সম্পর্ক, অভিবাসন, সংস্কৃতি ও সামাজিক কর্মকাণ্ডসহ গুরুত্বপূর্ণ জাতীয় ও আন্তর্জাতিক ঘটনা নিয়ে সংবাদ ও প্রতিবেদন তৈরি করছেন।",
-    },
-    socials: { facebook: "", linkedin: "", x: "" },
-  },
-  {
-    name: "Mamunur Rashid Mahin",
-    role: "Member of FBJA",
-    outlet: "Daily Kalbela",
-    bio: {
-      en: "Md. Mamunur Rashid (Mamun Mahin) is a young journalist and media professional from Phultola village in Juri Upazila, Moulvibazar District, Bangladesh.\n\nSince 2020, he has served as the United Arab Emirates correspondent for the popular Bangladeshi satellite television channel News24. He is currently permanently based in France.\n\nIn addition to his work with News24, he has been serving as a Special Correspondent for the Bangladeshi national daily Alokito Shokal since 2023. Since 2025, he has also been working as the France correspondent for the popular Bangladeshi national daily Kalbela.\n\nEarlier, he served as the Malaysia correspondent for SA TV from 2018 to 2019 and as Malaysia Bureau Chief of Search News from 2016 to 2020.\n\nAlongside his journalism, he has played an active role in highlighting the activities of Bangladeshi expatriates in Bangladesh and abroad, as well as social and cultural issues and important events, through the media.\n\nIn his academic career, he earned a Bachelor of Arts degree from Barlekha Degree College in 2011 and a Master's degree from Sylhet MC College in 2014. He later completed a diploma in Multimedia Design from SEGi University, Malaysia, in 2020. In the same year, he received the Malaysia Sultan Education Award.",
-      fr: "Md. Mamunur Rashid (Mamun Mahin) est un jeune journaliste et professionnel des médias, originaire du village de Phultola, dans l'upazila de Juri, district de Moulvibazar, au Bangladesh.\n\nDepuis 2020, il est correspondant aux Émirats arabes unis de la chaîne de télévision satellitaire bangladaise News24. Il vit actuellement de manière permanente en France.\n\nParallèlement à son travail pour News24, il est correspondant spécial du quotidien national bangladais Alokito Shokal depuis 2023. Depuis 2025, il est également correspondant en France du quotidien national bangladais Kalbela.\n\nAuparavant, il a été correspondant en Malaisie de SA TV de 2018 à 2019, puis chef du bureau de Malaisie de Search News de 2016 à 2020.\n\nEn parallèle de son activité journalistique, il joue un rôle actif dans la couverture médiatique des activités des Bangladais vivant au Bangladesh et à l'étranger, ainsi que des questions sociales et culturelles et des événements importants.\n\nSur le plan académique, il a obtenu une licence ès lettres au Barlekha Degree College en 2011, puis un master au Sylhet MC College en 2014. Il a ensuite obtenu un diplôme en conception multimédia à l'Université SEGi, en Malaisie, en 2020. La même année, il a reçu le prix d'excellence éducative du Sultan de Malaisie.",
-      bn: "মামুনুর রশীদ (মাহিন) একজন তরুণ সাংবাদিক ও গণমাধ্যমকর্মী। বাংলাদেশের মৌলভীবাজার জেলার জুড়ী থানার ফুলতলা গ্রামের সন্তান তিনি। ২০২০ সাল থেকে বাংলাদেশের জনপ্রিয় স্যাটেলাইট টিভি চ্যানেল নিউজ টোয়েন্টিফোর-এর সংযুক্ত আরব আমিরাত প্রতিনিধি হিসেবে দায়িত্ব পালন করার পর বর্তমানে ফ্রান্সে স্থায়ীভাবে বসবাস করছেন।\n\nতিনি নিউজ টোয়েন্টিফোর-এর পাশাপাশি ২০২৩ সাল থেকে বাংলাদেশের জাতীয় দৈনিক আলোকিত সকাল-এর বিশেষ প্রতিনিধি হিসেবে দায়িত্ব পালন করছেন। ২০২৫ সাল থেকে তিনি বাংলাদেশের জনপ্রিয় জাতীয় দৈনিক কালবেলা-এর ফ্রান্স প্রতিনিধি হিসেবে দায়িত্ব পালন করছেন।\n\nএর আগে ২০১৮ থেকে ২০১৯ সাল পর্যন্ত এসএ টিভি এর মালয়েশিয়া প্রতিনিধি এবং ২০১৬ থেকে ২০২০ সাল পর্যন্ত সার্চ নিউজ-এর মালয়েশিয়া ব্যুরো চিফ হিসেবে দায়িত্ব পালন করেন। সাংবাদিকতার পাশাপাশি তিনি দেশ-বিদেশে প্রবাসী বাংলাদেশিদের বিভিন্ন কর্মকাণ্ড, সামাজিক ও সাংস্কৃতিক বিষয় এবং গুরুত্বপূর্ণ ঘটনাবলি গণমাধ্যমে তুলে ধরার ক্ষেত্রে সক্রিয় ভূমিকা পালন করে আসছেন।\n\nশিক্ষাজীবনে তিনি ২০১১ সালে বড়লেখা ডিগ্রি কলেজ থেকে বি.এ এবং ২০১৪ সালে সিলেট এমসি কলেজ থেকে এম.এ ডিগ্রি অর্জন করেন। পরবর্তীতে ২০২০ সালে মালয়েশিয়ার সেগি ইউনিভার্সিটি থেকে মাল্টিমিডিয়া ডিজাইনে ডিপ্লোমা সম্পন্ন করেন। তিনি ২০২০ সালে মালয়েশিয়া সুলতান এডুকেশন অ্যাওয়ার্ড লাভ করেন।",
     },
     socials: { facebook: "", linkedin: "", x: "" },
   },
