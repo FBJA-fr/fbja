@@ -234,35 +234,35 @@
   },
   "seo": {
     "home": {
-      "title": "France Bangladesh Journalists Association (FBJA)",
+      "title": "FBJA: France Bangladesh Journalists Association, Paris",
       "description": "FBJA brings together French-Bangladeshi journalists in Paris: news, statements, training, events and the defence of press freedom."
     },
     "about": {
-      "title": "About the association",
+      "title": "Association of Bangladeshi journalists in France",
       "description": "The mission, vision and values of FBJA, the association of Bangladeshi and French-Bangladeshi journalists in France."
     },
     "committee": {
-      "title": "Executive committee",
+      "title": "Executive committee of the association",
       "description": "The journalists who run FBJA: coordination, spokespeople, finance, communications, training and events, with their biographies."
     },
     "partners": {
-      "title": "Partners",
+      "title": "Media partners in France and Bangladesh",
       "description": "The media and organisations around FBJA, between the French and the Bangladeshi press."
     },
     "news": {
-      "title": "News",
+      "title": "News from French-Bangladeshi journalists",
       "description": "News from FBJA: life of the association, press freedom, training and the work of journalists between France and Bangladesh."
     },
     "statements": {
-      "title": "Statements",
+      "title": "Statements on press freedom",
       "description": "Official statements from FBJA: positions on press freedom and the safety of journalists, and condolences."
     },
     "gallery": {
-      "title": "Photo gallery",
+      "title": "Photos of French-Bangladeshi journalists",
       "description": "Photos from FBJA: assemblies, workshops, conferences and meetings of French-Bangladeshi journalists in France."
     },
     "events": {
-      "title": "Events",
+      "title": "Events for journalists in France",
       "description": "What's on at FBJA: general assemblies, conferences, workshops and meetups for French-Bangladeshi journalists in France."
     },
     "training": {
@@ -278,11 +278,11 @@
       "description": "Press releases, press kits and the press contact of FBJA, for journalists and media covering the association."
     },
     "membership": {
-      "title": "Become a member",
+      "title": "Join the journalists' association",
       "description": "Join FBJA, the network of French-Bangladeshi journalists in France. Who can join, how to apply and common questions."
     },
     "contact": {
-      "title": "Contact",
+      "title": "Contact the association in Paris",
       "description": "Write to FBJA with a question, a partnership or a press request. The association's Paris address and email."
     }
   }

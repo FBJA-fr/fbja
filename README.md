@@ -44,7 +44,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Search engines
 
-- Set `SITE_URL` to the public address before building. Canonical links, the sitemap (`/sitemap.xml`) and share images depend on it; on Vercel the production domain is used when it is empty.
+- The public address is `https://www.fbja-fr.com`, set in `src/lib/seo.ts`. Canonical links, the sitemap (`/sitemap.xml`) and share images use it. If the site moves, set `SITE_URL` before building.
 - Titles and descriptions of the fixed pages are in `src/messages/` under `seo`. News and statements use their own title and summary.
 - Sample articles and statements are marked `noindex` and left out of the sitemap.
 - Pages are built ahead and refreshed when something is published. The build reads from Supabase, so it fails while Supabase is down.

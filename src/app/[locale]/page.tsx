@@ -67,6 +67,8 @@ export default async function Home({ params }: LocaleParams) {
           },
         }}
       />
+      {/* The name search engines show above the address */}
+      <JsonLd data={{ "@type": "WebSite", name: "France Bangladesh Journalists Association", alternateName: "FBJA", url: `${siteUrl}/` }} />
       <HomeHero slides={hero} />
 
       {/* Latest statement: the section title centred between two fading lines, then the headline as the focus */}

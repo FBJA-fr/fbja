@@ -5,7 +5,7 @@ import { routing } from "@/i18n/routing";
 /** The site's public address, without a slash at the end. */
 export const siteUrl = (
   process.env.SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
+  (process.env.NODE_ENV === "production" ? "https://www.fbja-fr.com" : "http://localhost:3000")
 ).replace(/\/$/, "");
 
 /** The fixed pages. Each has its title and description in messages/*.json under `seo`. */
@@ -94,3 +94,16 @@ export const organization = {
   name: "France Bangladesh Journalists Association",
   url: siteUrl,
 };
+
+/** A news article or statement in structured data. */
+export const articleData = (locale: string, path: string, a: { title: string; description: string; image?: string; date: string }) => ({
+  "@type": "NewsArticle",
+  headline: a.title,
+  description: a.description,
+  ...(a.image && { image: new URL(a.image, siteUrl).href }),
+  datePublished: a.date,
+  inLanguage: locale,
+  mainEntityOfPage: `${siteUrl}/${locale}${path}`,
+  author: organization,
+  publisher: organization,
+});

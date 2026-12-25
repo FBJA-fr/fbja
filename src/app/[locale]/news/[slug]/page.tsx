@@ -7,7 +7,7 @@ import Heading from "@/components/Heading";
 import { Tile, Tiles } from "@/components/Tile";
 import JsonLd from "@/components/JsonLd";
 import PageHead from "@/components/PageHead";
-import { organization, pageMetadata, siteUrl, summary } from "@/lib/seo";
+import { articleData, pageMetadata, summary } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -50,17 +50,12 @@ export default async function NewsDetailPage({ params }: Props) {
     <div>
       {item.id && (
         <JsonLd
-          data={{
-            "@type": "NewsArticle",
-            headline: item.title[loc],
-            description: summary(item.excerpt[loc]),
-            image: new URL(item.image, siteUrl).href,
-            datePublished: item.date,
-            inLanguage: locale,
-            mainEntityOfPage: `${siteUrl}/${locale}/news/${slug}`,
-            author: organization,
-            publisher: organization,
-          }}
+          data={articleData(locale, `/news/${slug}`, {
+            title: item.title[loc],
+            description: summary(item.excerpt[loc] || body),
+            image: item.image,
+            date: item.date,
+          })}
         />
       )}
       <PageHead title={item.title[loc]} lead={`${tNews(`topics.${item.topic}`)} · ${date}`} back={{ href: "/news", label: t("news") }} long />

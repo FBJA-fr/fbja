@@ -3,9 +3,10 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getStatements } from "@/lib/content";
 import type { Locale } from "@/lib/sampleData";
+import JsonLd from "@/components/JsonLd";
 import PageHead from "@/components/PageHead";
 import ZoomableImage from "@/components/ZoomableImage";
-import { pageMetadata, summary } from "@/lib/seo";
+import { articleData, pageMetadata, summary } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -40,6 +41,16 @@ export default async function StatementDetailPage({ params }: Props) {
 
   return (
     <div>
+      {statement.id && (
+        <JsonLd
+          data={articleData(locale, `/news/statements/${slug}`, {
+            title: statement.title[loc],
+            description: summary(statement.body?.[loc] || statement.title[loc]),
+            image: statement.image,
+            date: statement.date,
+          })}
+        />
+      )}
       <PageHead
         title={statement.title[loc]}
         lead={`${t("statementEyebrow")} · ${date}`}

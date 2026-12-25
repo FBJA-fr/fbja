@@ -1,4 +1,7 @@
+import { getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import JsonLd from "@/components/JsonLd";
+import { siteUrl } from "@/lib/seo";
 
 type Props = {
   title: string;
@@ -9,9 +12,22 @@ type Props = {
 };
 
 /** Page opening: navy title with the letterhead's two slanted bars, over a soft blue glow. */
-export default function PageHead({ title, lead, back, long = false }: Props) {
+export default async function PageHead({ title, lead, back, long = false }: Props) {
+  const home = `${siteUrl}/${await getLocale()}`;
   return (
     <header className="pale-top mx-auto max-w-308 px-4 pb-7 pt-8 sm:pb-9 sm:pt-10 lg:pt-28">
+      {back && (
+        <JsonLd
+          data={{
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "FBJA", item: home },
+              { "@type": "ListItem", position: 2, name: back.label, item: `${home}${back.href}` },
+              { "@type": "ListItem", position: 3, name: title },
+            ],
+          }}
+        />
+      )}
       {back && (
         <Link
           href={back.href}

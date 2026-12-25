@@ -234,35 +234,35 @@
   },
   "seo": {
     "home": {
-      "title": "France Bangladesh Journalists Association (FBJA)",
+      "title": "FBJA : association des journalistes franco-bangladais en France",
       "description": "FBJA réunit à Paris les journalistes franco-bangladais : actualités, communiqués, formations, événements et défense de la liberté de la presse."
     },
     "about": {
-      "title": "À propos de l'association",
+      "title": "Association des journalistes bangladais en France",
       "description": "La mission, la vision et les valeurs de la FBJA, l'association des journalistes bangladais et franco-bangladais en France."
     },
     "committee": {
-      "title": "Bureau exécutif",
+      "title": "Bureau exécutif de l'association",
       "description": "Les journalistes qui dirigent la FBJA : coordination, porte-parole, trésorerie, communication, formation et événements, avec leurs biographies."
     },
     "partners": {
-      "title": "Partenaires",
+      "title": "Partenaires médias en France et au Bangladesh",
       "description": "Les médias et les organisations autour de la FBJA, entre la presse française et la presse bangladaise."
     },
     "news": {
-      "title": "Actualités",
+      "title": "Actualités des journalistes franco-bangladais",
       "description": "Les actualités de la FBJA : vie de l'association, liberté de la presse, formation et métier de journaliste entre la France et le Bangladesh."
     },
     "statements": {
-      "title": "Communiqués",
+      "title": "Communiqués sur la liberté de la presse",
       "description": "Les communiqués officiels de la FBJA : prises de position sur la liberté de la presse, la sécurité des journalistes, et condoléances."
     },
     "gallery": {
-      "title": "Galerie photos",
+      "title": "Photos des journalistes franco-bangladais",
       "description": "Les photos de la FBJA : assemblées, ateliers, conférences et rencontres de journalistes franco-bangladais en France."
     },
     "events": {
-      "title": "Événements",
+      "title": "Événements pour journalistes en France",
       "description": "L'agenda de la FBJA : assemblées générales, conférences, ateliers et rencontres pour les journalistes franco-bangladais en France."
     },
     "training": {
@@ -278,11 +278,11 @@
       "description": "Communiqués, dossiers et contact presse de la FBJA, pour les journalistes et les médias qui couvrent l'association."
     },
     "membership": {
-      "title": "Devenir membre",
+      "title": "Adhérer à l'association de journalistes",
       "description": "Rejoignez la FBJA, le réseau des journalistes franco-bangladais en France. Conditions d'adhésion, demande et questions fréquentes."
     },
     "contact": {
-      "title": "Contact",
+      "title": "Contacter l'association à Paris",
       "description": "Écrivez à la FBJA pour une question, un partenariat ou une demande presse. Adresse à Paris et courriel de l'association."
     }
   }
