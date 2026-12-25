@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import { PortableText } from "next-sanity";
 import { getNews, getNewsItem } from "@/lib/content";
 import type { Locale } from "@/lib/sampleData";
 import Heading from "@/components/Heading";
@@ -39,7 +38,7 @@ export default async function NewsDetailPage({
         </div>
         <div className="article mx-auto max-w-prose space-y-5 py-8 text-lg leading-relaxed text-ink/85 sm:py-12">
           <p className="text-xl font-semibold leading-relaxed text-navy">{item.excerpt[loc]}</p>
-          {typeof body === "string" ? body.split("\n\n").map((p) => <p key={p}>{p}</p>) : <PortableText value={body} />}
+          {body.split("\n\n").map((p, i) => <p key={i} className="whitespace-pre-line">{p}</p>)}
         </div>
       </article>
 

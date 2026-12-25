@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import HeroSlides from "@/components/HeroSlides";
 
-export default function HomeHero() {
+export default function HomeHero({ slides }: { slides: string[] }) {
   const t = useTranslations("home");
 
   return (
@@ -11,7 +11,7 @@ export default function HomeHero() {
         <h1 className="rise hero-title font-bold tracking-[-0.025em] lg:max-w-[46rem]">{t("heroTitle")}</h1>
         <p className="rise rise-late mt-5 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">{t("heroSubtitle")}</p>
       </div>
-      <HeroSlides />
+      <HeroSlides slides={slides} />
     </section>
   );
 }

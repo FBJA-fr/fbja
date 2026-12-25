@@ -2,11 +2,12 @@ import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { getEvents } from "@/lib/content";
+import { pickFirst } from "@/lib/contentTypes";
 import type { Locale } from "@/lib/sampleData";
 import { PinIcon } from "@/components/icons";
 
-/** The next event as a large photo card, the others as pale tiles with the day at the bottom: upcoming first, then past, newest first. */
-export default async function EventBoard({ limit, linked = false }: { limit?: number; linked?: boolean }) {
+/** The next event as a large photo card, the others as pale tiles with the day at the bottom: upcoming first, then past, newest first. `featured`, an id, takes the large card. */
+export default async function EventBoard({ limit, linked = false, featured }: { limit?: number; linked?: boolean; featured?: string }) {
   const t = await getTranslations("events");
   const locale = (await getLocale()) as Locale;
   const events = await getEvents();
@@ -14,10 +15,9 @@ export default async function EventBoard({ limit, linked = false }: { limit?: nu
   const today = new Date().toISOString().slice(0, 10);
   const byDate = [...events].sort((a, b) => a.startDate.localeCompare(b.startDate));
   const isPast = (e: (typeof events)[number]) => e.startDate < today;
-  const [lead, ...rest] = [...byDate.filter((e) => !isPast(e)), ...byDate.filter(isPast).reverse()].slice(
-    0,
-    limit ?? 16, // shortcut: the events page stops at 16, give it pages like the news once older ones must stay reachable
-  );
+  const ordered = [...byDate.filter((e) => !isPast(e)), ...byDate.filter(isPast).reverse()];
+  // shortcut: the events page stops at 16, give it pages like the news once older ones must stay reachable
+  const [lead, ...rest] = pickFirst(ordered, featured).slice(0, limit ?? 16);
   if (!lead) return null;
 
   const part = (d: string, options: Intl.DateTimeFormatOptions) => new Date(d).toLocaleDateString(locale, options);

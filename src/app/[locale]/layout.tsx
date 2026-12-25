@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { draftMode } from "next/headers";
 import { Anek_Bangla, Libre_Franklin } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
@@ -46,6 +47,14 @@ export default async function LocaleLayout({
           <main className="flex-1">{children}</main>
           <Footer />
           <ScrollToTop />
+          {(await draftMode()).isEnabled && (
+            <div lang="en" className="sticky bottom-0 z-50 flex flex-wrap items-center justify-center gap-x-6 bg-red px-4 py-1 text-white">
+              <span className="font-bold">Preview: only you see this. Drafts are included.</span>
+              {/* Not a Link: prefetching it would end the preview. */}
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+              <a href="/admin/preview-exit" className="inline-flex min-h-11 items-center underline focus-visible:outline-white!">Back to editing</a>
+            </div>
+          )}
         </NextIntlClientProvider>
       </body>
     </html>

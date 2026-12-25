@@ -4,15 +4,8 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 
-const slides = [
-  "/images/hero-press-1.jpg",
-  "/images/hero-v5.jpg",
-  "/images/news-workshop.jpg",
-  "/images/hero-press-3.jpg",
-];
-
 /** Hero photos with a thumbnail per photo and a pause button: above the text on small screens, behind it from lg. */
-export default function HeroSlides() {
+export default function HeroSlides({ slides }: { slides: string[] }) {
   const t = useTranslations("home");
   const [{ current, previous }, setSlide] = useState({ current: 0, previous: 0 });
   const [paused, setPaused] = useState(false);
@@ -20,10 +13,10 @@ export default function HeroSlides() {
   const show = (i: number) => setSlide((s) => (i === s.current ? s : { current: i, previous: s.current }));
 
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (slides.length < 2 || paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setTimeout(() => setSlide({ current: (current + 1) % slides.length, previous: current }), 6000);
     return () => clearTimeout(timer);
-  }, [current, paused]);
+  }, [current, paused, slides.length]);
 
   return (
     <>
@@ -55,8 +48,8 @@ export default function HeroSlides() {
         />
       </div>
 
-      <div className="order-first z-4 mx-auto flex w-full max-w-308 items-center px-4 pt-4 lg:absolute lg:inset-x-0 lg:bottom-16 lg:justify-end lg:pt-0">
-        <div className="flex items-center gap-1.5 min-[360px]:gap-2.5">
+      <div hidden={slides.length < 2} className="order-first z-4 mx-auto flex w-full max-w-308 items-center px-4 pt-4 lg:absolute lg:inset-x-0 lg:bottom-16 lg:justify-end lg:pt-0">
+        <div className="flex min-w-0 items-center gap-1.5 min-[360px]:gap-2.5">
           {slides.map((src, i) => (
             <button
               key={src}
@@ -75,7 +68,7 @@ export default function HeroSlides() {
             type="button"
             onClick={() => setPaused((v) => !v)}
             aria-label={paused ? t("slidesPlay") : t("slidesPause")}
-            className="flex h-11 w-11 items-center justify-center rounded bg-navy text-white transition-colors hover:bg-red focus-visible:outline-white! motion-reduce:hidden"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded bg-navy text-white transition-colors hover:bg-red focus-visible:outline-white! motion-reduce:hidden"
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor">
               <path d={paused ? "M8 5v14l11-7z" : "M7 5h4v14H7zM13 5h4v14h-4z"} />

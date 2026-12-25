@@ -22,7 +22,7 @@ Website of the France Bangladesh Journalists Association (FBJA). Brings French-B
 Only France-based Bangladeshi journalist body: a lasting bridge between the French and Bangladeshi press, combining mutual aid, training and professional representation.
 
 ## Capabilities and Constraints
-- Next.js 16 (App Router), Tailwind 4, shadcn/base-ui, next-intl (en/fr/bn), Sanity CMS (`/admin`).
+- Next.js 16 (App Router), Tailwind 4, shadcn/base-ui, next-intl (en/fr/bn), own admin (`/admin`) on Supabase.
 - Pages: home, about (+ committee), members (directory + profiles), membership application, news + statements, events, gallery, training, resources, press, partners, contact.
 - Locale routing under `src/app/[locale]`; copy in `src/messages/{en,fr,bn}.json`.
 - Undecided: real news/statement content, real stats (founded, members, countries), real event/gallery content.

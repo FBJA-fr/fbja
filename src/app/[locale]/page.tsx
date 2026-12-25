@@ -1,7 +1,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { getNews, getStatements } from "@/lib/content";
+import { getHomepage, getNews, getStatements } from "@/lib/content";
+import { pickFirst } from "@/lib/contentTypes";
 import { partners, type Locale } from "@/lib/sampleData";
 import EventBoard from "@/components/EventBoard";
 import Heading from "@/components/Heading";
@@ -26,14 +27,23 @@ export default async function Home() {
   const fmt = (d: string) =>
     new Date(d).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
 
-  const [{ items: latest }, [statement]] = await Promise.all([getNews({ count: 3 }), getStatements()]);
+  const [news, statements, { hero, ...picks }] = await Promise.all([
+    getNews({ count: Infinity }),
+    getStatements(),
+    getHomepage(),
+  ]);
+  const latest = pickFirst(news.items, picks.news).slice(0, 3);
+  const [statement] = pickFirst(statements, picks.statement);
+  // The first full paragraph: letters open with a short place and date line.
+  const paragraphs = statement.body?.[locale].split("\n\n");
+  const opening = paragraphs?.find((p) => p.length > 60) ?? paragraphs?.[0];
 
   const programs = t.raw("programs") as Program[];
 
 
   return (
     <div>
-      <HomeHero />
+      <HomeHero slides={hero} />
 
       {/* Latest statement: the section title centred between two fading lines, then the headline as the focus */}
       <section className="bg-[radial-gradient(60%_90%_at_50%_0%,var(--color-mist),transparent)] py-10 text-center sm:py-14">
@@ -49,6 +59,11 @@ export default async function Home() {
             <span>{statement.title[locale]}</span>
           </h3>
           <p className="mt-4 text-ink/80">{fmt(statement.date)}</p>
+          {opening && (
+            <p className="mx-auto mt-5 line-clamp-5 max-w-3xl text-lg leading-relaxed text-ink/85 text-pretty">
+              {opening}
+            </p>
+          )}
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-7 gap-y-2">
             <Link
               href={`/news/statements/${statement.slug}`}
@@ -98,7 +113,7 @@ export default async function Home() {
 
       <section className="mx-auto max-w-308 px-4 py-10 sm:py-14">
         <Heading title={tNav("events")} href="/events" label={t("viewAll")} />
-        <EventBoard limit={4} linked />
+        <EventBoard limit={4} linked featured={picks.event} />
       </section>
 
       {/* Mission beside the group photo, programmes underneath */}
