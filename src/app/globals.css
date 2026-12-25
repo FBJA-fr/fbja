@@ -227,7 +227,7 @@ a { text-underline-offset: 0.2em; }
    .stagger   the content of each child rises in turn as it scrolls into view
    .settle    photo eases from slightly zoomed to its real framing (parent needs overflow-hidden)
    .rise      rises in once, on page load           .drop     menus and panels opening
-   .reveal    a photo opens to its full frame and settles while it scrolls in (on its frame, the photo directly inside)
+   .reveal    from 768px, a photo opens to its full frame and settles while it scrolls in (on its frame, the photo directly inside)
    .ink-in    a headline fills with navy line by line (on the heading, the text in one inline child)
    .still     holds a full-window photo in place while its sentence lights up word by word (--i on .word: 0 to 1)
    .swap      holds the news in place: the large photo changes with the story being read (--n stories, --i on each)
@@ -288,13 +288,16 @@ a { text-underline-offset: 0.2em; }
       animation-timeline: view();
       animation-range: entry 0% cover 45%;
     }
-    .reveal { view-timeline: --reveal; }
-    .reveal, .reveal > img {
-      animation: reveal ease-out both;
-      animation-timeline: --reveal;
-      animation-range: entry 0% cover 45%;
+    /* Not on phones: photos there simply move with the page. */
+    @media (min-width: 48rem) {
+      .reveal { view-timeline: --reveal; }
+      .reveal, .reveal > img {
+        animation: reveal ease-out both;
+        animation-timeline: --reveal;
+        animation-range: entry 0% cover 45%;
+      }
+      .reveal > img { animation-name: photo; }
     }
-    .reveal > img { animation-name: photo; }
     /* The background sits on the inline child, so it runs on from one line to the next. */
     .ink-in { view-timeline: --ink; }
     .ink-in > * {
@@ -481,6 +484,7 @@ a { text-underline-offset: 0.2em; }
 }
 @keyframes reveal {
   from { clip-path: inset(16% 9%); }
+  to { clip-path: inset(0); } /* needed: towards no clip-path at all it would jump halfway */
 }
 @keyframes photo {
   from { transform: translateY(var(--lift, 0%)) scale(1.18); }
