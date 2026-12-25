@@ -1,11 +1,15 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 import type { Locale } from "@/lib/sampleData";
 import { getStatements } from "@/lib/content";
 import { Tile, Tiles } from "@/components/Tile";
 import PageHead from "@/components/PageHead";
+import { metadataFor, type LocaleParams } from "@/lib/seo";
 
-export default async function StatementsPage() {
+export const generateMetadata = metadataFor("statements");
+
+export default async function StatementsPage({ params }: LocaleParams) {
+  setRequestLocale((await params).locale);
   const t = await getTranslations("nav");
   const locale = (await getLocale()) as Locale;
   const statements = await getStatements();

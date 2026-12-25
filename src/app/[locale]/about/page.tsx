@@ -1,11 +1,17 @@
+import { use } from "react";
 import { useTranslations } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import Heading from "@/components/Heading";
 import PageHead from "@/components/PageHead";
 import { ArrowRightIcon } from "@/components/icons";
+import { metadataFor, type LocaleParams } from "@/lib/seo";
 
-export default function AboutPage() {
+export const generateMetadata = metadataFor("about");
+
+export default function AboutPage({ params }: LocaleParams) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations("about");
   const tNav = useTranslations("nav");
   const tf = useTranslations("footer");

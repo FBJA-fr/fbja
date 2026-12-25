@@ -1,17 +1,33 @@
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getStatements } from "@/lib/content";
 import type { Locale } from "@/lib/sampleData";
 import PageHead from "@/components/PageHead";
 import ZoomableImage from "@/components/ZoomableImage";
+import { pageMetadata, summary } from "@/lib/seo";
 
-export default async function StatementDetailPage({
-  params,
-}: {
-  params: Promise<{ locale: string; slug: string }>;
-}) {
+type Props = { params: Promise<{ locale: string; slug: string }> };
+
+// Built on the first visit, then kept until something is published.
+export const generateStaticParams = () => [];
+
+export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params;
+  const statement = (await getStatements()).find((s) => s.slug === slug);
+  if (!statement) return {};
+  const loc = locale as Locale;
+  return pageMetadata(locale, `/news/statements/${slug}`, {
+    title: statement.title[loc],
+    description: summary(statement.body?.[loc] || statement.title[loc]),
+    published: statement.date,
+    index: Boolean(statement.id), // samples have no id
+  });
+}
+
+export default async function StatementDetailPage({ params }: Props) {
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
   const statement = (await getStatements()).find((s) => s.slug === slug);
   if (!statement) notFound();
 

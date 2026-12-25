@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
+import { use } from "react";
 import { useTranslations } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import PageHead from "@/components/PageHead";
+import type { LocaleParams } from "@/lib/seo";
 
-export default function MembersPage() {
+export const metadata: Metadata = { robots: { index: false } }; // nothing to find here until the directory opens
+
+export default function MembersPage({ params }: LocaleParams) {
+  setRequestLocale(use(params).locale);
   const tNav = useTranslations("nav");
   const tp = useTranslations("placeholder");
 

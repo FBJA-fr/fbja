@@ -1,18 +1,36 @@
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 import { getNews, getNewsItem } from "@/lib/content";
 import type { Locale } from "@/lib/sampleData";
 import Heading from "@/components/Heading";
 import { Tile, Tiles } from "@/components/Tile";
+import JsonLd from "@/components/JsonLd";
 import PageHead from "@/components/PageHead";
+import { organization, pageMetadata, siteUrl, summary } from "@/lib/seo";
 
-export default async function NewsDetailPage({
-  params,
-}: {
-  params: Promise<{ locale: string; slug: string }>;
-}) {
+type Props = { params: Promise<{ locale: string; slug: string }> };
+
+// Built on the first visit, then kept until something is published.
+export const generateStaticParams = () => [];
+
+export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params;
+  const item = await getNewsItem(slug);
+  if (!item) return {};
+  const loc = locale as Locale;
+  return pageMetadata(locale, `/news/${slug}`, {
+    title: item.title[loc],
+    description: summary(item.excerpt[loc] || item.body[loc]),
+    image: item.image,
+    published: item.date,
+    index: Boolean(item.id), // samples have no id
+  });
+}
+
+export default async function NewsDetailPage({ params }: Props) {
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
   const item = await getNewsItem(slug);
   if (!item) notFound();
 
@@ -30,6 +48,21 @@ export default async function NewsDetailPage({
 
   return (
     <div>
+      {item.id && (
+        <JsonLd
+          data={{
+            "@type": "NewsArticle",
+            headline: item.title[loc],
+            description: summary(item.excerpt[loc]),
+            image: new URL(item.image, siteUrl).href,
+            datePublished: item.date,
+            inLanguage: locale,
+            mainEntityOfPage: `${siteUrl}/${locale}/news/${slug}`,
+            author: organization,
+            publisher: organization,
+          }}
+        />
+      )}
       <PageHead title={item.title[loc]} lead={`${tNews(`topics.${item.topic}`)} · ${date}`} back={{ href: "/news", label: t("news") }} long />
 
       <article className="mx-auto max-w-5xl px-4">

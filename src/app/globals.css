@@ -4,6 +4,9 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* The Bengali font is large: only the Bengali pages and the admin set it, elsewhere the device's own is used. */
+:where(:root) { --font-anek: Arial; }
+
 :root {
 
   /* FBJA: navy and red sampled from the logo; blue for dates and links; mist for panels and pale bands */

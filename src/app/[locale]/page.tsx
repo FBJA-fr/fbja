@@ -1,4 +1,4 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { getHomepage, getNews, getStatements } from "@/lib/content";
@@ -6,10 +6,14 @@ import { pickFirst } from "@/lib/contentTypes";
 import { partners, type Locale } from "@/lib/sampleData";
 import EventBoard from "@/components/EventBoard";
 import Heading from "@/components/Heading";
+import JsonLd from "@/components/JsonLd";
 import HomeHero from "@/components/HomeHero";
 import MembersDirectory from "@/components/MembersDirectory";
 import PressBoard from "@/components/PressBoard";
 import { ArrowRightIcon } from "@/components/icons";
+import { metadataFor, organization, siteUrl, type LocaleParams } from "@/lib/seo";
+
+export const generateMetadata = metadataFor("home");
 
 const partnerLogos: Record<string, string> = {
   RFI: "/images/partner-rfi.svg",
@@ -19,10 +23,13 @@ const partnerLogos: Record<string, string> = {
 
 type Program = { title: string; body: string };
 
-export default async function Home() {
+export default async function Home({ params }: LocaleParams) {
+  setRequestLocale((await params).locale);
   const t = await getTranslations("home");
   const tAbout = await getTranslations("about");
   const tNav = await getTranslations("nav");
+  const tOrg = await getTranslations("org");
+  const tf = await getTranslations("footer");
   const locale = (await getLocale()) as Locale;
   const fmt = (d: string) =>
     new Date(d).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
@@ -43,6 +50,23 @@ export default async function Home() {
 
   return (
     <div>
+      <JsonLd
+        data={{
+          ...organization,
+          name: tOrg("nameFull"),
+          alternateName: ["FBJA", "France Bangladesh Journalists Association"],
+          description: t("heroSubtitle"),
+          logo: `${siteUrl}/images/fbja-logo.png`,
+          email: tf("email"),
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "43 Rue des Panoyaux",
+            postalCode: "75020",
+            addressLocality: "Paris",
+            addressCountry: "FR",
+          },
+        }}
+      />
       <HomeHero slides={hero} />
 
       {/* Latest statement: the section title centred between two fading lines, then the headline as the focus */}

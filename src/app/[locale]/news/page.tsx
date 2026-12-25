@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ArrowRightIcon } from "@/components/icons";
 import PageHead from "@/components/PageHead";
@@ -8,14 +8,35 @@ import { Tile, Tiles } from "@/components/Tile";
 import { getNews } from "@/lib/content";
 import type { Locale } from "@/lib/sampleData";
 import { newsTopics } from "@/lib/topics";
+import { pageMetadata, type LocaleParams } from "@/lib/seo";
+
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+/** The topic and page number asked for in the address. */
+async function asked(searchParams: SearchParams) {
+  const query = await searchParams;
+  return {
+    topic: newsTopics.find((name) => name === query.topic) ?? null,
+    page: Math.max(1, Number.parseInt(String(query.page), 10) || 1),
+  };
+}
+
+export async function generateMetadata({ params, searchParams }: LocaleParams & { searchParams: SearchParams }) {
+  const { locale } = await params;
+  const { topic, page } = await asked(searchParams);
+  const t = await getTranslations({ locale, namespace: "seo.news" });
+  const tNews = await getTranslations({ locale, namespace: "news" });
+  const query = new URLSearchParams({ ...(topic && { topic }), ...(page > 1 && { page: String(page) }) }).toString();
+  const title = [t("title"), topic && tNews(`topics.${topic}`), page > 1 && page].filter(Boolean).join(" · ");
+  return pageMetadata(locale, `/news${query && `?${query}`}`, { title, description: t("description") });
+}
 
 const PER_PAGE = 10; // one large story and three rows of three
 
 /** All news, newest first: topics to filter by, a large story, tiles, then page numbers. Topic and page are in the address, so any view can be shared. */
-export default async function NewsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const query = await searchParams;
-  const topic = newsTopics.find((name) => name === query.topic) ?? null;
-  const page = Math.max(1, Number.parseInt(String(query.page), 10) || 1);
+export default async function NewsPage({ params, searchParams }: LocaleParams & { searchParams: SearchParams }) {
+  setRequestLocale((await params).locale);
+  const { topic, page } = await asked(searchParams);
 
   const t = await getTranslations("news");
   const tNav = await getTranslations("nav");

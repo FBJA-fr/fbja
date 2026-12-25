@@ -9,6 +9,18 @@ export default function HeroSlides({ slides }: { slides: string[] }) {
   const t = useTranslations("home");
   const [{ current, previous }, setSlide] = useState({ current: 0, previous: 0 });
   const [paused, setPaused] = useState(false);
+  // The other photos wait until the page has loaded, so they never slow the first one down.
+  const [others, setOthers] = useState(false);
+
+  useEffect(() => {
+    const start = () => setOthers(true);
+    if (document.readyState === "complete") {
+      const timer = setTimeout(start);
+      return () => clearTimeout(timer);
+    }
+    window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
+  }, []);
 
   const show = (i: number) => setSlide((s) => (i === s.current ? s : { current: i, previous: s.current }));
 
@@ -21,7 +33,7 @@ export default function HeroSlides({ slides }: { slides: string[] }) {
   return (
     <>
       <div className="relative order-first aspect-video overflow-hidden lg:absolute lg:inset-0 lg:aspect-auto">
-        {slides.map((src, i) => (
+        {(others ? slides : slides.slice(0, 1)).map((src, i) => (
           // The previous photo stays opaque underneath, so the background never shows through.
           <Image
             key={src}
@@ -61,7 +73,7 @@ export default function HeroSlides({ slides }: { slides: string[] }) {
                 i === current ? "border-white" : "border-white/40 opacity-75 hover:opacity-100"
               }`}
             >
-              <Image src={src} alt="" fill sizes="80px" className="object-cover" />
+              {others && <Image src={src} alt="" fill sizes="80px" className="object-cover" />}
             </button>
           ))}
           <button

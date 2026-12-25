@@ -42,6 +42,13 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 `npm test` checks the sign-in session and the form validation.
 
+## Search engines
+
+- Set `SITE_URL` to the public address before building. Canonical links, the sitemap (`/sitemap.xml`) and share images depend on it; on Vercel the production domain is used when it is empty.
+- Titles and descriptions of the fixed pages are in `src/messages/` under `seo`. News and statements use their own title and summary.
+- Sample articles and statements are marked `noindex` and left out of the sitemap.
+- Pages are built ahead and refreshed when something is published. The build reads from Supabase, so it fails while Supabase is down.
+
 ## Managing content
 
 News, statements, events, press releases, gallery photos and resources are written at `/admin`. Sign in with the shared password, choose a type, press **Add**, fill in the fields and press **Publish**. The site shows the change at once.

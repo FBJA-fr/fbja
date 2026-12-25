@@ -7,8 +7,8 @@ import { contentTypes } from "@/lib/contentTypes";
 import { logout } from "./actions";
 import "../globals.css";
 
-const franklin = Libre_Franklin({ variable: "--font-franklin", subsets: ["latin", "latin-ext"] });
-const anek = Anek_Bangla({ variable: "--font-anek", subsets: ["bengali"] });
+const franklin = Libre_Franklin({ variable: "--font-franklin", subsets: ["latin"] });
+const anek = Anek_Bangla({ variable: "--font-anek", subsets: ["bengali"], preload: false });
 
 export const metadata: Metadata = { title: "FBJA Admin", robots: { index: false } };
 

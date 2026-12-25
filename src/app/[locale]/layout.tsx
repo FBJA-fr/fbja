@@ -4,22 +4,21 @@ import { Anek_Bangla, Libre_Franklin } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import { getTranslations } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
+import { siteUrl } from "@/lib/seo";
 import "../globals.css";
 
-const franklin = Libre_Franklin({ variable: "--font-franklin", subsets: ["latin", "latin-ext"] });
+const franklin = Libre_Franklin({ variable: "--font-franklin", subsets: ["latin"] });
 
-const anek = Anek_Bangla({ variable: "--font-anek", subsets: ["bengali"] });
+const anek = Anek_Bangla({ variable: "--font-anek", subsets: ["bengali"], preload: false });
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("org");
-  return {
-    title: t("nameFull"),
-    description: t("tagline"),
-  };
+/** What every page starts from; each adds its own title, description and addresses. */
+export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const t = await getTranslations({ locale: (await params).locale, namespace: "org" });
+  return { metadataBase: new URL(siteUrl), title: { default: t("nameFull"), template: `%s | ${t("nameShort")}` } };
 }
 
 export function generateStaticParams() {
@@ -35,14 +34,17 @@ export default async function LocaleLayout({
     notFound();
   }
 
+  setRequestLocale(locale);
+  const { seo: _, ...messages } = await getMessages(); // the browser has no use for these
+
   return (
     <html
       lang={locale}
       dir="ltr"
-      className={`${franklin.variable} ${anek.variable} h-full antialiased`}
+      className={`${franklin.variable} ${locale === "bn" ? anek.variable : ""} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>
           <Nav />
           <main className="flex-1">{children}</main>
           <Footer />

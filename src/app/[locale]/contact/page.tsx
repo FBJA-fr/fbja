@@ -1,8 +1,14 @@
+import { use } from "react";
 import { useTranslations } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import PageHead from "@/components/PageHead";
 import Field from "@/components/Field";
+import { metadataFor, type LocaleParams } from "@/lib/seo";
 
-export default function ContactPage() {
+export const generateMetadata = metadataFor("contact");
+
+export default function ContactPage({ params }: LocaleParams) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations("nav");
   const tc = useTranslations("contact");
   const tf = useTranslations("footer");

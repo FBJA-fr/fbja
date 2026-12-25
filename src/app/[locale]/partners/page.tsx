@@ -1,8 +1,13 @@
+import { use } from "react";
 import { useTranslations } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 import { partners } from "@/lib/sampleData";
 import { Tile, Tiles } from "@/components/Tile";
 import PageHead from "@/components/PageHead";
+import { metadataFor, type LocaleParams } from "@/lib/seo";
+
+export const generateMetadata = metadataFor("partners");
 
 const partnerLogos: Record<string, string> = {
   RFI: "/images/partner-rfi.svg",
@@ -13,7 +18,8 @@ const partnerLogos: Record<string, string> = {
 const acronym = (name: string) =>
   name.includes(" ") ? name.split(" ").map((w) => w[0].toUpperCase()).join("") : name;
 
-export default function PartnersPage() {
+export default function PartnersPage({ params }: LocaleParams) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations("nav");
 
   return (

@@ -1,9 +1,15 @@
+import { use } from "react";
 import { useTranslations } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import TeamRow from "@/components/TeamRow";
 import { ArrowRightIcon } from "@/components/icons";
+import { metadataFor, type LocaleParams } from "@/lib/seo";
 
-export default function CommitteePage() {
+export const generateMetadata = metadataFor("committee");
+
+export default function CommitteePage({ params }: LocaleParams) {
+  setRequestLocale(use(params).locale);
   const ta = useTranslations("about");
 
   return (
