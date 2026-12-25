@@ -69,16 +69,10 @@ export default function TeamRow() {
     "flex h-11 w-11 items-center justify-center rounded border border-navy/30 text-navy transition-colors hover:bg-navy hover:text-white";
 
   return (
-    <section className="pale-top">
-      <div className="mx-auto flex max-w-308 flex-wrap items-end justify-between gap-x-10 gap-y-5 px-4 pb-7 pt-8 sm:pt-10 lg:pb-6 lg:pt-26">
+    <section>
+      <div className="mx-auto flex max-w-308 flex-wrap items-end justify-between gap-x-10 gap-y-5 px-4 pb-8 pt-10 lg:pb-7">
         <div className="max-w-3xl">
-          <h1 className="rise [animation-delay:0.4s]! flex items-center gap-4 text-4xl font-bold leading-tight tracking-[-0.025em] text-navy sm:gap-5 sm:text-5xl">
-          <span aria-hidden="true" className="flex shrink-0 -skew-x-[20deg] gap-1.5">
-            <span className="h-9 w-2 bg-red sm:h-11" />
-            <span className="h-9 w-2 bg-navy sm:h-11" />
-          </span>
-            {ta("teamTitle")}
-          </h1>
+          <h1 className="rise display [animation-delay:0.4s]! text-navy">{ta("teamTitle")}</h1>
           <p className="rise [animation-delay:0.5s]! mt-3 max-w-2xl text-lg leading-relaxed text-ink/85">{ta("intro")}</p>
         </div>
         <div className="rise [animation-delay:0.6s]! flex gap-2">

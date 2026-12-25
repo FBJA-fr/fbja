@@ -3,16 +3,14 @@
 export const navGroups = [
   {
     key: "about",
-    image: "/images/hero-v5.jpg",
     links: [
       { key: "aboutFbja", href: "/about" },
       { key: "committee", href: "/about/committee" },
-      { key: "partners", href: "/partners" },
+      { key: "organisations", href: "/organisations" },
     ],
   },
   {
     key: "newsMedia",
-    image: "/images/hero-press-1.jpg",
     links: [
       { key: "news", href: "/news" },
       { key: "statements", href: "/news/statements" },
@@ -21,7 +19,6 @@ export const navGroups = [
   },
   {
     key: "activities",
-    image: "/images/news-workshop.jpg",
     links: [
       { key: "events", href: "/events" },
       { key: "training", href: "/training" },
@@ -35,6 +32,9 @@ export const navLinks = [
   { key: "press", href: "/press" },
   { key: "contact", href: "/contact" },
 ] as const;
+
+/** Pages that open with a photo across the window, under the menu: PageHead with `photo`, and the homepage. */
+export const photoPages = ["/", "/about", "/news", "/events", "/training", "/press", "/membership", "/contact"];
 
 /** The nav link a path belongs to. The longest match wins: /news/statements/x is Statements, not News. */
 export function currentHref(pathname: string): string | undefined {

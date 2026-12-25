@@ -13,13 +13,8 @@ export type Field = {
 type ContentType = { label: string; path: string; date?: string; slug?: boolean; single?: boolean; fields: Field[] };
 
 /** Hero photos until others are chosen in the admin. */
-export const defaultHero = [
-  "/images/hero-press-1.jpg",
-  "/images/hero-v5.jpg",
-  "/images/news-workshop.jpg",
-  "/images/hero-press-3.jpg",
-];
-export const maxHero = 6; // more thumbnails do not fit on a phone
+export const defaultHero = ["/images/wide-cameras.jpg", "/images/wide-studio-mic.jpg"];
+export const maxHero = 6; // more slide buttons do not fit on a phone
 
 const title: Field = { name: "title", label: "Title", kind: "localized", required: true };
 
@@ -61,7 +56,7 @@ export const contentTypes = {
       { name: "pdf", label: "PDF document", kind: "file" },
     ],
   },
-  event: { label: "Events", path: "/events", date: "Event date", fields: [title, { name: "location", label: "Place", kind: "text" }] },
+  event: { label: "Events", path: "/events", date: "Event date", fields: [title, { name: "location", label: "Place", kind: "text" }, { name: "image", label: "Photo", kind: "image" }] },
   pressItem: {
     label: "Press releases",
     path: "/press",

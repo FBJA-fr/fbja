@@ -69,11 +69,13 @@ export type NewsItem = {
 
 /** A language left empty in the admin shows another one rather than nothing. */
 export function allLanguages(value: Partial<LocaleString> | null | undefined): LocaleString {
-  const any = value?.fr || value?.en || value?.bn || "";
-  return { fr: value?.fr || any, en: value?.en || any, bn: value?.bn || any };
+  // French puts a space before these signs; a fixed one keeps them from starting a line.
+  const fr = value?.fr?.replace(/ (?=[:;!?»])/g, "\u00a0");
+  const any = fr || value?.en || value?.bn || "";
+  return { fr: any, en: value?.en || any, bn: value?.bn || any };
 }
 
-const sampleNews = [...sample.newsItems].sort((a, b) => b.date.localeCompare(a.date)) as NewsItem[];
+const sampleNews = sample.newsItems.map((n) => ({ ...n, title: allLanguages(n.title) })).sort((a, b) => b.date.localeCompare(a.date)) as NewsItem[];
 
 type NewsFields = Pick<NewsItem, "title" | "excerpt" | "image" | "topic" | "body">;
 
@@ -106,23 +108,26 @@ export async function getNewsItem(slug: string): Promise<NewsItem | undefined> {
   return item && toNews(item);
 }
 
-export type Statement = { id?: string; slug: string; title: LocaleString; date: string; image?: string; pdf?: string; body?: LocaleString };
+export type Statement = { id?: string; slug: string; title: LocaleString; date: string; image?: string; pdf?: string; body?: LocaleString; /** The language shown where the text is missing in the reader's own. */ fallback?: Partial<Record<keyof LocaleString, keyof LocaleString>> };
 
 export async function getStatements(): Promise<Statement[]> {
   const items = await rows<{ title: LocaleString; body: LocaleString; scan: string; pdf: string }>("statement", byDate());
   if (!items.length) return sample.statements;
   return items.map(({ id, slug, date, title, body, scan, pdf }) => {
     const text = allLanguages(body);
-    return { id, slug, date, title: allLanguages(title), image: scan ?? undefined, pdf: pdf ?? undefined, body: text.fr ? text : undefined };
+    const languages = ["fr", "en", "bn"] as const; // the order of allLanguages
+    const shown = languages.find((l) => body?.[l]);
+    const fallback = Object.fromEntries(languages.filter((l) => shown && !body?.[l]).map((l) => [l, shown]));
+    return { id, slug, date, title: allLanguages(title), image: scan ?? undefined, pdf: pdf ?? undefined, body: text.fr ? text : undefined, fallback };
   });
 }
 
-export type Event = { id?: string; slug: string; title: LocaleString; location: string; startDate: string };
+export type Event = { id?: string; slug: string; title: LocaleString; location: string; startDate: string; image?: string };
 
 export async function getEvents(): Promise<Event[]> {
-  const items = await rows<{ title: LocaleString; location: string }>("event", "order=date.desc&limit=60");
-  if (!items.length) return sample.events;
-  return items.map(({ id, date, title, location }) => ({ id, slug: id, title: allLanguages(title), location: location ?? "", startDate: date }));
+  const items = await rows<{ title: LocaleString; location: string; image: string }>("event", "order=date.desc&limit=60");
+  if (!items.length) return sample.events.map((e) => ({ ...e, title: allLanguages(e.title) }));
+  return items.map(({ id, date, title, location, image }) => ({ id, slug: id, title: allLanguages(title), location: location ?? "", startDate: date, image: image ?? undefined }));
 }
 
 export type PressItem = { title: LocaleString; date: string; href?: string };
@@ -130,7 +135,7 @@ type Linked = { title: LocaleString; file: string; link: string };
 
 export async function getPressItems(): Promise<PressItem[]> {
   const items = await rows<Linked>("pressItem", byDate());
-  if (!items.length) return [...sample.pressItems].sort((a, b) => b.date.localeCompare(a.date));
+  if (!items.length) return sample.pressItems.map((p) => ({ ...p, title: allLanguages(p.title) })).sort((a, b) => b.date.localeCompare(a.date));
   return items.map(({ date, title, file, link }) => ({ date, title: allLanguages(title), href: file ?? link ?? undefined }));
 }
 

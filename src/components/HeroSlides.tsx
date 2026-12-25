@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 
-/** Hero photos with a thumbnail per photo and a pause button: above the text on small screens, behind it from lg. */
+/** Hero photos behind the text; with several, a slideshow with a line per photo and a pause button. */
 export default function HeroSlides({ slides }: { slides: string[] }) {
   const t = useTranslations("home");
   const [{ current, previous }, setSlide] = useState({ current: 0, previous: 0 });
@@ -32,7 +32,7 @@ export default function HeroSlides({ slides }: { slides: string[] }) {
 
   return (
     <>
-      <div className="relative order-first aspect-video overflow-hidden lg:absolute lg:inset-0 lg:aspect-auto">
+      <div className="hero-drift absolute inset-0 overflow-hidden">
         {(others ? slides : slides.slice(0, 1)).map((src, i) => (
           // The previous photo stays opaque underneath, so the background never shows through.
           <Image
@@ -55,13 +55,13 @@ export default function HeroSlides({ slides }: { slides: string[] }) {
           />
         ))}
         <div
-          className="absolute inset-0 z-3 bg-linear-to-r from-navy-dark via-navy-dark/65 via-45% to-transparent to-80% max-lg:hidden"
           aria-hidden="true"
+          className="photo-shade absolute inset-0 z-3"
         />
       </div>
 
-      <div hidden={slides.length < 2} className="order-first z-4 mx-auto flex w-full max-w-308 items-center px-4 pt-4 lg:absolute lg:inset-x-0 lg:bottom-16 lg:justify-end lg:pt-0">
-        <div className="flex min-w-0 items-center gap-1.5 min-[360px]:gap-2.5">
+      <div hidden={slides.length < 2} className="relative z-4 mx-auto w-full max-w-308 px-4 pb-6 md:absolute md:inset-x-0 md:bottom-10 md:pb-0">
+        <div className="flex items-center gap-1 md:justify-end">
           {slides.map((src, i) => (
             <button
               key={src}
@@ -69,18 +69,16 @@ export default function HeroSlides({ slides }: { slides: string[] }) {
               onClick={() => show(i)}
               aria-label={t("slidesShow", { n: i + 1 })}
               aria-current={i === current ? "true" : undefined}
-              className={`relative h-11 w-14 overflow-hidden rounded border-2 transition-opacity focus-visible:outline-white! lg:h-14 lg:w-20 ${
-                i === current ? "border-white" : "border-white/40 opacity-75 hover:opacity-100"
-              }`}
+              className="group flex h-11 w-11 cursor-pointer items-center focus-visible:outline-white!"
             >
-              {others && <Image src={src} alt="" fill sizes="80px" className="object-cover" />}
+              <span className={`h-1 w-full transition-colors ${i === current ? "bg-white" : "bg-white/40 group-hover:bg-white/75"}`} />
             </button>
           ))}
           <button
             type="button"
             onClick={() => setPaused((v) => !v)}
             aria-label={paused ? t("slidesPlay") : t("slidesPause")}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded bg-navy text-white transition-colors hover:bg-red focus-visible:outline-white! motion-reduce:hidden"
+            className="flex h-11 w-11 shrink-0 items-center cursor-pointer justify-center text-white focus-visible:outline-white! motion-reduce:hidden"
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor">
               <path d={paused ? "M8 5v14l11-7z" : "M7 5h4v14H7zM13 5h4v14h-4z"} />

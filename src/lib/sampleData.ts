@@ -284,15 +284,6 @@ export const resources = [
   { title: { fr: "Aide-mémoire sécurité numérique", en: "Digital security cheat sheet", bn: "ডিজিটাল নিরাপত্তার সংক্ষিপ্ত নির্দেশিকা" } as LocaleString, type: "PDF" },
 ];
 
-export const partners = [
-  { name: "RFI" },
-  { name: "France 24" },
-  { name: "France Médias Monde" },
-  { name: "Dhaka Reporters Unity" },
-  { name: "BJIM" },
-  { name: "Maison des journalistes" },
-];
-
 export const pressItems = [
   {
     title: { fr: "Dossier de presse FBJA 2026", en: "FBJA 2026 press kit", bn: "এফবিজেএ ২০২৬ প্রেস কিট" } as LocaleString,

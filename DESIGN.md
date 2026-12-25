@@ -1,6 +1,6 @@
 ---
 name: FBJA
-description: Plain, professional press-organisation site; white, navy, pale blue and red blocks, straight edges, whole photos.
+description: Cinematic press-organisation site; wide photos edge to edge, large serif titles, white space, navy and red.
 colors:
   navy: "#002060"
   navy-deep: "#001540"
@@ -12,8 +12,8 @@ colors:
   ink: "#14203a"
 typography:
   display:
-    fontFamily: "Libre Franklin, Anek Bangla, Arial, sans-serif"
-    fontWeight: 700
+    fontFamily: "Newsreader, Noto Serif Bengali, Georgia, serif"
+    fontWeight: 500
   body:
     fontFamily: "Libre Franklin, Anek Bangla, Arial, sans-serif"
     fontSize: "1.0625rem"
@@ -29,24 +29,26 @@ rounded:
 
 ## Overview
 
-A plain press-organisation site, modelled on real ones: hero from the National Press Club of Australia, news from RSF, photo and colour blocks from CPJ, navigation bar from a reference the user supplied. The site is light: white pages with a soft blue glow at the top, everything inside the content column, pale panels, small type steps and room between sections. The homepage is the reference. Edge-to-edge panels, navy plates behind titles and giant numbers were tried and rejected as heavy. Themed looks ("Carte de Presse", "Métro Enamel", "Congress House") were rejected as unprofessional.
+Cinematic: photos run across the whole window, titles are large and in a serif, and sections are clearly but not widely spaced. Modelled on charity: water and the Ford Foundation, chosen by the user from a list of real sites. The user approved the homepage, then the same for every page. Rejected before this: a centred logo with a split hero, themed looks ("Carte de Presse", "Métro Enamel", "Congress House"), pale boxes everywhere, slanted bars beside titles, a soft blue glow behind page openings.
 
 ## Colors
 
-- **Navy**: menu bar, titles and headings, main buttons, upcoming event dates.
-- **Deep navy**: footer, menu bar once scrolled, homepage hero gradient.
+- **Navy**: menu labels, titles and headings, main buttons, upcoming event dates.
+- **Deep navy**: footer, homepage hero gradient.
 - **Blue**: dates, roles, text links.
 - **Mist**: the glow behind page openings; at 40% for panels; at 50% for the homepage team band.
-- **Red**: join button, join blocks, submit buttons, the "Next event" tag, the current menu item. Nothing else.
+- **Red**: join button, join blocks, submit buttons, the "Next event" tag, the line under the current menu item, the filling of the back-to-top block. Nothing else.
 - **Green**: focus ring on light surfaces. Focus is white on navy and red.
 
 ## Typography
 
-Libre Franklin for everything; Anek Bangla takes over for Bengali characters, with taller leading. Mixed case only. Section headings are 30px, 36px from 640px, with -0.02em tracking.
+Newsreader (variable, optical size on) for titles, names and large statements, weight 500, 600 for h3 and smaller; Libre Franklin for text, menus, dates and buttons. In Bengali, Noto Serif Bengali and Anek Bangla, with taller leading and no negative tracking. Mixed case only. Three large steps in globals.css: `.hero-title` (homepage), `.page-title` (page openings), `.display` (section titles, large sentences). No small label above a title.
 
 ## Layout
 
-Content column is `max-w-308` with 16px gutters (1200px of content). Homepage sections use `py-10 sm:py-14`; inner pages end with `pb-10 sm:pb-14`. Panels sit 12px apart inside the column. Only the draggable committee row runs past it. One strong colour block per page at most (the red Join block).
+Text column is `max-w-308` with 16px gutters (1200px of content); wide photos and navy bands run edge to edge. Sections use `py-10 sm:py-14`, page bodies under a photo `py-10 sm:py-12`; the user found more than that, and rows with one half empty, "gaps". Fill both columns or use one. Lists are ruled lines, not boxes. Red is for buttons and the coming event only. Main pages (About, News, Events, Training, Press, Membership, Contact) open with a wide photo; lists and single items open with a large title on white.
+
+Only phones (under 768px) get stacked, single-column lists; tablets get the computer layout, asked for by the user. The menu is the exception: its full bar needs 1024px.
 
 ## Shapes
 
@@ -54,32 +56,38 @@ Straight edges. Buttons, tags and small controls have a 4px radius, form fields 
 
 ## Photos
 
-Show the whole photo: keep the box close to the photo's own shape (16:9 for the group photo). Below 1024px a photo stacks above its text at full width. Portraits are transparent cut-outs standing at the bottom of their panel.
+Wide photos (`wide-*.jpg`, 2560px) fill the window with `.photo-shade` under any text. The group photo is always shown whole, at column width. Portraits are transparent cut-outs standing at the bottom of their panel. One per page opening, never the same on two; no recognisable stranger as the main subject (visitors would take them for a member) and no large brand name. Sources, all public domain or CC0 from Wikimedia Commons (File: names): wide-cameras (Secretary Blinken Participates In a MOU Signing Ceremony..., 52886870182), wide-studio-mic (Silver and black studio microphone condenser), wide-newspaper (Scribbling in a newspaper), wide-reader (Person reading a newspaper), wide-stage-mic (Microphone on a karaoke night), wide-film-gear (Filming essentials), wide-microphone (Ben Koorengevel 2017-03), wide-classic-camera (Dreaming in Film), wide-typewriter (Red typewriter on black), wide-sound-desk (Pentagon Press Briefing Room audio console), wide-seine (Sunset over the Seine River in 2016).
 
 ## Components
 
 - **Primary button**: red with white bold text on light surfaces; white with navy text on navy and red.
-- **PageHead**: navy title with the letterhead's two slanted bars, optional lead, no photo, over the glow. Articles, statements and member pages (`long`) have a smaller title without the bars.
-- **Heading**: section title with smaller bars and a hairline running to an optional "view all".
-- **Tiles / Tile**: row of 2 or 3 pale panels in the column. Centred text on top, then a photo (3:2) or pale characters (a day, "PDF", initials). Linked tiles shade blue and turn their photo grey on hover.
-- **Homepage news**: the lead story large on the left, the others stacked beside it, photo on the right. Same panels and hover as Tile, text aligned left. The user asked to keep this arrangement instead of three equal tiles.
-- **.panel**: flat pale block for forms, contact and legal details, member details.
-- **Events** (`EventBoard`): the next event as a photo card with its date and countdown; the others as pale tiles with the day, paler once past. The sweep on hover is only on the homepage.
-- **Press** (`PressBoard`): releases as a ruled list beside a pale press desk panel.
-- **Navigation**: logo, About, News, Activities, Press Room, Contact, EN/বাংলা/FR toggle (current language white), red join button. From 768px a white masthead (large logo, tagline, and from 1024px the email) sits above a solid navy full-width strip; as the page scrolls that same logo shrinks straight down into the bar, the menu slides right to make room, and the strip becomes a floating deep navy pill (scroll-linked, in globals.css; instant with reduced motion). Logo, first menu label and join button sit on the edges of the content column; the pill overhangs it by 20px each side. The earlier translucent glass bar was rejected: it changed tint with every photo and nothing lined up. The open or current item is a white pill. A group opens a rounded white card with a photo and links with one-line descriptions, on hover, tap or keyboard. Three steps: from 1024px everything is in the bar; from 768px the links stay in the bar while language and join button move into a small menu card behind an icon button; below 768px everything is in the menu card, links as an accordion. From 1024px pages start underneath the bar; below that it has its own navy row. `src/lib/nav.ts` is the single list for header, mobile menu and footer; each page appears once.
-- **Homepage statement**: only the latest one, centred. The word "Statement" sits between one red and one navy slanted bar, with thin red and navy lines that slide in on load and fade towards the edges, over a soft pale blue glow; the headline is the largest text on the page after the hero (`.ink-in`), then the date, a button and "view all". The thick letterhead bars were dropped as dated. Statements are not repeated in the news list. Rejected: navy block with the scanned letter, long text, several statements, a band attached to the hero, a pulsing dot.
-- **News page**: topic pills (current one navy), one large story with the photo left and text right, then tiles in rows of three, ten stories a page, then page numbers (current one navy, gaps as an ellipsis). Topic and page live in the address. An article ends with three others, same topic first.
-- **Committee portraits** (`MembersDirectory`): tall panels with cut-out portraits (`public/images/portraits/<slug>.webp`, 640x800, transparent, made from `public/images/members`; every head the same: hair at 45px, chin at 545px, face centred, so the row lines up), modelled on a video the user supplied. In colour by default; pointing shades the panel and turns the photo grey. Homepage: the first five, side by side, role and name appear on hover (always shown on touch), no dragging. "See the full committee" opens the committee page with the portraits travelling from the homepage into its row (view transition), after which the row shifts sideways and back to show it can be dragged. Committee page (`TeamRow`): no photo header; a large navy title on pale blue, then everyone in one draggable row, sized by window height so whole portraits fit on short screens, with a red "Drag" disc at the mouse and arrow buttons, names always shown. The biography popup (`MemberModal`) is the same shaded panel grown larger, with the text beside it. A member with a new photo needs a cut-out too.
-- **Photo frames** (`.frame`): the site's own lively touch. As a photo scrolls in, the logo's red and navy bars sweep across it diagonally and uncover it. Section title bars slide in and their line draws out; event cards, portraits and short text columns rise one after another. Scrolling only starts these; each then plays at its own calm speed (about 1 to 2 seconds). Tying them to the scroll distance was rejected as too fast. A copy of a reference video (stepped section edges, a frozen photo with cards travelling over it) was rejected.
-- **Hero slideshow**: four photos, 6s each, crossfade, thumbnails and a pause button; reduced motion shows the first only.
+- **PageHead**: with `photo`, a wide photo under the menu with the title and lead at the bottom left (list the page in `photoPages` in nav.ts so the bar lies clear on it); without, a navy title on white. Articles and statements (`long`) use the `.display` size.
+- **Heading**: section title in `.display`, "view all" at the end of the line.
+- **Tiles / Tile**: stories in rows of three: photo, title, a few words, then topic and date. No box; the photo grows slightly on hover and the title is underlined.
+- **Ruled lists**: statements (date, large headline, small picture of the signed letter), resources, organisations, events and press releases.
+- **Organisations** (`OrganisationRow`, `src/lib/organisations.ts`): replaced the partners. Ruled rows with the logo in a thin frame on the left (light logos on navy, the name where there is none), then name, full name and a few words; the whole row opens the organisation's website in a new tab. Its page has France, Bangladesh and Global, two columns. The homepage shows the first six of each as cards (`OrganisationCard`) on deep navy, before the press releases.
+- **Gallery**: one wide photo, then two beside each other, and again, captions below.
+- **Homepage news**: on tablets and computers one photo fills the left half of the window and the three stories stand on the right; elsewhere the lead story is large and the others follow; photo, title, date, no box. Not three equal tiles.
+- **Forms**: on white, no box; labels always visible.
+- **Events** (`EventBoard`): on the homepage the next event fills the window with its photo and a very large date; on the events page its photo stands beside its title, date and countdown. The others are ruled lines with a large day, title and place. An event without a photo of its own shows news-workshop.jpg.
+- **Press** (`PressBoard`): releases as ruled rows with date, title and arrow, the newest one large, beside a navy panel with the press desk contact; on the homepage the latest four, with the microphone photo in the panel.
+- **Navigation**: one white bar, after a reference the user supplied: large logo on the left (white suits its white plate), About, News, Activities, Press Room, Contact in the middle, then EN/বাংলা/FR as plain text (current language underlined) and the red join button with the slant of the logo's blocks. 104px tall from 1280px, 96px from 768px, 72px below; once the page scrolls it slims to 64px with a smaller logo and a shadow, and its place in the page keeps the full height so nothing jumps. A red line at the bottom of the bar marks the open or current item and draws out on hover. A group opens a small white panel right under its label, links with one-line descriptions, on hover, tap or keyboard. On the homepage the bar lies clear over the photo with white text, and turns white as soon as the page scrolls or a menu opens (`data-clear`, `in-data-clear:`). Three steps: from 768px everything is in the bar; from 768px language and join button move into a small panel behind an icon button; below 768px everything is in a full-width panel, links as an accordion. `src/lib/nav.ts` is the single list for header, mobile menu and footer. Rejected: a white masthead above a navy bar, a translucent glass bar, pills, a floating bar a wide photo menu, and a centred logo with the menu below it.
+- **Homepage statement**: only the latest one, in its own section right after the hero (the user asked for it to leave the photo): the headline in `.display` with "Statement" and the date on the left, the opening lines with a navy button on the right. Recent news follows, then the Paris photo, the events, and "What we do" with the mission text above its cards. Statements are not repeated in the news list. Rejected: on the hero photo, navy block with the scanned letter, long text, several statements, a pulsing dot.
+- **News page**: topics as text (current one underlined in red), one large story with the photo left and text right, then tiles in rows of three, ten stories a page, then page numbers (current one navy, gaps as an ellipsis). Topic and page live in the address. An article ends with three others, same topic first.
+- **Committee portraits** (`MembersDirectory`): tall panels with cut-out portraits (`public/images/portraits/<slug>.webp`, 640x800, transparent, made from `public/images/members`; every head the same: hair at 45px, chin at 545px, face centred, so the row lines up), modelled on a video the user supplied. In colour by default; pointing shades the panel and turns the photo grey. Homepage: everyone, in a row moved by scrolling the page, role and name always shown, no dragging. "See the full committee" opens the committee page with the portraits travelling from the homepage into its row (view transition), after which the row shifts sideways and back to show it can be dragged. Committee page (`TeamRow`): no photo header; a large navy title on pale blue, then everyone in one draggable row, sized by window height so whole portraits fit on short screens, with a red "Drag" disc at the mouse and arrow buttons, names always shown. The biography popup (`MemberModal`) is the same shaded panel grown larger, with the text beside it. A member with a new photo needs a cut-out too.
+- **Scroll effects on the homepage** (all in globals.css, CSS only; chosen by the user from real examples): the statement headline fills with navy line by line (`.ink-in`; the user asked to keep it); the news hold still while the large photo changes with the story being read, its title dark and the line above it filling (`.swap`, from 768px); the photo of the next event grows from a card to the whole window, its text turning from navy to white exactly where the photo passes (`.unfold`); the organisations hold still while their three columns slide, the middle one the other way (`.wall`, from 768px; rows to swipe below it); other photos open to their full frame and settle as they scroll in (`.reveal`, also on news, events and gallery; it replaced a wipe from left to right, which the user found not premium); the photo of Paris holds still while the vision sentence lights up word by word (`.still`); "What we do" is five cards, half text, half photo, each sliding over the one before (`.stack`); the team section holds still while the whole committee moves sideways (`.sideways`, from 768px; swiped below it). A held section stays where it is while the next one slides over it, so the page reads as one movement; the user found sections that let go and scroll away "detached". Nothing on the homepage fades on its own clock: everything follows the scroll position, and `SmoothScroll` (Lenis) turns wheel steps into a glide on every page (touch keeps its own). On short windows, with reduced motion or without scroll timelines, the page simply scrolls.
+- **Back to top** (`ScrollToTop`): a navy block with the slant of the logo's blocks and a long arrow; red rises in it as the page is read. Below 768px it shows only while scrolling back up and at the end of the page, so it never covers what is being read. Rejected: the usual rounded square with a small chevron.
+- **JoinBand**: closing wide photo with the invitation and the red join button, on the homepage and About.
+- **Homepage hero** (`HomeHero`, `HeroSlides`): press production photos (cameras, microphones) across the whole window, under the menu, up to 66rem tall. Navy shading at the top and bottom keeps the menu and text readable. The association's name is large at the bottom left, with one sentence. 6s each, crossfade, one short line per photo and a pause button at the bottom right; reduced motion shows the first only. Photos should be at least 2400px wide. Rejected: text beside a photo in two halves.
 
 ## Motion
 
-Calm and short, defined once in globals.css. Hero photos zoom slowly; titles rise in on load; cards rise in as they scroll into view, plain text and list rows stay still; large photos settle to their real framing; menus and questions open smoothly; linked panels shade blue and their photo turns grey on hover. Only homepage event cards have `.sweep`: navy slides in from the left and the text turns white. Sliding everywhere was rejected as too much. No bouncing, spinning or typing effects. Everything is off with reduced motion, and content never depends on it.
+Calm and short, defined once in globals.css. Hero photos zoom slowly; titles rise in on load; portraits rise in as they scroll into view, photos open, the homepage event rows rise, other text and list rows stay still; large photos settle to their real framing; menus and questions open smoothly; linked panels shade blue and their photo turns grey on hover. No bouncing, spinning or typing effects. Everything is off with reduced motion, and content never depends on it.
 
 ## Do's and Don'ts
 
 - Do open every inner page with PageHead.
+- Don't use one wide photo twice on a page.
 - Don't put buttons in the homepage hero.
-- Don't add curves, pills or decorative themes to page content. The navigation bar is the only pill-shaped element.
+- Don't add curves, pills or decorative themes to page content or the navigation.
 - Don't redraw the logo; use public/images/fbja-logo.png.

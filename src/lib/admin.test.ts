@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseContent, pickFirst } from "./contentTypes.ts";
+import { defaultHero, parseContent, pickFirst } from "./contentTypes.ts";
 import { createSession, same, validSession } from "./session.ts";
 
 const media = "https://x.supabase.co/storage/v1/object/public/media/";
@@ -36,12 +36,12 @@ test("form: a Bengali-only title still gets an address", () => {
 test("homepage: accepts only our own photos", () => {
   const f = form({});
   assert.ok("error" in parseContent("homepage", f, media));
-  f.append("hero", "/images/hero-v5.jpg");
+  f.append("hero", defaultHero[0]);
   f.append("hero", `${media}a.jpg`);
   const result = parseContent("homepage", f, media);
   assert.ok("row" in result);
   assert.equal(result.row.slug, "homepage");
-  assert.deepEqual(result.row.data.hero, ["/images/hero-v5.jpg", `${media}a.jpg`]);
+  assert.deepEqual(result.row.data.hero, [defaultHero[0], `${media}a.jpg`]);
   f.append("hero", "https://evil.example/a.jpg");
   assert.ok("error" in parseContent("homepage", f, media));
 });

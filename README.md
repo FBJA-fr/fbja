@@ -60,5 +60,5 @@ News, statements, events, press releases, gallery photos and resources are writt
 - **Save draft** keeps unfinished work off the site, also for something already published: the site keeps showing the published version. **Preview** saves a draft and opens the site with all drafts included, in your browser only.
 - Without picks, the homepage shows the three latest news items, the latest statement, the next events and the two latest press releases by itself.
 - While a type has nothing published, the site shows sample items from `src/lib/sampleData.ts` and `src/lib/sampleNews.ts`. The first published item of a type replaces all of its samples.
-- Committee members, partners, trainings and page texts are still in the code: `src/lib/committee.ts`, `src/lib/sampleData.ts`, `src/messages/`.
+- Committee members, organisations, trainings and page texts are still in the code: `src/lib/committee.ts`, `src/lib/organisations.ts`, `src/lib/sampleData.ts`, `src/messages/`.
 - When an editor leaves, change `ADMIN_PASSWORD`: it signs everyone out.

@@ -4,6 +4,7 @@ import { setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/lib/sampleData";
 import { trainings } from "@/lib/sampleData";
 import { Tile, Tiles } from "@/components/Tile";
+import JoinBand from "@/components/JoinBand";
 import PageHead from "@/components/PageHead";
 import { metadataFor, type LocaleParams } from "@/lib/seo";
 
@@ -18,19 +19,23 @@ export default function TrainingPage({ params }: LocaleParams) {
 
   return (
     <div>
-      <PageHead title={t("training")} />
+      <PageHead title={t("training")} photo="/images/wide-film-gear.jpg" />
 
-      <Tiles cols={3}>
+      <div className="mx-auto max-w-308 px-4 py-10 sm:py-12">
+        <Tiles>
         {trainings.map((tr, i) => (
           <Tile
             key={tr.slug}
-            kicker={tr.level[locale]}
+            meta={tr.level[locale]}
             title={tr.title[locale]}
             body={tr.description[locale]}
             photo={trainingPhotos[i % trainingPhotos.length]}
           />
         ))}
-      </Tiles>
+        </Tiles>
+      </div>
+
+      <JoinBand />
     </div>
   );
 }

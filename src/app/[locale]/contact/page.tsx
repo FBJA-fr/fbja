@@ -15,18 +15,18 @@ export default function ContactPage({ params }: LocaleParams) {
 
   return (
     <div>
-      <PageHead title={t("contact")} />
+      <PageHead title={t("contact")} photo="/images/wide-typewriter.jpg" />
 
-      <div className="mx-auto grid max-w-308 grid-cols-[minmax(0,1fr)] gap-3 px-4 pb-10 sm:pb-14 lg:grid-cols-[1fr_1.3fr]">
-        <div className="panel text-navy">
-          <dl className="space-y-6 p-6 sm:p-9">
+      <div className="mx-auto grid max-w-308 grid-cols-[minmax(0,1fr)] gap-14 px-4 py-10 sm:py-12 md:grid-cols-[1fr_1.3fr] md:gap-10 lg:gap-24">
+        <div className="text-navy">
+          <dl className="space-y-9">
             <div>
               <dt className="text-sm font-semibold text-ink/75">{tc("addressLabel")}</dt>
-              <dd className="mt-1 text-lg">{tf("address")}</dd>
+              <dd className="mt-1 text-xl">{tf("address")}</dd>
             </div>
             <div>
               <dt className="text-sm font-semibold text-ink/75">{tc("emailLabel")}</dt>
-              <dd className="mt-1 wrap-break-word font-heading text-xl font-bold sm:text-2xl">
+              <dd className="mt-1 wrap-break-word font-heading text-2xl sm:text-3xl">
                 <a href={`mailto:${tf("email")}`} className="underline decoration-navy/40 underline-offset-4 hover:decoration-navy">
                   {tf("email")}
                 </a>
@@ -40,13 +40,13 @@ export default function ContactPage({ params }: LocaleParams) {
           </dl>
         </div>
 
-        <form className="panel grid gap-5 p-6 sm:p-9">
+        <form className="grid gap-6">
           <Field label={tc("formName")} name="name" required />
           <Field label={tc("formEmail")} name="email" type="email" required />
           <Field label={tc("formMessage")} name="message" multiline required />
           <button
             type="submit"
-            className="min-h-12 justify-self-start rounded bg-red px-8 font-heading text-lg font-bold text-white transition-colors hover:bg-navy"
+            className="min-h-13 justify-self-start rounded bg-red px-8 text-lg font-bold text-white transition-colors hover:bg-navy"
           >
             {tc("formSubmit")}
           </button>

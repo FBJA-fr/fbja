@@ -55,17 +55,17 @@ export default async function NewsPage({ params, searchParams }: LocaleParams & 
   const date = (d: string) => new Date(d).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
 
   const chip = (on: boolean) =>
-    `inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-5 font-semibold transition-colors ${
-      on ? "bg-navy text-white" : "bg-mist/60 text-navy hover:bg-mist"
+    `inline-flex min-h-11 items-center whitespace-nowrap border-b-2 font-semibold transition-colors ${
+      on ? "border-red text-navy" : "border-transparent text-ink/75 hover:border-navy/40 hover:text-navy"
     }`;
   const step = "flex h-11 min-w-11 items-center justify-center rounded border px-2 font-semibold transition-colors";
 
   return (
     <div>
-      <PageHead title={tNav("news")} />
+      <PageHead title={tNav("news")} photo="/images/wide-reader.jpg" />
 
-      <nav aria-label={t("topicsLabel")} className="mx-auto max-w-308 px-4 pb-5">
-        <ul className="flex flex-wrap gap-2">
+      <nav aria-label={t("topicsLabel")} className="mx-auto max-w-308 px-4 pb-10 pt-10 sm:pb-14 sm:pt-14">
+        <ul className="flex flex-wrap gap-x-8 gap-y-1">
           {[null, ...newsTopics].map((name) => (
             <li key={name}>
               <Link href={href(name)} aria-current={name === topic ? "true" : undefined} className={chip(name === topic)}>
@@ -77,17 +77,24 @@ export default async function NewsPage({ params, searchParams }: LocaleParams & 
       </nav>
 
       {lead ? (
-        <div className="mx-auto max-w-308 px-4 pb-3">
-          <Link href={`/news/${lead.slug}`} className="tile grid bg-mist/40 text-navy focus-visible:-outline-offset-4! lg:grid-cols-[1.25fr_1fr]">
-            <span className="frame relative block aspect-3/2 overflow-hidden">
-              <Image src={lead.image} alt="" fill loading="eager" sizes="(min-width: 1024px) 56vw, 100vw" className="object-cover" />
+        <div className="mx-auto max-w-308 px-4 pb-12 sm:pb-14">
+          <Link href={`/news/${lead.slug}`} className="group grid items-center gap-6 md:grid-cols-[1.6fr_1fr] md:gap-10 lg:gap-14">
+            <span className="reveal relative block aspect-3/2 overflow-hidden">
+              <Image
+                src={lead.image}
+                alt=""
+                fill
+                loading="eager"
+                sizes="(min-width: 1232px) 705px, (min-width: 768px) 60vw, 100vw"
+                className="object-cover transition-[scale] duration-700 ease-out motion-safe:group-hover:scale-103"
+              />
             </span>
-            <span className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
-              <span className="text-sm font-semibold text-blue">
+            <span className="block">
+              <h2 className="display text-navy group-hover:underline group-hover:decoration-1">{lead.title[locale]}</h2>
+              <span className="mt-4 block text-lg leading-relaxed text-ink/80">{lead.excerpt[locale]}</span>
+              <span className="mt-4 block text-ink/75">
                 {t(`topics.${lead.topic}`)} · {date(lead.date)}
               </span>
-              <h2 className="mt-2 text-2xl font-bold leading-tight tracking-[-0.02em] text-balance sm:text-3xl">{lead.title[locale]}</h2>
-              <span className="mt-3 text-lg leading-relaxed text-ink/80">{lead.excerpt[locale]}</span>
             </span>
           </Link>
         </div>
@@ -95,18 +102,20 @@ export default async function NewsPage({ params, searchParams }: LocaleParams & 
         <p className="mx-auto max-w-308 px-4 pb-14 text-lg text-ink/80">{t("none")}</p>
       )}
 
-      <Tiles cols={3}>
+      <div className="mx-auto max-w-308 px-4 pb-12 sm:pb-14">
+        <Tiles>
         {rest.map((item) => (
           <Tile
             key={item.slug}
             href={`/news/${item.slug}`}
-            kicker={`${t(`topics.${item.topic}`)} · ${date(item.date)}`}
+            meta={`${t(`topics.${item.topic}`)} · ${date(item.date)}`}
             title={item.title[locale]}
             body={item.excerpt[locale]}
             photo={item.image}
           />
         ))}
-      </Tiles>
+        </Tiles>
+      </div>
 
       {pages > 1 && (
         <nav aria-label={t("pagesLabel")} className="mx-auto max-w-308 px-4 pb-10 sm:pb-14">

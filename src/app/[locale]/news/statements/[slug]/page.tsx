@@ -37,6 +37,7 @@ export default async function StatementDetailPage({ params }: Props) {
   const tf = await getTranslations({ locale, namespace: "footer" });
   const tNews = await getTranslations({ locale, namespace: "news" });
   const loc = locale as Locale;
+  const shown = statement.fallback?.[loc];
   const date = new Date(statement.date).toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric" });
 
   return (
@@ -58,43 +59,51 @@ export default async function StatementDetailPage({ params }: Props) {
         long
       />
 
-      <div className="mx-auto max-w-3xl space-y-5 px-4 pb-10 sm:pb-14">
-        {statement.image && (
-          <ZoomableImage
-            src={statement.image}
-            className="panel aspect-3/4 overflow-hidden sm:aspect-4/3"
-          />
+      <div className="mx-auto max-w-308 space-y-8 px-4 pb-10 sm:pb-14">
+        {shown && (
+          <p className="max-w-prose bg-mist/50 px-5 py-4 text-lg text-navy">{tNews("notTranslated", { shown })}</p>
         )}
 
-        {statement.body &&
-          (() => {
-            const paragraphs = statement.body![loc].split("\n\n");
-            const signature = paragraphs[paragraphs.length - 1];
-            const isSignature = signature.split("\n").length > 1 && paragraphs.length > 1;
-            const body = isSignature ? paragraphs.slice(0, -1) : paragraphs;
+        {/* The signed letter stays beside its text while reading */}
+        <div className={statement.image && statement.body ? "grid gap-x-8 lg:gap-x-14 gap-y-8 md:grid-cols-[1fr_1.4fr]" : ""}>
+          {statement.image && (
+            <div className="max-w-xl self-start has-[.fixed]:z-60 md:sticky md:top-24">
+              <ZoomableImage src={statement.image} className="aspect-3/4 overflow-hidden bg-mist/40" />
+            </div>
+          )}
 
-            return (
-              <article className="py-4 sm:py-6">
-                <div className="max-w-prose space-y-6">
-                  {body.map((p, i) => (
-                    <p
-                      key={i}
-                      className={
-                        i === 0
-                          ? "font-heading text-2xl font-semibold leading-snug text-navy sm:text-3xl"
-                          : "text-lg leading-relaxed text-ink/85"
-                      }
-                    >
-                      {p}
-                    </p>
-                  ))}
-                </div>
-                {isSignature && (
-                  <p className="mt-8 whitespace-pre-line border-t border-navy/20 pt-5 text-ink/80">{signature}</p>
-                )}
-              </article>
-            );
-          })()}
+          {statement.body &&
+            (() => {
+              const paragraphs = statement.body![loc].split("\n\n");
+              const signature = paragraphs[paragraphs.length - 1];
+              const isSignature = signature.split("\n").length > 1 && paragraphs.length > 1;
+              const body = isSignature ? paragraphs.slice(0, -1) : paragraphs;
+              // Letters open with a short place and date line; the paragraph after it is the opening.
+              const opening = Math.max(0, body.findIndex((p) => p.length > 60));
+
+              return (
+                <article lang={shown} className="border-t border-navy/20 pt-8">
+                  <div className="max-w-prose space-y-5">
+                    {body.map((p, i) => (
+                      <p
+                        key={i}
+                        className={
+                          i === opening
+                            ? "font-heading text-2xl leading-snug text-navy"
+                            : "text-lg leading-relaxed text-ink/85"
+                        }
+                      >
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+                  {isSignature && (
+                    <p className="mt-10 max-w-prose whitespace-pre-line border-t border-navy/20 pt-5 text-ink/80">{signature}</p>
+                  )}
+                </article>
+              );
+            })()}
+        </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-navy/15 pt-5 text-navy">
           <a href={`mailto:${tf("email")}`} className="underline decoration-navy/40 underline-offset-4 hover:decoration-navy">
@@ -107,7 +116,7 @@ export default async function StatementDetailPage({ params }: Props) {
           )}
           <Link
             href="/news/statements"
-            className="inline-flex min-h-12 items-center rounded border border-navy/30 px-6 font-heading font-bold transition-colors hover:bg-navy hover:text-white"
+            className="inline-flex min-h-12 items-center rounded border border-navy/30 px-6 font-bold transition-colors hover:bg-navy hover:text-white"
           >
             {tNav("statements")}
           </Link>

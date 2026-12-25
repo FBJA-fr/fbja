@@ -18,11 +18,11 @@ export default function MembersPage({ params }: LocaleParams) {
       <PageHead title={tNav("members")} />
 
       <div className="mx-auto max-w-308 px-4 pb-10 sm:pb-14">
-        <div className="panel flex flex-col items-start gap-5 p-6 sm:p-9">
+        <div className="flex flex-col items-start gap-6 border-t border-navy/20 pt-8">
           <p className="text-lg text-ink/80">{tp("comingSoon")}</p>
           <Link
             href="/about/committee"
-            className="inline-flex min-h-12 items-center rounded border-2 border-navy px-6 font-heading text-lg font-bold text-navy transition-colors hover:bg-navy hover:text-white"
+            className="inline-flex min-h-12 items-center rounded border-2 border-navy px-6 text-lg font-bold text-navy transition-colors hover:bg-navy hover:text-white"
           >
             {tNav("committee")}
           </Link>

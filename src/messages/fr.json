@@ -7,6 +7,7 @@
     "taglineLine2": "Un journalisme sans frontières, une solidarité sans limites."
   },
   "nav": {
+    "toTop": "Retour en haut",
     "search": "Rechercher...",
     "home": "Accueil",
     "about": "À propos",
@@ -20,7 +21,7 @@
     "gallery": "Galerie",
     "resources": "Ressources",
     "membership": "Adhésion",
-    "partners": "Partenaires",
+    "organisations": "Organisations de journalistes",
     "press": "Espace presse",
     "contact": "Contact",
     "aboutFbja": "La FBJA",
@@ -29,7 +30,7 @@
     "desc": {
       "aboutFbja": "Notre mission, notre vision, nos valeurs",
       "committee": "Les personnes qui dirigent l'association",
-      "partners": "Médias et organisations autour de la FBJA",
+      "organisations": "Syndicats, clubs de la presse et ONG",
       "news": "Les dernières nouvelles de l'association",
       "statements": "Positions officielles et condoléances",
       "gallery": "Photos de nos événements",
@@ -217,6 +218,7 @@
     "pagesLabel": "Pages",
     "previous": "Page précédente",
     "following": "Page suivante",
+    "notTranslated": "Ce communiqué n’est pas encore disponible en français. Voici la version {shown, select, en {anglaise} other {bengalie}}.",
     "readNext": "À lire aussi",
     "pdf": "Télécharger le PDF"
   },
@@ -245,9 +247,9 @@
       "title": "Bureau exécutif de l'association",
       "description": "Les journalistes qui dirigent la FBJA : coordination, porte-parole, trésorerie, communication, formation et événements, avec leurs biographies."
     },
-    "partners": {
-      "title": "Partenaires médias en France et au Bangladesh",
-      "description": "Les médias et les organisations autour de la FBJA, entre la presse française et la presse bangladaise."
+    "organisations": {
+      "title": "Organisations de journalistes en France et à l'étranger",
+      "description": "Syndicats, associations de presse et organisations de défense de la liberté de la presse en France, au Bangladesh et dans le monde, avec leurs sites."
     },
     "news": {
       "title": "Actualités des journalistes franco-bangladais",
@@ -285,5 +287,17 @@
       "title": "Contacter l'association à Paris",
       "description": "Écrivez à la FBJA pour une question, un partenariat ou une demande presse. Adresse à Paris et courriel de l'association."
     }
+  },
+  "organisations": {
+    "title": "Organisations de journalistes en France et à l'étranger",
+    "lead": "Syndicats, associations et défenseurs de la liberté de la presse vers qui les journalistes peuvent se tourner. Chaque nom ouvre le site de l'organisation. Elles sont indépendantes de la FBJA.",
+    "france": "France",
+    "bangladesh": "Bangladesh",
+    "global": "Monde",
+    "unions": "Syndicats",
+    "associations": "Associations",
+    "international": "Organisations internationales",
+    "regional": "Organisations régionales",
+    "newTab": "(s'ouvre dans un nouvel onglet)"
   }
 }

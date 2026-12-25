@@ -5,6 +5,8 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The partners page became the organisations page.
+  redirects: async () => [{ source: "/:locale(fr|en|bn)/partners", destination: "/:locale/organisations", permanent: true }],
   headers: async () => [
     {
       source: "/:path*",

@@ -13,7 +13,7 @@ export const pages = {
   home: "",
   about: "/about",
   committee: "/about/committee",
-  partners: "/partners",
+  organisations: "/organisations",
   news: "/news",
   statements: "/news/statements",
   gallery: "/gallery",

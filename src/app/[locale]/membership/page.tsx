@@ -18,28 +18,28 @@ export default function MembershipPage({ params }: LocaleParams) {
 
   return (
     <div>
-      <PageHead title={t("membership")} lead={tm("intro")} />
+      <PageHead title={t("membership")} lead={tm("intro")} photo="/images/wide-classic-camera.jpg" />
 
-      <div className="mx-auto grid max-w-308 gap-3 px-4 pb-10 sm:pb-14 lg:grid-cols-[1.3fr_1fr]">
-        <form className="panel grid gap-5 p-6 sm:grid-cols-2 sm:p-9">
-          <h2 className="font-heading text-2xl font-bold sm:text-3xl text-navy sm:col-span-2">{tm("formTitle")}</h2>
+      <div className="mx-auto grid max-w-308 gap-16 px-4 py-10 sm:py-12 md:grid-cols-[1.3fr_1fr] md:gap-10 lg:gap-24">
+        <form className="grid gap-6 self-start sm:grid-cols-2">
+          <h2 className="display text-navy sm:col-span-2">{tm("formTitle")}</h2>
           <Field label={tm("formName")} name="name" required />
           <Field label={tm("formEmail")} name="email" type="email" required />
           <Field label={tm("formOutlet")} name="outlet" className="sm:col-span-2" />
           <Field label={tm("formMessage")} name="message" multiline rows={4} className="sm:col-span-2" />
           <button
             type="submit"
-            className="min-h-12 justify-self-start rounded bg-red px-8 font-heading text-lg font-bold text-white transition-colors hover:bg-navy sm:col-span-2"
+            className="min-h-13 justify-self-start rounded bg-red px-8 text-lg font-bold text-white transition-colors hover:bg-navy sm:col-span-2"
           >
             {tm("formSubmit")}
           </button>
         </form>
 
-        <div className="panel p-6 sm:p-9">
-          <h2 className="font-heading text-2xl font-bold sm:text-3xl text-navy">{th("joinFaqTitle")}</h2>
-          <div className="mt-3 divide-y divide-navy/20 border-y border-navy/20">
+        <div className="self-start">
+          <h2 className="display text-navy">{th("joinFaqTitle")}</h2>
+          <div className="mt-6 divide-y divide-navy/20 border-y border-navy/20">
             {faq.map((item) => (
-              <details key={item.q} className="group py-1">
+              <details key={item.q} className="group py-2.5">
                 <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-navy [&::-webkit-details-marker]:hidden">
                   {item.q}
                   <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-blue transition-transform group-open:rotate-45" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">

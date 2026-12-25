@@ -1,21 +1,13 @@
 import { Link } from "@/i18n/navigation";
 import { ArrowRightIcon } from "@/components/icons";
 
-/** Section title: the letterhead's two slanted bars, the title, and a hairline running to "view all". */
-export default function Heading({ title, href, label }: { title: string; href?: string; label?: string }) {
+/** Section title in the serif, with an optional "view all" at the end of the line. `light`: on navy or a photo. */
+export default function Heading({ title, href, label, light }: { title: string; href?: string; label?: string; light?: boolean }) {
   return (
-    <div className="title-row mb-6 flex items-center gap-4 sm:mb-8 sm:gap-5">
-      <span aria-hidden="true" className="bars flex shrink-0 gap-1">
-        <span className="h-7 w-1.5 -skew-x-[20deg] bg-red sm:h-8" />
-        <span className="h-7 w-1.5 -skew-x-[20deg] bg-navy sm:h-8" />
-      </span>
-      <h2 className="text-2xl font-bold leading-tight tracking-[-0.02em] text-navy sm:text-4xl sm:leading-tight">{title}</h2>
-      <span aria-hidden="true" className="draw h-px min-w-0 flex-1 bg-navy/15" />
+    <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 sm:mb-8">
+      <h2 className={`display ${light ? "text-white" : "text-navy"}`}>{title}</h2>
       {href && (
-        <Link
-          href={href}
-          className="group inline-flex min-h-11 items-center gap-1.5 text-right text-sm font-semibold text-blue hover:underline sm:text-base"
-        >
+        <Link href={href} className={`group inline-flex min-h-11 items-center gap-1.5 font-semibold hover:underline ${light ? "text-white focus-visible:outline-white!" : "text-blue"}`}>
           {label}
           <ArrowRightIcon className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
         </Link>

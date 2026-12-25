@@ -23,7 +23,7 @@ Only France-based Bangladeshi journalist body: a lasting bridge between the Fren
 
 ## Capabilities and Constraints
 - Next.js 16 (App Router), Tailwind 4, shadcn/base-ui, next-intl (en/fr/bn), own admin (`/admin`) on Supabase.
-- Pages: home, about (+ committee), members (directory + profiles), membership application, news + statements, events, gallery, training, resources, press, partners, contact.
+- Pages: home, about (+ committee), members (directory + profiles), membership application, news + statements, events, gallery, training, resources, press, organisations, contact.
 - Locale routing under `src/app/[locale]`; copy in `src/messages/{en,fr,bn}.json`.
 - Undecided: real news/statement content, real stats (founded, members, countries), real event/gallery content.
 
@@ -32,7 +32,7 @@ Name: France Bangladesh Journalists Association (FBJA). Logo at `public/images/f
 
 ## Evidence on Hand
 - Real: executive committee members and photos (`public/images/members/`).
-- Placeholder, must not be presented as fact: picsum.photos images, `src/lib/sampleData.ts`, stats, news/statement items, partner logos (FMM, France24, RFI) unconfirmed as real partnerships.
+- Placeholder, must not be presented as fact: picsum.photos images, `src/lib/sampleData.ts`, stats, news/statement items.
 
 ## Product Principles
 - Credibility first: verifiable people and facts over decoration; never fabricate proof.

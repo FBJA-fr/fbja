@@ -16,7 +16,7 @@ export default function LocaleSwitcher() {
 
   return (
     <div
-      className="flex h-11 items-center rounded-full bg-white/15 p-1 text-white"
+      className="flex h-11 items-center text-navy transition-colors in-data-clear:text-white"
       role="group"
       aria-label="Language"
     >
@@ -28,10 +28,10 @@ export default function LocaleSwitcher() {
           aria-label={name}
           aria-current={locale === current ? "true" : undefined}
           onClick={() => router.replace(pathname, { locale })}
-          className={`h-9 min-w-11 cursor-pointer rounded-full px-2 lg:max-xl:min-w-9 lg:max-xl:px-1.5 text-[0.95rem] leading-none font-semibold transition-colors focus-visible:outline-white! ${
+          className={`h-11 min-w-11 cursor-pointer px-2 text-[0.95rem] font-semibold underline-offset-[0.4em] decoration-2 transition-opacity focus-visible:-outline-offset-4! focus-visible:outline-current! lg:max-xl:min-w-9 lg:max-xl:px-1.5 ${
             locale === current
-              ? "bg-white text-navy"
-              : "hover:bg-white/15"
+              ? "underline"
+              : "opacity-75 hover:opacity-100"
           }`}
         >
           {short}

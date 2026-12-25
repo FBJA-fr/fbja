@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* The Bengali font is large: only the Bengali pages and the admin set it, elsewhere the device's own is used. */
-:where(:root) { --font-anek: Arial; }
+:where(:root) { --font-anek: Arial; --font-bengali-serif: var(--font-anek); --font-newsreader: var(--font-franklin); }
 
 :root {
 
@@ -64,7 +64,7 @@
   --color-paper: var(--color-paper);
   --color-ink: var(--color-ink);
   --font-sans: var(--font-franklin), var(--font-anek);
-  --font-heading: var(--font-franklin), var(--font-anek);
+  --font-heading: var(--font-newsreader), var(--font-bengali-serif);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -111,21 +111,33 @@ body {
 }
 
 h1, h2, h3, h4, .font-heading {
-  font-family: var(--font-franklin), var(--font-anek), Arial, Helvetica, sans-serif;
-  font-weight: 700;
+  font-family: var(--font-newsreader), var(--font-bengali-serif), Georgia, serif;
+  font-weight: 500;
   text-wrap-style: balance;
 }
 
 /* Bengali: taller leading so matras never clip */
 :lang(bn) body { line-height: 1.75; }
 :lang(bn) h1, :lang(bn) h2, :lang(bn) h3, :lang(bn) .font-heading { line-height: 1.3; }
-.hero-title { font-size: clamp(2.4rem, 4.8vw, 4rem); line-height: 1.08; }
-:lang(bn) .hero-title { font-size: clamp(2.1rem, 4.2vw, 3.6rem); line-height: 1.25; }
+h3, h4 { font-weight: 600; }
+/* The three large steps: homepage title, page titles and long statements, section titles. */
+/* The min() keeps long words inside folding phones, 280px wide. */
+.hero-title { font-size: clamp(min(2.75rem, 12vw), 6.6vw, 6rem); line-height: 1; letter-spacing: -0.03em; }
+.page-title { font-size: clamp(min(2.6rem, 11vw), 5.4vw, 4.75rem); line-height: 1.04; letter-spacing: -0.025em; }
+.display { font-size: clamp(min(2.1rem, 9.2vw), 3.9vw, 3.5rem); line-height: 1.08; letter-spacing: -0.02em; }
+:lang(bn) .hero-title { font-size: clamp(2.2rem, 5vw, 4.6rem); line-height: 1.25; letter-spacing: 0; }
+:lang(bn) .page-title { font-size: clamp(2.1rem, 4.4vw, 3.9rem); line-height: 1.25; letter-spacing: 0; }
+:lang(bn) .display { font-size: clamp(1.8rem, 3.2vw, 2.9rem); line-height: 1.35; letter-spacing: 0; }
+
+/* Keeps the menu above and the text below readable on any photo. */
+.photo-shade { background: linear-gradient(to bottom, rgb(0 21 64 / 0.75), transparent 11rem), linear-gradient(to top, rgb(0 21 64 / 0.92), rgb(0 21 64 / 0.5) 45%, transparent 85%); }
 
 /* Browser surfaces */
 ::selection { background: var(--color-navy); color: #fff; }
 :focus-visible { outline: 2px solid var(--color-green); outline-offset: 3px; border-radius: 2px; }
-html { scrollbar-color: var(--color-navy) var(--color-mist); }
+/* The page stays put behind an open biography, without the jump of a vanishing scrollbar. */
+html:has([aria-modal="true"]) { overflow: hidden; scrollbar-gutter: stable; }
+html { scrollbar-color: var(--color-navy) var(--color-mist); scroll-padding-top: 5rem; }
 a { text-underline-offset: 0.2em; }
 
 @keyframes modal-backdrop-in {
@@ -144,84 +156,17 @@ a { text-underline-offset: 0.2em; }
   }
 }
 
-/* Wide screens: the logo starts large in the masthead and docks into the bar as the page scrolls,
-   while the menu slides right to make room. The items move one by one: a transform on their
-   parent would trap the full-width dropdown panels inside it. 7.5rem is the masthead height (h-30). */
-@media (min-width: 48rem) {
-  .nav-bar {
-    --logo-large: translateY(-5.75rem) scale(1.82);
-    --items-start: translateX(-9.25rem); /* first label under the left edge of the large logo */
-  }
-  @media (min-width: 64rem) { .nav-bar { --items-start: translateX(-9.375rem); } }
-  @media (min-width: 80rem) { .nav-bar { --items-start: translateX(-10.125rem); } }
-  .nav-logo { transform-origin: left center; }
-  .nav-bar[data-top] .nav-logo { transform: var(--logo-large); }
-  .nav-bar[data-top] .nav-item { transform: var(--items-start); }
-
-  @media (prefers-reduced-motion: no-preference) {
-    /* Browsers without scroll timelines glide between the two states instead. */
-    .nav-logo, .nav-item { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s, color 0.15s; }
-
-    @supports (animation-timeline: scroll()) {
-      .nav-logo, .nav-item {
-        transition-property: background-color, color;
-        animation: nav-logo-dock linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0 7.5rem;
-      }
-      .nav-item {
-        animation-name: nav-items-dock;
-        animation-timing-function: ease-in-out;
-        animation-range: 1rem 5.5rem;
-      }
-    }
-  }
-}
-
-@keyframes nav-logo-dock {
-  from { transform: var(--logo-large); }
-  to { transform: none; }
-}
-
-@keyframes nav-items-dock {
-  from { transform: var(--items-start); }
-  to { transform: none; }
-}
-
-/* The one hover effect for things you can click: navy slides in from the left and the text turns white.
-   Works on the link itself or on a part of a .group card. */
-.sweep {
-  background-image: linear-gradient(var(--color-navy), var(--color-navy));
-  background-repeat: no-repeat;
-  background-size: 0 100%;
-}
-.sweep:focus-visible, .group:focus-visible .sweep { background-size: 100% 100%; }
-.sweep:focus-visible *, .group:focus-visible .sweep * { color: #fff; }
-@media (hover: hover) {
-  .sweep:hover, .group:hover .sweep { background-size: 100% 100%; }
-  .sweep:hover *, .group:hover .sweep * { color: #fff; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .sweep { transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
-  .sweep :is(span, h2, h3) { transition: color 0.25s; }
-}
-
 /* Text formatted in the admin. */
-.article :is(h1, h2, h3, h4) { padding-top: 0.75rem; font-size: 1.5rem; line-height: 1.25; font-weight: 700; color: var(--color-navy); }
+.article :is(h1, h2, h3, h4) { padding-top: 0.75rem; font-size: 1.75rem; line-height: 1.2; font-weight: 500; color: var(--color-navy); }
 .article a { color: var(--color-blue); text-decoration: underline; text-underline-offset: 0.2em; }
 .article ul { list-style: disc; padding-left: 1.5rem; }
 .article ol { list-style: decimal; padding-left: 1.5rem; }
 .article blockquote { border-left: 0.25rem solid var(--color-red); padding-left: 1.25rem; font-weight: 600; color: var(--color-navy); }
 
-/* Pages that open on a pale ground: a soft glow behind the title. */
-main:has(.pale-top) { background: radial-gradient(75rem 26rem at 50% 0, var(--color-mist), transparent); }
-
-/* Committee portraits: in colour, turning grey on a shaded panel when pointed at. In the homepage
-   preview a mouse also has to point to see role and name; touch screens always show them. */
+/* Committee portraits: in colour, turning grey on a shaded panel when pointed at. */
 /* clip, not hidden: hidden would make each one its own scroller and stop the scroll animations inside. */
-.team-panel, .tile { position: relative; isolation: isolate; overflow: clip; }
-.frame { overflow: clip; }
-:is(.team-panel, a.tile)::before {
+.team-panel { position: relative; isolation: isolate; overflow: clip; }
+.team-panel::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -229,14 +174,13 @@ main:has(.pale-top) { background: radial-gradient(75rem 26rem at 50% 0, var(--co
   background: linear-gradient(#b9cdf0, var(--color-mist));
   opacity: 0;
 }
-.team-panel:focus-visible::before, a.tile:focus-visible::before { opacity: 1; }
-.team-panel:focus-visible img, a.tile:focus-visible img { filter: grayscale(1); }
+.team-panel:focus-visible::before { opacity: 1; }
+.team-panel:focus-visible img { filter: grayscale(1); }
 .team-disc { display: none; }
 @media (hover: hover) and (pointer: fine) {
-  .team-preview .team-name { opacity: 0; }
   .team-panel:is(:hover, :focus-visible) .team-name,
-  .team-panel:hover::before, a.tile:hover::before { opacity: 1; }
-  .team-panel:hover img, a.tile:hover img { filter: grayscale(1); }
+  .team-panel:hover::before { opacity: 1; }
+  .team-panel:hover img { filter: grayscale(1); }
   .team-disc { position: absolute; left: 0; top: 0; z-index: 2; display: block; pointer-events: none; }
   .team-disc > span {
     display: flex;
@@ -256,19 +200,41 @@ main:has(.pale-top) { background: radial-gradient(75rem 26rem at 50% 0, var(--co
   .team-row:has(ul:active) .team-disc > span { scale: 0.85; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .team-panel::before, .tile::before, .team-name { transition: opacity 0.45s ease-out; }
-  .team-panel img, .tile img { transition: filter 0.45s ease-out; }
+  .team-panel::before, .team-name { transition: opacity 0.45s ease-out; }
+  .team-panel img { transition: filter 0.45s ease-out; }
   .team-disc { transition: translate 0.2s ease-out; }
   .team-disc > span { transition: scale 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
 }
+
+/* Without scroll timelines the back-to-top block is simply navy. */
+@supports not (animation-timeline: scroll()) { .to-top-fill { display: none; } }
+@media (prefers-reduced-motion: reduce) { .to-top-fill { display: none; } }
+/* The next event on the homepage: its text lies there twice, navy underneath and white inside the photo,
+   so it changes colour exactly where the photo passes. --card is where the photo starts. */
+.unfold { --card: 9.5rem 1rem calc(25rem + 100lvh - 100svh); --lift: -26%; } /* the card shows the people, not the ceiling */
+.unfold-day { font-size: clamp(8rem, min(20vw, 36svh), 19rem); line-height: 0.8; letter-spacing: -0.04em; font-variant-numeric: lining-nums; }
+:lang(bn) .unfold-day { line-height: 1.05; letter-spacing: 0; }
+@media (min-width: 48rem) {
+  .unfold { --card: 10.5rem max(1rem, 50vw - 37.5rem) 3.5rem 54vw; --lift: 0%; }
+}
+/* The links that work are the ones underneath: show their state on the white copy. */
+.unfold-pin:has(> .unfold-text .unfold-lead:hover) .unfold-title { text-decoration: underline 1px; }
+.unfold-pin:has(> .unfold-text .unfold-lead:focus-visible) [inert] .unfold-lead,
+.unfold-pin:has(> .unfold-text a:not(.unfold-lead):focus-visible) [inert] a:not(.unfold-lead) { outline: 2px solid #fff; outline-offset: 3px; }
 
 /* Motion. Everything here is decoration on top of a finished page: without scroll timelines,
    or with reduced motion, content is simply there.
    .stagger   the content of each child rises in turn as it scrolls into view
    .settle    photo eases from slightly zoomed to its real framing (parent needs overflow-hidden)
    .rise      rises in once, on page load           .drop     menus and panels opening
-   .frame     photo frame opened by a diagonal sweep of the logo's red and navy bars
-   .title-row section title: .bars, the two bars before a section title, slide in; .draw, the line after it, draws out
+   .reveal    a photo opens to its full frame and settles while it scrolls in (on its frame, the photo directly inside)
+   .ink-in    a headline fills with navy line by line (on the heading, the text in one inline child)
+   .still     holds a full-window photo in place while its sentence lights up word by word (--i on .word: 0 to 1)
+   .swap      holds the news in place: the large photo changes with the story being read (--n stories, --i on each)
+   .unfold    holds the next event in place while its photo grows from a card to the whole window
+   .wall      holds the organisations in place while their columns slide past each other
+   .stack     cards stay under the menu and the next one slides over them
+   .sideways  holds the section in place while its row moves sideways (--n: how many are in the row)
    Never put .stagger around a fixed overlay: the transform would trap it. */
 /* Homepage team to committee page: the portraits travel from their old place into the draggable row,
    under the menu, while the page behind them changes. */
@@ -295,9 +261,6 @@ main:has(.pale-top) { background: radial-gradient(75rem 26rem at 50% 0, var(--co
   .drop { animation: drop 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
   .fade { animation: fade 0.25s ease-out; }
   .head-photo { animation: settle 1.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  /* Homepage statement: the red and navy bands slide in and meet. */
-  .band-left { animation: band 0.9s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; --from: -100%; }
-  .band-right { animation: band 0.9s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; --from: 100%; }
   .hero-zoom { animation: hero-zoom 12s ease-out both; }
 
   details::details-content {
@@ -308,52 +271,35 @@ main:has(.pale-top) { background: radial-gradient(75rem 26rem at 50% 0, var(--co
   details[open]::details-content { height: auto; }
 
   @supports (animation-timeline: view()) {
-    /* Scrolling only starts these: it flips --open from 0 to 1, and a transition then plays at its own
-       speed, however fast the page moves. They close again once back below the window. */
-    .stagger > *, .frame, .title-row {
-      animation: open linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry min(35%, 9rem);
-    }
-    /* On the content of each item: an element cannot transition on a value it animates itself.
-       background-size keeps the .sweep hover of the event cards. */
+    /* One after the other, moving with the page. */
     .stagger > * > * {
-      opacity: var(--open);
-      translate: 0 calc((1 - var(--open)) * 2.25rem);
-      transition: opacity 1.4s var(--wait, 0s) ease-out, translate 1.4s var(--wait, 0s) cubic-bezier(0.22, 1, 0.36, 1), background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: rise ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover calc(16% + var(--late, 0%));
     }
-    .stagger > :nth-child(5n + 2) { --wait: 0.15s; }
-    .stagger > :nth-child(5n + 3) { --wait: 0.3s; }
-    .stagger > :nth-child(5n + 4) { --wait: 0.45s; }
-    .stagger > :nth-child(5n + 5) { --wait: 0.6s; }
+    .stagger > :nth-child(5n + 2) { --late: 3%; }
+    .stagger > :nth-child(5n + 3) { --late: 6%; }
+    .stagger > :nth-child(5n + 4) { --late: 9%; }
+    .stagger > :nth-child(5n + 5) { --late: 12%; }
+    .hero-drift { animation: drift linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .to-top-fill { animation: rise-fill linear both; animation-timeline: scroll(root); }
     .settle {
       animation: settle linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 45%;
     }
-    .frame::after {
-      content: "";
-      position: absolute;
-      inset: 0 -50%;
-      background: linear-gradient(90deg, var(--color-red) 0.5rem, #fff 0.5rem 0.75rem, var(--color-navy) 0.75rem 1.25rem, var(--color-mist) 1.25rem);
-      transform: translateX(calc(18% + 68% * var(--open))) skewX(-20deg);
-      transition: transform 2.4s cubic-bezier(0.45, 0, 0.25, 1);
+    .reveal { view-timeline: --reveal; }
+    .reveal, .reveal > img {
+      animation: reveal ease-out both;
+      animation-timeline: --reveal;
+      animation-range: entry 0% cover 45%;
     }
-    .bars > span {
-      opacity: var(--open);
-      translate: calc((var(--open) - 1) * 1.5rem) 0;
-      transition: opacity 0.9s ease-out, translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .draw {
-      transform: scaleX(var(--open));
-      transform-origin: left;
-      transition: transform 1.6s 0.2s cubic-bezier(0.6, 0, 0.3, 1);
-    }
-    /* Large text that fills with navy line by line. The background sits on the inline child,
-       so it runs on from one line to the next. */
+    .reveal > img { animation-name: photo; }
+    /* The background sits on the inline child, so it runs on from one line to the next. */
     .ink-in { view-timeline: --ink; }
-    .ink-in > span {
+    .ink-in > * {
       color: transparent;
+      text-decoration-color: var(--color-navy);
       background: linear-gradient(var(--color-navy), var(--color-navy)) no-repeat #7488b3;
       background-clip: text;
       padding-block: 0.3em; /* room for low Bengali strokes */
@@ -361,9 +307,218 @@ main:has(.pale-top) { background: radial-gradient(75rem 26rem at 50% 0, var(--co
       animation-timeline: --ink;
       animation-range: cover 10% cover 50%;
     }
+
+    /* Held sections. Each is one screen longer than its own movement: during that last screen it stays where it is,
+       drifting up a little, while the next section slides over it. So the next one needs an opaque background,
+       and a movement ends at contain (100% - 100lvh).
+       lvh: a phone hides its address bar while scrolling, and a shorter section would leave a strip open at the bottom.
+       Too little height to hold a whole screen in place: the plain page is better. */
+    @media (min-height: 36rem) {
+      .still-pin > p, .unfold-text { margin-bottom: calc(100lvh - 100svh); } /* text clear of that bar */
+      .still { view-timeline: --still; height: 250lvh; }
+      :is(.still, .unfold) + * { position: relative; margin-top: -100lvh; }
+      .still-pin {
+        position: sticky;
+        top: 0;
+        height: 100lvh;
+        animation: recede linear both;
+        animation-timeline: --still;
+        animation-range: contain calc(100% - 100lvh) contain 100%;
+      }
+      .still-pin > img { animation: photo linear both; animation-timeline: --still; animation-range: entry 0% contain calc(100% - 100lvh); }
+      .word {
+        animation: word linear both;
+        animation-timeline: --still;
+        animation-range: entry calc(70% + var(--i) * 30%) contain calc((100% - 100lvh) * (0.2 + var(--i) * 0.65));
+      }
+      .unfold { view-timeline: --unfold; height: 270lvh; }
+      .unfold-pin {
+        position: sticky;
+        top: 0;
+        height: 100lvh;
+        animation: recede linear both;
+        animation-timeline: --unfold;
+        animation-range: contain calc(100% - 100lvh) contain 100%;
+      }
+      .unfold-text { padding-top: 5rem; } /* the menu */
+      .unfold-photo, .unfold-photo > * {
+        animation: unfold cubic-bezier(0.4, 0, 0.6, 1) both;
+        animation-timeline: --unfold;
+        animation-range: entry 85% contain calc((100% - 100lvh) * 0.8);
+      }
+      .unfold-photo > img { animation-name: photo; }
+      .unfold-photo > .photo-shade { animation-name: fade; animation-range: entry 85% contain calc((100% - 100lvh) * 0.5); }
+      .unfold-photo > [inert] { animation: none; }
+    }
+    /* Tablets and computers; phones keep the stacked lists. */
+    @media (min-width: 48rem) and (min-height: 40rem) {
+      /* From one story to the next is 115lvh of scrolling, 100 of them with the next photo sliding up: exactly as fast as the page. */
+      .swap { view-timeline: --swap; height: calc(200lvh + (var(--n) - 1) * 115lvh); --step: ((100% - 100lvh) / (var(--n) - 1)); }
+      :is(.swap, .sideways, .wall) + * { position: relative; margin-top: -100lvh; }
+      .swap .swap-pin {
+        position: sticky;
+        top: 0;
+        display: flex;
+        height: 100lvh;
+        max-width: none;
+        flex-direction: column;
+        justify-content: center;
+        overflow: clip;
+        padding: 5rem max(1rem, 50vw - 37.5rem) 0 calc(54vw + clamp(1.5rem, 3.4vw, 3rem));
+        animation: recede linear both;
+        animation-timeline: --swap;
+        animation-range: contain calc(100% - 100lvh) contain 100%;
+      }
+      .swap ul { display: block; }
+      .swap li { padding-block: min(1.25rem, 2.2lvh); }
+      /* A line that fills while its story is the one in the photo. */
+      .swap h3::before, .swap h3::after { content: ""; position: absolute; inset: max(-1.25rem, -2.2lvh) 0 auto; height: 1px; background: rgb(0 32 96 / 0.2); }
+      .swap h3::after { height: 2px; background: var(--color-navy); transform-origin: left; animation: fill linear both; }
+      .swap h3::after, .swap h3 {
+        animation-timeline: --swap;
+        /* A story has its turn while its photo fills more than half of the frame. */
+        animation-range: contain calc(var(--step) * max(0, var(--i) - 0.5)) contain calc(var(--step) * min(var(--n) - 1, var(--i) + 0.5));
+      }
+      .swap h3 { position: relative; margin-top: 0; font-size: clamp(1.5rem, 2.2vw, 2rem); animation-name: lit; animation-fill-mode: both; animation-timing-function: linear; }
+      .swap li:first-child h3 { animation-name: lit-first; }
+      .swap li:last-child h3 { animation-name: lit-last; }
+      .swap .swap-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin-top: 0.5rem; font-size: 1.0625rem; }
+      .swap .reveal {
+        position: absolute;
+        inset: 0 46vw 0 0;
+        aspect-ratio: auto;
+      }
+      .swap .reveal {
+        animation: swap linear both;
+        animation-timeline: --swap;
+        animation-range: contain calc(var(--step) * (var(--i) - 1) + 7lvh) contain calc(var(--step) * var(--i) - 8lvh);
+      }
+      /* Each photo settles as it comes and drifts up while the next one covers it. */
+      .swap .reveal > img {
+        animation-name: arrive, recede;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --swap;
+        animation-range: contain calc(var(--step) * (var(--i) - 1) + 7lvh) contain calc(var(--step) * var(--i) - 8lvh), contain calc(var(--step) * var(--i) + 7lvh) contain calc(var(--step) * (var(--i) + 1) - 8lvh);
+      }
+      .swap li:first-child .reveal { animation: none; }
+      .swap li:first-child .reveal > img { animation-name: none, recede; }
+      .swap li:last-child .reveal > img { animation-name: arrive, none; }
+      @media (max-height: 48rem) { .swap .swap-text { -webkit-line-clamp: 1; } }
+      @media (max-width: 63.99rem) { .swap .swap-text { display: none; } .wall li > * { padding: 1.25rem; } }
+
+      .wall { view-timeline: --wall; height: 290lvh; }
+      .wall-pin { position: sticky; top: 0; display: flex; height: 100lvh; flex-direction: column; overflow: clip; padding-block: 5.5rem 2rem; animation: recede linear both; animation-timeline: --wall; animation-range: contain calc(100% - 100lvh) contain 100%; }
+      .wall-columns {
+        display: grid;
+        flex: 1;
+        min-height: 0;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+        padding-inline: max(1rem, 50vw - 37.5rem);
+      }
+      .wall-columns > * { display: flex; min-height: 0; flex-direction: column; margin: 0; }
+      .wall h3 { padding-inline: 0; }
+      .wall-window { flex: 1; container-type: size; overflow: clip; }
+      .wall ul {
+        flex-direction: column;
+        gap: 1.5rem;
+        overflow: visible;
+        padding: 0 0 1.5rem;
+        animation: wall linear both;
+        animation-timeline: --wall;
+        animation-range: entry 40% contain calc(100% - 100lvh);
+      }
+      .wall-columns > :nth-child(2) ul { animation-direction: reverse; }
+      .wall li { width: auto; }
+      /* Reached with the keyboard: a plain scrolling column, so the browser can bring each card into view. */
+      .wall-window:has(:focus-visible) { overflow-y: auto; }
+      .wall-window:has(:focus-visible) ul { animation: none; }
+
+      .sideways { view-timeline: --sideways; height: calc(200lvh + var(--n) * 8rem); }
+      .sideways-pin {
+        position: sticky;
+        top: 0;
+        display: flex;
+        height: 100lvh;
+        flex-direction: column;
+        justify-content: center;
+        overflow: clip;
+        padding-block: 4rem 0; /* the menu */
+      }
+      .sideways-pin:has([role="dialog"]) { z-index: 60; } /* the biography lies over the menu */
+      .sideways ul {
+        width: max-content;
+        overflow: visible;
+        /* Not as shorthand: the build would give two animations a duration of 0s. */
+        animation-name: sideways, recede;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --sideways;
+        animation-range: contain 0% contain calc(100% - 100lvh), contain calc(100% - 100lvh) contain 100%;
+      }
+      /* Not on the whole pin: that would trap the biography, a fixed overlay. */
+      .sideways-pin > :first-child { animation: recede linear both; animation-timeline: --sideways; animation-range: contain calc(100% - 100lvh) contain 100%; }
+      .sideways li { width: clamp(13rem, (100lvh - 24rem) * 0.8, 21rem); }
+      /* Upright tablets: larger cards fill the height, with more scrolling so they pass at the same speed. */
+      @media (max-width: 63.99rem) and (min-height: 56rem) {
+        .sideways { height: calc(200lvh + var(--n) * 16rem); }
+        .sideways li { width: min(56vw, (100lvh - 24rem) * 0.8); }
+      }
+    }
+  }
+
+  @media (min-height: 40rem) {
+    .stack > li { position: sticky; top: calc(5rem + var(--i) * 0.75rem); }
   }
 }
 
+@keyframes recede {
+  to { translate: 0 -14lvh; }
+}
+@keyframes drift {
+  to { translate: 0 18%; }
+}
+@keyframes reveal {
+  from { clip-path: inset(16% 9%); }
+}
+@keyframes photo {
+  from { transform: translateY(var(--lift, 0%)) scale(1.18); }
+}
+@keyframes unfold {
+  from { clip-path: inset(var(--card)); }
+  to { clip-path: inset(0); }
+}
+@keyframes arrive {
+  from { transform: translateY(24%); }
+}
+@keyframes swap {
+  from { clip-path: inset(100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes rise-fill {
+  from { transform: scaleY(0); }
+}
+@keyframes fill {
+  from { transform: scaleX(0); }
+}
+/* A story outside its turn is paler; the first starts lit and the last stays lit. */
+@keyframes lit { 0%, 100% { color: #7488b3; } 12%, 88% { color: var(--color-navy); } }
+@keyframes lit-first { 0%, 88% { color: var(--color-navy); } 100% { color: #7488b3; } }
+@keyframes lit-last { 0% { color: #7488b3; } 12%, 100% { color: var(--color-navy); } }
+@keyframes wall {
+  to { transform: translateY(min(0px, 100cqh - 100%)); }
+}
+@keyframes ink-in {
+  from { background-size: 0 100%; }
+  to { background-size: 100% 100%; }
+}
+@keyframes word {
+  from { opacity: 0.25; }
+}
+@keyframes sideways {
+  to { transform: translateX(min(0px, 100vw - 100%)); }
+}
 @keyframes nudge {
   45% { transform: translateX(-9rem); }
 }
@@ -376,22 +531,6 @@ main:has(.pale-top) { background: radial-gradient(75rem 26rem at 50% 0, var(--co
 @keyframes fade {
   from { opacity: 0; }
 }
-@keyframes band {
-  from { transform: translateX(var(--from)); }
-}
-@keyframes ink-in {
-  from { background-size: 0 100%; }
-  to { background-size: 100% 100%; }
-}
-@property --open {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 1;
-}
-@keyframes open {
-  0%, 99% { --open: 0; }
-  100% { --open: 1; }
-}
 @keyframes settle {
   from { transform: scale(1.12); }
 }
@@ -399,8 +538,6 @@ main:has(.pale-top) { background: radial-gradient(75rem 26rem at 50% 0, var(--co
   to { transform: scale(1.07); }
 }
 
-/* White block on the pale ground: forms, articles */
-.panel { background: color-mix(in srgb, var(--color-mist) 40%, transparent); }
 
 .dark {
   --background: oklch(0.145 0 0);

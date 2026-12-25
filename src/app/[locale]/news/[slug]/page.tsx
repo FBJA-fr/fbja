@@ -60,27 +60,27 @@ export default async function NewsDetailPage({ params }: Props) {
       )}
       <PageHead title={item.title[loc]} lead={`${tNews(`topics.${item.topic}`)} · ${date}`} back={{ href: "/news", label: t("news") }} long />
 
-      <article className="mx-auto max-w-5xl px-4">
-        <div className="relative aspect-3/2 w-full sm:aspect-video overflow-hidden">
-          <Image src={item.image} alt="" fill sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover" />
+      <article className="mx-auto max-w-308 px-4">
+        <div className="relative aspect-3/2 w-full overflow-hidden sm:aspect-2/1">
+          <Image src={item.image} alt="" fill sizes="(min-width: 1232px) 1200px, 100vw" className="object-cover" />
         </div>
-        <div className="article mx-auto max-w-prose space-y-5 py-8 text-lg leading-relaxed text-ink/85 sm:py-12">
-          <p className="text-xl font-semibold leading-relaxed text-navy">{item.excerpt[loc]}</p>
+        <div className="article mx-auto max-w-prose space-y-5 py-12 text-lg leading-relaxed text-ink/85 sm:py-20">
+          <p className="font-heading text-2xl leading-snug text-navy sm:text-3xl sm:leading-snug">{item.excerpt[loc]}</p>
           {body.split("\n\n").map((p, i) => <p key={i} className="whitespace-pre-line">{p}</p>)}
         </div>
       </article>
 
-      <section className="pt-4">
-        <div className="mx-auto max-w-308 px-4">
+      <section className="mx-auto max-w-308 px-4 pb-10 sm:pb-14">
+        <div className="border-t border-navy/15 pt-10 sm:pt-14">
           <Heading title={tNews("readNext")} href="/news" label={th("viewAll")} />
         </div>
-        <Tiles cols={3}>
+        <Tiles>
           {others.map((n) => (
             <Tile
               key={n.slug}
               as="h3"
               href={`/news/${n.slug}`}
-              kicker={new Date(n.date).toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric" })}
+              meta={new Date(n.date).toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric" })}
               title={n.title[loc]}
               photo={n.image}
             />

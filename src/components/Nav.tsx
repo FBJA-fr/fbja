@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Link, usePathname } from "@/i18n/navigation";
-import { currentHref, navGroups, navLinks } from "@/lib/nav";
+import { currentHref, navGroups, navLinks, photoPages } from "@/lib/nav";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 
 function Chevron({ className }: { className: string }) {
@@ -15,10 +15,10 @@ function Chevron({ className }: { className: string }) {
   );
 }
 
-/** Top-level item on the dark pill: the open panel or the current section is a white pill. */
+/** Top-level item: a red line along the bottom of the bar marks the open menu and the current section. */
 const topItem = (on: boolean) =>
-  `nav-item flex h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-base md:max-xl:gap-1 md:max-xl:px-1.5 md:max-xl:text-[0.9rem] lg:max-xl:px-2 lg:max-xl:text-[0.95rem] font-semibold transition-colors focus-visible:outline-white! ${
-    on ? "bg-white text-navy" : "text-white hover:bg-white/15"
+  `relative flex h-full items-center gap-1.5 whitespace-nowrap px-3 text-base md:max-xl:gap-1 md:max-xl:px-1.5 md:max-xl:text-[0.9rem] lg:max-xl:px-2 lg:max-xl:text-[0.95rem] font-semibold text-navy transition-colors in-data-clear:text-white focus-visible:-outline-offset-4! in-data-clear:outline-white! after:absolute after:inset-x-3 md:max-xl:after:inset-x-1.5 lg:max-xl:after:inset-x-2 after:bottom-0 after:h-1 after:origin-left after:bg-red in-data-clear:after:bg-white after:transition-transform after:duration-300 motion-reduce:after:transition-none ${
+    on ? "" : "after:scale-x-0 hover:after:scale-x-100"
   }`;
 
 export default function Nav() {
@@ -26,7 +26,8 @@ export default function Nav() {
   const th = useTranslations("home");
   const tOrg = useTranslations("org");
   const tf = useTranslations("footer");
-  const current = currentHref(usePathname());
+  const pathname = usePathname();
+  const current = currentHref(pathname);
   const [panel, setPanel] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -46,7 +47,7 @@ export default function Nav() {
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  // A full-width strip until it reaches the top of the window, then a floating pill.
+  // Slimmer, and with a shadow, once the page has scrolled.
   useEffect(() => {
     if (!pageTop.current) return;
     const observer = new IntersectionObserver(([entry]) => setScrolled(!entry.isIntersecting));
@@ -65,49 +66,35 @@ export default function Nav() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, panel]);
 
+  /** On pages that open with a photo the bar lies clear over the photo until the page scrolls or a menu opens. */
+  const onPhoto = photoPages.includes(pathname);
+  const clear = onPhoto && !scrolled && !panel && !open;
+
   return (
     // `contents` lets the bar stick to the page instead of to this header.
     <header className="contents">
-      <div ref={pageTop} aria-hidden="true" className="absolute top-0 h-6 w-px md:h-30" />
+      <div ref={pageTop} aria-hidden="true" className="absolute top-0 h-6 w-px" />
 
-      {/* Masthead for wide screens. Its logo is the one in the bar below, drawn large here until the page scrolls. */}
-      <div className="hidden h-30 bg-paper px-4 md:block">
-        <div className="mx-auto flex h-full max-w-300 items-center justify-between pl-62 lg:pl-66 text-navy">
-          <p className="leading-snug lg:text-lg text-navy/75">
-            {tOrg("taglineLine1")}
-            <span className="block">{tOrg("taglineLine2")}</span>
-          </p>
-          <a href={`mailto:${tf("email")}`} className="hidden min-h-11 items-center font-semibold hover:underline lg:flex">
-            {tf("email")}
-          </a>
-        </div>
-      </div>
-
-      {/* From lg the page starts underneath the bar; below that the bar keeps its own navy row, so no photo is covered.
-          The row inside is 1.25rem wider than the page column on each side and padded by as much, so the logo and the
-          button line up with the page in both states. */}
+      {/* Its height stays the same, so nothing jumps when the bar inside becomes slimmer. On those pages the photo starts underneath.
+          The row is 1.25rem wider than the page column on each side and padded by as much, to line up with the page. */}
       <div
         style={{ viewTransitionName: "site-nav" }}
-        className={`pointer-events-none sticky top-0 z-50 h-20 md:max-lg:h-16 transition-[padding,background-color] duration-300 motion-reduce:transition-none lg:-mb-20 ${
-          scrolled ? "px-3 pt-3" : "max-lg:bg-navy max-md:pt-2"
-        }`}
+        className={`pointer-events-none sticky top-0 z-50 h-18 lg:h-24 ${onPhoto ? "-mb-18 lg:-mb-24" : ""}`}
       >
         <div
-          data-top={scrolled ? undefined : ""}
-          className={`nav-bar pointer-events-auto mx-auto transition-[max-width,border-radius,background-color,box-shadow] duration-300 motion-reduce:transition-none ${
-            scrolled
-              ? "max-w-310 rounded-[2rem] bg-navy-dark shadow-[0_12px_28px_-10px_rgb(0_21_64/0.6)]"
-              : "max-w-[100vw] rounded-none bg-navy"
+          data-clear={clear ? "" : undefined}
+          className={`pointer-events-auto transition-[height,box-shadow,background-color] duration-300 motion-reduce:transition-none ${scrolled ? "h-16" : "h-full"} ${
+            clear ? "" : scrolled ? "bg-paper shadow-[0_10px_24px_-10px_rgb(0_21_64/0.35)]" : "bg-paper shadow-[0_1px_0_rgb(0_32_96/0.12)]"
           }`}
           onPointerLeave={(e) => e.pointerType === "mouse" && panel && showSoon(null)}
           onBlur={(e) => e.relatedTarget && !e.currentTarget.contains(e.relatedTarget) && show(null)}
         >
-          <div className="relative mx-auto max-w-310">
-            <div className="flex h-16 items-center gap-3 px-4 xl:px-5">
+          <div className="relative mx-auto h-full max-w-310">
+            <div className="flex h-full items-center gap-3 lg:max-xl:gap-2 px-4 xl:px-5">
               <Link
                 href="/"
                 onClick={() => show(null)}
-                className="nav-logo shrink-0 rounded focus-visible:outline-white! max-md:mr-auto md:focus-visible:outline-green!"
+                className="shrink-0 rounded max-md:mr-auto in-data-clear:outline-white!"
                 aria-label={tOrg("nameFull")}
               >
                 <Image
@@ -115,17 +102,17 @@ export default function Nav() {
                   alt=""
                   width={280}
                   height={101}
-                  className="h-10 w-auto sm:h-11"
+                  className={`w-auto transition-[height] duration-300 motion-reduce:transition-none ${scrolled ? "h-12" : "h-14 xl:h-18"}`}
                   loading="eager"
                 />
               </Link>
 
-              <nav aria-label={th("navMenu")} className="mr-auto ml-4 hidden md:max-xl:ml-2 md:block">
-                <ul className="flex gap-0.5">
+              <nav aria-label={th("navMenu")} className="mx-auto hidden self-stretch md:block">
+                <ul className="flex h-full gap-0.5">
                   {navGroups.map((g) => {
                     const expanded = panel === g.key;
                     return (
-                      <li key={g.key}>
+                      <li key={g.key} className="relative">
                         <button
                           type="button"
                           aria-expanded={expanded}
@@ -145,34 +132,25 @@ export default function Nav() {
                           id={`panel-${g.key}`}
                           hidden={!expanded}
                           onPointerEnter={() => clearTimeout(timer.current)}
-                          className="drop absolute inset-x-0 top-full mt-2 rounded-3xl bg-paper shadow-[0_24px_40px_-16px_rgb(0_21_64/0.5)]"
+                          className="drop absolute left-0 top-full w-84 bg-paper py-2 shadow-[0_24px_40px_-16px_rgb(0_21_64/0.5)]"
                         >
-                          <div className="grid grid-cols-[13rem_1fr] gap-6 p-6 lg:grid-cols-[20rem_1fr] lg:gap-10 lg:p-8">
-                            <div className="relative aspect-video overflow-hidden rounded-xl bg-mist">
-                              <Image src={g.image} alt="" fill sizes="320px" className="object-cover" />
-                            </div>
-                            <ul className="grid grid-cols-2 content-start gap-x-6 lg:gap-x-10">
-                              {g.links.map((l) => (
-                                <li key={l.key} className="border-t border-navy/20">
-                                  <Link
-                                    href={l.href}
-                                    onClick={() => show(null)}
-                                    aria-current={l.href === current ? "page" : undefined}
-                                    className="group block h-full py-4"
-                                  >
-                                    <span
-                                      className={`block text-xl font-bold group-hover:underline ${
-                                        l.href === current ? "text-red" : "text-navy"
-                                      }`}
-                                    >
-                                      {t(l.key)}
-                                    </span>
-                                    <span className="mt-0.5 block text-ink/75">{t(`desc.${l.key}`)}</span>
-                                  </Link>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
+                          <ul>
+                            {g.links.map((l) => (
+                              <li key={l.key}>
+                                <Link
+                                  href={l.href}
+                                  onClick={() => show(null)}
+                                  aria-current={l.href === current ? "page" : undefined}
+                                  className="block px-3 lg:max-xl:px-2 md:max-lg:px-1.5 py-3 transition-colors hover:bg-mist/60 focus-visible:-outline-offset-4!"
+                                >
+                                  <span className={`block text-lg font-bold leading-snug ${l.href === current ? "text-red" : "text-navy"}`}>
+                                    {t(l.key)}
+                                  </span>
+                                  <span className="block text-base leading-snug text-ink/75">{t(`desc.${l.key}`)}</span>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
                       </li>
                     );
@@ -196,16 +174,17 @@ export default function Nav() {
               <div className="hidden lg:block">
                 <LocaleSwitcher />
               </div>
+              {/* The slant of the logo's blocks. */}
               <Link
                 href="/membership"
                 onClick={() => show(null)}
-                className="hidden min-h-11 items-center whitespace-nowrap rounded-full bg-red px-5 text-base font-bold text-white lg:max-xl:px-4 lg:max-xl:text-[0.95rem] transition-colors hover:bg-white hover:text-navy focus-visible:outline-white! lg:inline-flex"
+                className="relative isolate ml-2 mr-2 hidden h-12 items-center whitespace-nowrap px-6 font-bold text-white transition-colors before:absolute before:inset-0 before:-z-10 before:-skew-x-[20deg] before:bg-red before:transition-colors hover:before:bg-navy in-data-clear:outline-white! lg:inline-flex lg:max-xl:px-4 lg:max-xl:text-[0.95rem]"
               >
                 {th("cta")}
               </Link>
               <button
                 type="button"
-                className="flex min-h-11 items-center gap-2 rounded-full bg-white px-4 font-semibold text-navy focus-visible:outline-white! md:px-3 lg:hidden"
+                className="-mr-3 flex min-h-11 min-w-11 items-center justify-center gap-2 px-3 font-semibold text-navy in-data-clear:text-white in-data-clear:outline-white! lg:hidden"
                 onClick={() => {
                   show(null);
                   setOpen((v) => !v);
@@ -225,7 +204,7 @@ export default function Nav() {
               <nav
                 id="mobile-nav"
                 aria-label={th("navMenu")}
-                className="drop absolute inset-x-2 top-full mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-3xl bg-paper px-5 pb-5 pt-2 shadow-[0_24px_40px_-16px_rgb(0_21_64/0.5)] md:left-auto md:w-88 lg:hidden"
+                className="drop absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] border-t border-navy/15 overflow-y-auto overscroll-contain bg-paper px-4 pb-5 pt-2 shadow-[0_24px_40px_-16px_rgb(0_21_64/0.5)] md:left-auto md:w-88 lg:hidden"
               >
                 <div className="md:hidden">
                   {navGroups.map((g) => (
@@ -272,7 +251,7 @@ export default function Nav() {
                 <Link
                   href="/membership"
                   onClick={() => setOpen(false)}
-                  className="mt-6 flex min-h-13 items-center justify-center rounded-full bg-red text-lg font-bold text-white md:mt-3"
+                  className="mt-6 flex min-h-13 items-center justify-center rounded bg-red text-lg font-bold text-white md:mt-3"
                 >
                   {th("cta")}
                 </Link>
@@ -280,10 +259,7 @@ export default function Nav() {
                   <a href={`mailto:${tf("email")}`} className="flex min-h-11 items-center font-semibold underline">
                     {tf("email")}
                   </a>
-                  {/* The switcher is translucent, so on this white card it needs navy behind it. */}
-                  <div className="rounded-full bg-navy">
-                    <LocaleSwitcher />
-                  </div>
+                  <LocaleSwitcher />
                 </div>
               </nav>
             )}
@@ -298,7 +274,7 @@ export default function Nav() {
             show(null);
             setOpen(false);
           }}
-          className="fade fixed inset-0 z-40 bg-navy-dark/50"
+          className={`fixed inset-0 z-40 ${open ? "fade bg-navy-dark/50" : ""}`}
         />
       )}
     </header>

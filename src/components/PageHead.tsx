@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import JsonLd from "@/components/JsonLd";
@@ -9,13 +10,27 @@ type Props = {
   back?: { href: string; label: string };
   /** Sentence-length titles (articles, statements) are set smaller. */
   long?: boolean;
+  /** Photo across the window, under the menu; list the page in `photoPages` too. */
+  photo?: string;
 };
 
-/** Page opening: navy title with the letterhead's two slanted bars, over a soft blue glow. */
-export default async function PageHead({ title, lead, back, long = false }: Props) {
+/** Page opening: a large serif title, over a wide photo or on white. */
+export default async function PageHead({ title, lead, back, long = false, photo }: Props) {
   const home = `${siteUrl}/${await getLocale()}`;
+  if (photo) {
+    return (
+      <header className="relative isolate flex min-h-[min(60svh,36rem)] items-end overflow-clip bg-navy-dark text-white">
+        <Image src={photo} alt="" fill preload sizes="100vw" className="head-photo -z-2 object-cover" />
+        <div aria-hidden="true" className="photo-shade absolute inset-0 -z-1" />
+        <div className="mx-auto w-full max-w-308 px-4 pb-8 pt-28 sm:pb-12">
+          <h1 className="rise page-title">{title}</h1>
+          {lead && <p className="rise rise-late mt-4 max-w-2xl text-lg leading-relaxed text-white/90 sm:text-xl">{lead}</p>}
+        </div>
+      </header>
+    );
+  }
   return (
-    <header className="pale-top mx-auto max-w-308 px-4 pb-7 pt-8 sm:pb-9 sm:pt-10 lg:pt-28">
+    <header className="mx-auto max-w-308 px-4 pb-8 pt-8 sm:pb-10 sm:pt-12">
       {back && (
         <JsonLd
           data={{
@@ -31,25 +46,13 @@ export default async function PageHead({ title, lead, back, long = false }: Prop
       {back && (
         <Link
           href={back.href}
-          className="mb-2 inline-flex min-h-11 items-center gap-2 font-semibold text-blue underline decoration-blue/40 hover:decoration-blue"
+          className="mb-4 inline-flex min-h-11 items-center gap-2 font-semibold text-blue underline decoration-blue/40 hover:decoration-blue"
         >
           <span aria-hidden="true">←</span> {back.label}
         </Link>
       )}
-      <h1
-        className={`rise flex items-center gap-4 font-bold leading-tight text-navy sm:gap-5 ${
-          long ? "max-w-4xl text-3xl tracking-[-0.02em] sm:text-4xl" : "text-4xl tracking-[-0.025em] sm:text-5xl"
-        }`}
-      >
-        {!long && (
-          <span aria-hidden="true" className="flex shrink-0 -skew-x-[20deg] gap-1.5">
-            <span className="h-9 w-2 bg-red sm:h-11" />
-            <span className="h-9 w-2 bg-navy sm:h-11" />
-          </span>
-        )}
-        {title}
-      </h1>
-      {lead && <p className="rise rise-late mt-3 max-w-2xl text-lg leading-relaxed text-ink/85">{lead}</p>}
+      <h1 className={`rise text-navy ${long ? "display max-w-4xl" : "page-title"}`}>{title}</h1>
+      {lead && <p className="rise rise-late mt-4 max-w-2xl text-lg leading-relaxed text-ink/85">{lead}</p>}
     </header>
   );
 }

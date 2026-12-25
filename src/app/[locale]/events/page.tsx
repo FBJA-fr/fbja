@@ -2,6 +2,7 @@ import { use } from "react";
 import { useTranslations } from "next-intl";
 import { getLocale, setRequestLocale } from "next-intl/server";
 import EventBoard from "@/components/EventBoard";
+import JoinBand from "@/components/JoinBand";
 import JsonLd from "@/components/JsonLd";
 import PageHead from "@/components/PageHead";
 import { getEvents } from "@/lib/content";
@@ -15,12 +16,14 @@ export default function EventsPage({ params }: LocaleParams) {
 
   return (
     <div>
-      <PageHead title={t("events")} />
+      <PageHead title={t("events")} photo="/images/wide-stage-mic.jpg" />
 
-      <div className="mx-auto max-w-308 px-4 pb-10 sm:pb-14">
+      <div className="mx-auto max-w-308 px-4 py-10 sm:py-12">
         <EventBoard />
         <EventData />
       </div>
+
+      <JoinBand />
     </div>
   );
 }

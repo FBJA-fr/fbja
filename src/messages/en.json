@@ -7,6 +7,7 @@
     "taglineLine2": "Journalism without borders, solidarity without limits."
   },
   "nav": {
+    "toTop": "Back to top",
     "search": "Search...",
     "home": "Home",
     "about": "About",
@@ -20,7 +21,7 @@
     "gallery": "Gallery",
     "resources": "Resources",
     "membership": "Membership",
-    "partners": "Partners",
+    "organisations": "Journalists' organisations",
     "press": "Press Room",
     "contact": "Contact",
     "aboutFbja": "About FBJA",
@@ -29,7 +30,7 @@
     "desc": {
       "aboutFbja": "Our mission, vision and values",
       "committee": "The people who run the association",
-      "partners": "Media and organisations around FBJA",
+      "organisations": "Unions, press clubs and press freedom groups",
       "news": "Latest stories from the association",
       "statements": "Official positions and condolences",
       "gallery": "Photos from our events",
@@ -217,6 +218,7 @@
     "pagesLabel": "Pages",
     "previous": "Previous page",
     "following": "Next page",
+    "notTranslated": "This statement is not available in English yet. Here is the {shown, select, fr {French} other {Bangla}} version.",
     "readNext": "Read next",
     "pdf": "Download the PDF"
   },
@@ -245,9 +247,9 @@
       "title": "Executive committee of the association",
       "description": "The journalists who run FBJA: coordination, spokespeople, finance, communications, training and events, with their biographies."
     },
-    "partners": {
-      "title": "Media partners in France and Bangladesh",
-      "description": "The media and organisations around FBJA, between the French and the Bangladeshi press."
+    "organisations": {
+      "title": "Journalists' organisations in France and abroad",
+      "description": "Journalists' unions, press associations and press freedom organisations in France, Bangladesh and worldwide, with links to their websites."
     },
     "news": {
       "title": "News from French-Bangladeshi journalists",
@@ -285,5 +287,17 @@
       "title": "Contact the association in Paris",
       "description": "Write to FBJA with a question, a partnership or a press request. The association's Paris address and email."
     }
+  },
+  "organisations": {
+    "title": "Journalists' organisations in France and abroad",
+    "lead": "Unions, associations and press freedom groups that journalists can turn to. Each one opens its own website. They are independent of FBJA.",
+    "france": "France",
+    "bangladesh": "Bangladesh",
+    "global": "Global",
+    "unions": "Unions",
+    "associations": "Associations",
+    "international": "International organisations",
+    "regional": "Regional organisations",
+    "newTab": "(opens in a new tab)"
   }
 }

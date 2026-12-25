@@ -4,11 +4,17 @@ import { Link } from "@/i18n/navigation";
 import { getEvents } from "@/lib/content";
 import { pickFirst } from "@/lib/contentTypes";
 import type { Locale } from "@/lib/sampleData";
+import Heading from "@/components/Heading";
 import { PinIcon } from "@/components/icons";
 
-/** The next event as a large photo card, the others as pale tiles with the day at the bottom: upcoming first, then past, newest first. `featured`, an id, takes the large card. */
+/**
+ * The next event large, the others as ruled lines: upcoming first, then past, newest first. `featured`, an id, takes the large place.
+ * `linked` is the homepage version: a whole section, where the photo grows from a card to the full window (.unfold in globals.css).
+ */
 export default async function EventBoard({ limit, linked = false, featured }: { limit?: number; linked?: boolean; featured?: string }) {
   const t = await getTranslations("events");
+  const tNav = await getTranslations("nav");
+  const tHome = await getTranslations("home");
   const locale = (await getLocale()) as Locale;
   const events = await getEvents();
 
@@ -25,90 +31,108 @@ export default async function EventBoard({ limit, linked = false, featured }: { 
   const countdown = new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(daysLeft, "day");
   const Title = linked ? "h3" : "h2";
 
-  const leadCard = (
-    <>
-      {/* The whole photo in its own proportions, fading into the card's navy where the card goes on. */}
-      <span className={`absolute right-0 top-0 aspect-3/2 w-full overflow-hidden ${limit ? "" : "lg:h-full lg:w-auto"}`}>
-        <Image
-          src="/images/news-workshop.jpg"
-          alt=""
-          fill
-          sizes={limit ? "(min-width: 1024px) 40vw, 100vw" : "(min-width: 1024px) 660px, 100vw"}
-          className="object-cover transition-[scale] duration-700 ease-out motion-safe:group-hover:scale-105"
-        />
-        <span className="absolute inset-0 bg-linear-to-t from-navy-dark via-navy-dark/60 via-45% to-navy/10" />
-        {!limit && <span className="absolute inset-0 bg-linear-to-r from-navy-dark to-transparent to-60% max-lg:hidden" />}
-      </span>
-      <span className="relative flex flex-wrap items-center gap-2 text-sm font-bold">
-        <span className="rounded-full bg-red px-3.5 py-1.5">{isPast(lead) ? t("past") : t("next")}</span>
-        {!isPast(lead) && (
-          <span className="rounded-full border border-white/30 bg-navy-dark/50 px-3.5 py-1.5 backdrop-blur-md first-letter:uppercase">
-            {countdown}
+  const photo = lead.image ?? "/images/news-workshop.jpg";
+  const status = isPast(lead) ? t("past") : `${t("next")}, ${countdown}`;
+  const statusColor = isPast(lead) ? "text-ink/75" : "text-red";
+
+  const homeText = (light: boolean) => (
+    <div className="unfold-text mx-auto flex w-full max-w-308 flex-col justify-between gap-6 px-4 pb-24 pt-10 sm:pb-14">
+      <Heading title={tNav("events")} href="/events" label={tHome("viewAll")} light={light} />
+      <Link href="/events" className={`unfold-lead block md:max-w-[42vw] xl:max-w-136 ${light ? "text-white" : "text-navy"}`}>
+        <span className="flex items-end gap-3 font-heading font-medium sm:gap-5">
+          <span className="unfold-day">{part(lead.startDate, { day: "numeric" })}</span>{" "}
+          <span className="display">
+            <span className="block">{part(lead.startDate, { month: "long" })}</span> <span className="block">{part(lead.startDate, { year: "numeric" })}</span>
           </span>
-        )}
-      </span>
-      <span className="relative mt-auto flex items-end gap-4 pt-16 font-heading">
-        <span className="font-bold leading-[0.8] tracking-[-0.05em] text-7xl sm:leading-[0.8]">
-          {part(lead.startDate, { day: "numeric" })}
         </span>
-        <span className="text-xl font-semibold leading-tight sm:text-2xl">
-          <span className="block first-letter:uppercase">{part(lead.startDate, { month: "long" })}</span>
-          <span className="block text-white/80">{part(lead.startDate, { year: "numeric" })}</span>
-        </span>
-      </span>
-      <Title className="relative mt-6 text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-3xl">
-        {lead.title[locale]}
-      </Title>
-      <span className="relative mt-2 flex items-center gap-1.5 text-lg text-white/90">
-        <PinIcon className="h-4 w-4 shrink-0" />
-        {lead.location}
-      </span>
-    </>
-  );
-  const leadClass = `group relative flex h-full min-h-88 flex-col overflow-hidden bg-navy-dark p-6 text-white sm:p-8 sm:max-lg:aspect-3/2 ${limit ? "" : "lg:min-h-110"}`;
-
-  return (
-    <ul className="stagger grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
-      <li className={limit ? "sm:col-span-3 lg:col-span-2" : "sm:col-span-3 lg:col-span-5"}>
-        {linked ? (
-          <Link href="/events" className={leadClass}>
-            {leadCard}
-          </Link>
-        ) : (
-          <div className={leadClass}>{leadCard}</div>
-        )}
-      </li>
-
-      {rest.map((e) => {
-        // The day stands at the bottom like the portraits in the committee; past days are pale.
-        const tile = (
-          <>
-            <span className="block text-sm leading-snug text-ink/80">
-              <span className="block first-letter:uppercase">{part(e.startDate, { month: "long", year: "numeric" })}</span>
-              {isPast(e) && t("past")}
+        <h3 className="unfold-title display mt-6">{lead.title[locale]}</h3>
+        <span className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1 text-lg">
+          {lead.location && (
+            <span className="flex items-center gap-1.5">
+              <PinIcon className="h-4 w-4 shrink-0" />
+              {lead.location}
             </span>
-            <Title className="mt-1.5 text-xl font-bold leading-tight text-balance">{e.title[locale]}</Title>
-            <span className="mt-2.5 text-ink/80">{e.location}</span>
-            <span
-              className={`mt-auto pt-8 font-heading font-bold leading-none tracking-[-0.05em] text-6xl ${isPast(e) ? "text-navy/25" : ""}`}
-            >
-              {part(e.startDate, { day: "numeric" })}
+          )}
+          <span className={`font-semibold ${light ? "" : statusColor}`}>{status}</span>
+        </span>
+      </Link>
+    </div>
+  );
+
+  const rows = rest.length > 0 && (
+    <ul className="stagger divide-y divide-navy/15 border-y border-navy/15">
+      {rest.map((e) => {
+        const row = (
+          <>
+            <span className="flex items-center gap-3 text-blue">
+              <span className="font-heading text-5xl font-medium leading-none lining-nums sm:text-6xl">{part(e.startDate, { day: "numeric" })}</span>{" "}
+              <span className="font-semibold leading-tight">
+                <span className="block">{part(e.startDate, { month: "long" })}</span> <span className="block">{part(e.startDate, { year: "numeric" })}</span>
+              </span>
+            </span>
+            <Title className="text-2xl leading-tight text-navy group-hover:underline group-hover:decoration-1 sm:text-3xl">{e.title[locale]}</Title>
+            <span className="text-ink/80 md:max-w-56 md:text-right">
+              {e.location}
+              {isPast(e) && <span className="block text-sm">{t("past")}</span>}
             </span>
           </>
         );
-        const tileClass = "flex h-full min-h-60 flex-col bg-mist/40 px-5 pb-7 pt-8 text-center text-navy";
+        const rowClass = "group grid items-center gap-x-8 gap-y-2 py-5 md:grid-cols-[12rem_1fr_auto]";
         return (
           <li key={e.slug}>
             {linked ? (
-              <Link href="/events" className={`sweep ${tileClass}`}>
-                {tile}
+              <Link href="/events" className={rowClass}>
+                {row}
               </Link>
             ) : (
-              <div className={tileClass}>{tile}</div>
+              <div className={rowClass}>{row}</div>
             )}
           </li>
         );
       })}
     </ul>
+  );
+
+  if (linked)
+    return (
+      <>
+        <section className="unfold">
+          <div className="unfold-pin relative isolate flex bg-white min-h-[min(100svh,46rem)] overflow-clip">
+            {homeText(false)}
+            <div className="unfold-photo pointer-events-none absolute inset-0 flex">
+              <Image src={photo} alt="" fill sizes="100vw" className="object-cover" />
+              <div className="photo-shade absolute inset-0" />
+              <div inert aria-hidden="true" className="relative flex w-full">
+                {homeText(true)}
+              </div>
+            </div>
+          </div>
+        </section>
+        {rows && (
+          <div className="bg-white">
+            <div className="mx-auto max-w-308 px-4 py-10 sm:py-14">{rows}</div>
+          </div>
+        )}
+      </>
+    );
+
+  return (
+    <>
+      <div className="mb-8 grid items-center gap-6 sm:mb-10 md:grid-cols-12 md:gap-10 lg:gap-14">
+        <span className="reveal relative block aspect-3/2 overflow-hidden md:col-span-7">
+          <Image src={photo} alt="" fill sizes="(min-width: 1232px) 690px, (min-width: 768px) 58vw, 100vw" className="object-cover" />
+        </span>
+        <div className="md:col-span-5">
+          <Title className="display text-navy">{lead.title[locale]}</Title>
+          <p className="mt-5 text-xl font-semibold text-navy">{part(lead.startDate, { day: "numeric", month: "long", year: "numeric" })}</p>
+          <p className="mt-1 flex items-center gap-1.5 text-lg text-ink/80">
+            <PinIcon className="h-4 w-4 shrink-0" />
+            {lead.location}
+          </p>
+          <p className={`mt-4 font-semibold ${statusColor}`}>{status}</p>
+        </div>
+      </div>
+      {rows}
+    </>
   );
 }

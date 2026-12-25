@@ -55,11 +55,11 @@ export default async function MemberDetailPage({ params }: Props) {
       <PageHead title={member.name} lead={role} back={{ href: "/about/committee", label: tNav("committee") }} long />
 
       <div className="mx-auto max-w-308 px-4 pb-10 sm:pb-14">
-        <div className="panel grid gap-8 p-6 sm:grid-cols-[14rem_1fr] sm:p-9">
-          <div className="overflow-hidden w-full max-w-56">
+        <div className="grid gap-10 border-t border-navy/20 pt-10 sm:grid-cols-[minmax(0,22rem)_1fr] md:gap-10 lg:gap-16">
+          <div className="w-full max-w-88">
             <div className="relative aspect-3/4 overflow-hidden bg-navy/10">
               {member.photo ? (
-                <Image src={member.photo} alt={member.name} fill sizes="224px" className="object-cover object-top" />
+                <Image src={member.photo} alt={member.name} fill sizes="352px" className="object-cover object-top" />
               ) : (
                 <span className="flex h-full items-center justify-center font-heading text-5xl font-bold text-navy/70">
                   {initials(member.name)}
@@ -72,7 +72,7 @@ export default async function MemberDetailPage({ params }: Props) {
               {member.outlet && (
                 <div>
                   <dt className="sr-only">Outlet</dt>
-                  <dd className="font-heading text-2xl font-semibold text-navy">{member.outlet}</dd>
+                  <dd className="font-heading text-3xl leading-tight text-navy">{member.outlet}</dd>
                 </div>
               )}
               {member.extra?.map((e) => (

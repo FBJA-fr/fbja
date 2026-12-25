@@ -14,9 +14,9 @@ export default function PressPage({ params }: LocaleParams) {
 
   return (
     <div>
-      <PageHead title={t("press")} lead={tp("intro")} />
+      <PageHead title={t("press")} lead={tp("intro")} photo="/images/wide-microphone.jpg" />
 
-      <div className="mx-auto max-w-308 px-4 pb-10 sm:pb-14">
+      <div className="mx-auto max-w-308 px-4 py-10 sm:py-12">
         <PressBoard />
       </div>
     </div>

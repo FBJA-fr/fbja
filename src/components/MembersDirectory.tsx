@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, ViewTransition } from "react";
+import { useState, ViewTransition, type FocusEvent } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { committee, initials, roleKeys } from "@/lib/committee";
@@ -8,8 +8,8 @@ import MemberModal from "@/components/MemberModal";
 
 /**
  * Committee members in rank order as tall panels with cut-out portraits; a click opens the biography.
- * `preview` is the homepage version: the first five, side by side from lg and swiped sideways below it.
- * Otherwise everyone, in one long row that TeamRow makes draggable.
+ * `preview` is the homepage version: a row that moves sideways while the page scrolls (.sideways in globals.css), swiped on small screens.
+ * Otherwise one long row that TeamRow makes draggable.
  * Going from one to the other, each portrait travels to its new place (see .member in globals.css).
  * Names get a strip of fixed height and the cut-outs share one head size and height, so all heads line up.
  * Widths also follow the window height, so a whole portrait fits on short screens.
@@ -18,22 +18,33 @@ export default function MembersDirectory({ preview = false }: { preview?: boolea
   const t = useTranslations("home");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [originRect, setOriginRect] = useState<DOMRect | null>(null);
-  const members = preview ? committee.slice(0, 5) : committee;
+  const members = committee;
+
+  // The homepage row is moved by scrolling the page, so a member reached with the keyboard needs the matching scroll position.
+  const bringIntoView = (e: FocusEvent<HTMLButtonElement>, i: number) => {
+    const section = e.currentTarget.closest<HTMLElement>(".sideways");
+    const row = e.currentTarget.closest("ul");
+    if (!section || !row || !e.currentTarget.matches(":focus-visible") || !getComputedStyle(row).animationName.startsWith("sideways")) return;
+    const top = section.getBoundingClientRect().top + window.scrollY;
+    const length = section.offsetHeight - 2 * window.innerHeight; // the last screen is the next section sliding over
+    window.scrollTo({ top: top + (length * i) / (members.length - 1), behavior: "instant" });
+  };
 
   return (
     <>
       <ul
         className={
           preview
-            ? "stagger team-preview flex gap-3 overflow-x-auto [scrollbar-width:none] lg:grid lg:grid-cols-5 [&::-webkit-scrollbar]:hidden"
+            ? "stagger flex snap-x scroll-px-[max(1rem,calc(50vw-37.5rem))] gap-3 overflow-x-auto px-[max(1rem,calc(50vw-37.5rem))] [scrollbar-width:thin]"
             : "nudge flex w-max cursor-grab select-none gap-3 px-[max(1rem,calc(50vw-37.5rem))] active:cursor-grabbing"
         }
       >
         {members.map((m, i) => (
-          <li key={m.slug} className={`w-[min(64vw,18.5rem,max(12rem,(100svh-13rem)*0.8))] shrink-0 ${preview ? "lg:w-auto" : "lg:w-[clamp(12rem,(100svh-31.5rem)*0.8,max(18.5rem,21vw))]"}`}>
+          <li key={m.slug} className={`w-[min(64vw,18.5rem,max(12rem,(100svh-13rem)*0.8))] shrink-0 ${preview ? "snap-start" : "lg:w-[clamp(12rem,(100svh-26rem)*0.8,max(18.5rem,21vw))]"}`}>
             <ViewTransition name={`member-${m.slug}`} share="member" default="none">
               <button
                 type="button"
+                onFocus={(e) => bringIntoView(e, i)}
                 onClick={(e) => {
                   setOriginRect(e.currentTarget.getBoundingClientRect());
                   setOpenIndex(i);

@@ -11,7 +11,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-navy-dark text-white">
-      <div className="mx-auto grid max-w-308 gap-10 px-4 py-12 lg:grid-cols-[1.2fr_2fr]">
+      <div className="mx-auto grid max-w-308 gap-10 px-4 py-12 md:grid-cols-[1.2fr_2fr]">
         <div>
           <Image src="/images/fbja-logo.png" alt="" width={220} height={79} className="h-12 w-auto" />
           <p className="mt-4 font-heading text-xl font-semibold">{tOrg("nameFull")}</p>
@@ -33,7 +33,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <nav aria-label={tOrg("nameShort")} className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
+        <nav aria-label={tOrg("nameShort")} className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6">
           {navGroups.map((g) => (
             <div key={g.key}>
               <h2 className="text-lg font-bold">{t(g.key)}</h2>
@@ -55,12 +55,12 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/15 text-sm text-white/70">
-        <div className="mx-auto flex max-w-308 flex-wrap justify-between gap-x-6 gap-y-1 px-4 py-4">
+        <div className="mx-auto flex max-w-308 flex-wrap justify-between gap-x-6 gap-y-1 py-4 pl-4 pr-24 min-[1400px]:pr-4">
           <p>
             © {year} {tOrg("nameShort")} — {tf("rights")}
           </p>
           <p>
-            {tf("siret")} · {tf("rna")}
+            <span className="whitespace-nowrap">{tf("siret")}</span> · <span className="whitespace-nowrap">{tf("rna")}</span>
           </p>
         </div>
       </div>
