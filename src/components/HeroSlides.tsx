@@ -33,28 +33,31 @@ export default function HeroSlides({ slides }: { slides: string[] }) {
   return (
     <>
       <div className="hero-drift absolute inset-0 overflow-hidden">
-        {(others ? slides : slides.slice(0, 1)).map((src, i) => (
-          // The previous photo stays opaque underneath, so the background never shows through.
-          <Image
-            key={src}
-            src={src}
-            alt=""
-            fill
-            loading="eager"
-            fetchPriority={i === 0 ? "high" : "low"}
-            // An upright phone shows a slice of a wide photo, scaled to the height: by its width alone it would load too small a file.
-            sizes="max(100vw, 70svh)"
-            style={paused ? { animationPlayState: "paused" } : undefined}
-            // The zoom carries on while a photo fades out underneath the next one, so it never jumps.
-            className={`object-cover ${i === current || i === previous ? "hero-zoom" : ""} ${
-              i === current
-                ? "z-2 opacity-100 transition-opacity duration-1000 motion-reduce:transition-none"
-                : i === previous
-                  ? "z-1 opacity-100"
-                  : "opacity-0"
-            }`}
-          />
-        ))}
+        {/* On phones the title takes more of the height: the photos start above the window, so faces stay clear of it. */}
+        <div className="absolute inset-0 max-md:-top-[16%]">
+          {(others ? slides : slides.slice(0, 1)).map((src, i) => (
+            // The previous photo stays opaque underneath, so the background never shows through.
+            <Image
+              key={src}
+              src={src}
+              alt=""
+              fill
+              loading="eager"
+              fetchPriority={i === 0 ? "high" : "low"}
+              // An upright phone shows a slice of a wide photo, scaled to the height: by its width alone it would load too small a file.
+              sizes="max(100vw, 70svh)"
+              style={paused ? { animationPlayState: "paused" } : undefined}
+              // The zoom carries on while a photo fades out underneath the next one, so it never jumps.
+              className={`object-cover ${i === current || i === previous ? "hero-zoom" : ""} ${
+                i === current
+                  ? "z-2 opacity-100 transition-opacity duration-1000 motion-reduce:transition-none"
+                  : i === previous
+                    ? "z-1 opacity-100"
+                    : "opacity-0"
+              }`}
+            />
+          ))}
+        </div>
         <div
           aria-hidden="true"
           className="photo-shade absolute inset-0 z-3"

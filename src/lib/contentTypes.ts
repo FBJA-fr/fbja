@@ -15,7 +15,7 @@ export type Field = {
 type ContentType = { label: string; path: string; date?: string; slug?: boolean; single?: boolean; fields: Field[] };
 
 /** Hero photos until others are chosen in the admin. */
-export const defaultHero = ["/images/wide-marseille-charter.jpg", "/images/wide-cameras.jpg", "/images/wide-studio-mic.jpg"];
+export const defaultHero = ["/images/wide-charter-signing.jpg", "/images/wide-cameras.jpg", "/images/wide-studio-mic.jpg"];
 
 const title: Field = { name: "title", label: "Title", kind: "localized", required: true };
 

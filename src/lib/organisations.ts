@@ -92,6 +92,10 @@ export const organisations: Region[] = [
             en: "Bangladesh's national press club, founded in Dhaka in 1954. It is a meeting place for journalists and hosts press conferences, seminars and training.",
             fr: "Le club national de la presse du Bangladesh, fondé à Dacca en 1954. Lieu de rencontre des journalistes, il accueille conférences de presse, séminaires et formations.",
             bn: "১৯৫৪ সালে ঢাকায় প্রতিষ্ঠিত বাংলাদেশের জাতীয় প্রেস ক্লাব। সাংবাদিকদের মিলনস্থল; এখানে সংবাদ সম্মেলন, সেমিনার ও প্রশিক্ষণ অনুষ্ঠিত হয়।" } },
+          { slug: "bjim", name: "BJIM", full: "Bangladeshi Journalists in International Media", url: "https://www.bjim.org/", text: {
+            en: "A non-profit platform founded in 2022 by Bangladeshi journalists who work for international media. It speaks up for press freedom and the safety of journalists.",
+            fr: "Une plateforme à but non lucratif fondée en 2022 par des journalistes bangladais travaillant pour des médias internationaux. Elle défend la liberté de la presse et la sécurité des journalistes.",
+            bn: "আন্তর্জাতিক গণমাধ্যমে কর্মরত বাংলাদেশি সাংবাদিকদের অলাভজনক প্ল্যাটফর্ম, প্রতিষ্ঠা ২০২২ সালে। সংবাদমাধ্যমের স্বাধীনতা ও সাংবাদিকদের নিরাপত্তার পক্ষে কথা বলে।" } },
           { slug: "dru", name: "Dhaka Reporters Unity", full: "DRU", url: "https://www.dru.com.bd/", text: {
             en: "The professional body of reporters working in Dhaka, founded in 1995. Its members come from newspapers, television, radio, news agencies and online media.",
             fr: "L'organisation professionnelle des reporters de Dacca, fondée en 1995. Ses membres viennent de la presse écrite, de la télévision, de la radio, des agences et des médias en ligne.",
