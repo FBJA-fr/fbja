@@ -21,10 +21,10 @@ export default async function ListPage({ params }: PageProps<"/admin/[type]">) {
         <h1 className="text-3xl text-navy">{label}</h1>
         <Link href={`/admin/${type}/new`} className={primaryButton}>Add</Link>
       </div>
-      {rows.length === 0 && <p className="mt-6">Nothing here yet. The site shows sample items until you publish the first one.</p>}
+      {rows.length === 0 && <p className="mt-6">Nothing here yet.{type !== "galleryImage" && " The site shows sample items until you publish the first one."}</p>}
       <ul className="mt-6 divide-y divide-navy/15">
         {rows.map(latest).map((row) => {
-          const name = (row.data.title ?? row.data.caption) as Record<string, string> | undefined;
+          const name = row.data.title as Record<string, string> | undefined;
           return (
             <li key={row.id}>
               <Link href={`/admin/${type}/${row.id}`} className="flex min-h-12 items-center justify-between gap-4 py-3 hover:underline">

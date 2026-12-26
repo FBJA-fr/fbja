@@ -42,7 +42,8 @@ export default function HeroSlides({ slides }: { slides: string[] }) {
             fill
             loading="eager"
             fetchPriority={i === 0 ? "high" : "low"}
-            sizes="100vw"
+            // An upright phone shows a slice of a wide photo, scaled to the height: by its width alone it would load too small a file.
+            sizes="max(100vw, 70svh)"
             style={paused ? { animationPlayState: "paused" } : undefined}
             // The zoom carries on while a photo fades out underneath the next one, so it never jumps.
             className={`object-cover ${i === current || i === previous ? "hero-zoom" : ""} ${

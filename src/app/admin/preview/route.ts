@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
 
   const { path, slug } = contentType(type);
   const version = latest(row);
-  const text = (version.data.title ?? version.data.caption) as Record<string, string> | undefined;
+  const text = version.data.title as Record<string, string> | undefined;
   const locale = ["fr", "en", "bn"].find((l) => text?.[l]) ?? "fr";
   redirect(`/${locale}${path}${slug ? `/${version.slug}` : ""}`);
 }

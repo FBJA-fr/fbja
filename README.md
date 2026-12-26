@@ -56,9 +56,10 @@ News, statements, events, press releases, gallery photos and resources are writt
 - French, English and Bengali each have their own field. A language left empty shows the French text, or else another one.
 - Text is plain: an empty line starts a new paragraph.
 - News needs a title, date, topic and photo. A future date keeps news, statements and press releases hidden until that day.
+- **Gallery** holds folders, one per event: a name, place and date, and up to 100 photos chosen together. The first photo is the cover; the folder added last comes first.
 - **Homepage** sets the large photos at the top and picks the statement, the main news and the main event. A pick left on Automatic, or whose item was deleted, shows the latest.
 - **Save draft** keeps unfinished work off the site, also for something already published: the site keeps showing the published version. **Preview** saves a draft and opens the site with all drafts included, in your browser only.
 - Without picks, the homepage shows the three latest news items, the latest statement, the next events and the two latest press releases by itself.
-- While a type has nothing published, the site shows sample items from `src/lib/sampleData.ts` and `src/lib/sampleNews.ts`. The first published item of a type replaces all of its samples.
+- While a type has nothing published, the site shows sample items from `src/lib/sampleData.ts` and `src/lib/sampleNews.ts`. The first published item of a type replaces all of its samples. The gallery has no samples: it says that photos will follow.
 - Committee members, organisations, trainings and page texts are still in the code: `src/lib/committee.ts`, `src/lib/organisations.ts`, `src/lib/sampleData.ts`, `src/messages/`.
 - When an editor leaves, change `ADMIN_PASSWORD`: it signs everyone out.

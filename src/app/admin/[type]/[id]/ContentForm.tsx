@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { startTransition, useActionState, useState } from "react";
 import FormField, { control } from "@/components/Field";
-import { contentType, defaultHero, fileTypes, imageTypes, languages, maxHero, type Field, type TypeName } from "@/lib/contentTypes";
+import { contentType, defaultHero, fileTypes, imageTypes, languages, type Field, type TypeName } from "@/lib/contentTypes";
 import type { Row } from "@/lib/supabase";
 import { newsTopics } from "@/lib/topics";
 import en from "@/messages/en.json";
@@ -106,7 +106,7 @@ export default function ContentForm({
           );
         }
         if (kind === "images") {
-          const initial = (row?.data[name] as string[] | undefined) ?? defaultHero;
+          const initial = (row?.data[name] as string[] | undefined) ?? (type === "homepage" ? defaultHero : []);
           return <Upload key={name} field={field} initial={initial} onBusy={(change) => setUploads((n) => n + change)} />;
         }
         if (kind === "image" || kind === "file")
@@ -171,7 +171,7 @@ function Upload({ field, initial, onBusy }: { field: Field; initial: string[]; o
     setError("");
     if (files.some((f) => !Object.hasOwn(types, f.type))) return setError(`Use one of these: ${Object.values(types).join(", ")}.`);
     if (files.some((f) => f.size > 20 * 1024 * 1024)) return setError("A file can be 20 MB at most.");
-    if (many && urls.length + files.length > maxHero) return setError(`Keep ${maxHero} photos at most. Remove one first.`);
+    if (field.max && urls.length + files.length > field.max) return setError(`Keep ${field.max} photos at most. Remove one first.`);
     onBusy(1);
     try {
       for (const file of files) {
@@ -192,7 +192,7 @@ function Upload({ field, initial, onBusy }: { field: Field; initial: string[]; o
   return (
     <div className="space-y-2">
       <label htmlFor={`f-${field.name}`} className="block font-bold text-navy">{field.label}</label>
-      {many && <p className="text-sm">Shown in this order, {maxHero} at most. Wide photos work best.</p>}
+      {many && <p className="text-sm">Shown in this order, {field.max} at most. You can choose several at once. Wide photos work best.</p>}
       <ul className="flex flex-wrap gap-4">
         {urls.map((url, i) => (
           <li key={url}>

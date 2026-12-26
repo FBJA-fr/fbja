@@ -19,6 +19,8 @@
     "events": "Événements",
     "training": "Formation",
     "gallery": "Galerie",
+    "galleryEmpty": "Les photos de nos événements seront bientôt publiées ici.",
+    "galleryCount": "{n, plural, one {# photo} other {# photos}}",
     "resources": "Ressources",
     "membership": "Adhésion",
     "organisations": "Organisations de journalistes",

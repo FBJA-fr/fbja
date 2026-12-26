@@ -254,18 +254,6 @@ export const trainings = [
   },
 ];
 
-export const galleryImages = [
-  { caption: { fr: "AG annuelle 2026", en: "2026 Annual Assembly", bn: "২০২৬ বার্ষিক সাধারণ সভা" } as LocaleString, image: "/images/news-assembly.jpg" },
-  { caption: { fr: "Atelier fact-checking", en: "Fact-checking workshop", bn: "ফ্যাক্ট-চেকিং কর্মশালা" } as LocaleString, image: "/images/news-workshop.jpg" },
-  { caption: { fr: "Soirée de solidarité", en: "Solidarity evening", bn: "সংহতি সন্ধ্যা" } as LocaleString, image: "/images/news-solidarity.jpg" },
-  { caption: { fr: "Signature partenariat RFI", en: "RFI partnership signing", bn: "আরএফআই চুক্তি স্বাক্ষর" } as LocaleString, image: "/images/news-partnership.jpg" },
-  { caption: { fr: "Rencontre des membres", en: "Members meetup", bn: "সদস্যদের মিলনমেলা" } as LocaleString, image: "/images/news-members.jpg" },
-  { caption: { fr: "Conférence de presse", en: "Press conference", bn: "সংবাদ সম্মেলন" } as LocaleString, image: "/images/hero-press-1.jpg" },
-  { caption: { fr: "Le bureau et les membres réunis", en: "Committee and members together", bn: "কমিটি ও সদস্যরা একসঙ্গে" } as LocaleString, image: "/images/hero-v5.jpg" },
-  { caption: { fr: "Conférence publique", en: "Public conference", bn: "উন্মুক্ত সম্মেলন" } as LocaleString, image: "/images/hero-press-2.jpg" },
-  { caption: { fr: "Le public d'une rencontre", en: "Audience at a meeting", bn: "আলোচনা সভার শ্রোতারা" } as LocaleString, image: "/images/hero-press-3.jpg" },
-];
-
 export const resources = [
   {
     title: { fr: "Statuts de l'association", en: "Association bylaws", bn: "সংগঠনের গঠনতন্ত্র" } as LocaleString,

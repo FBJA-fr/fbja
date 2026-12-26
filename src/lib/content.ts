@@ -7,7 +7,7 @@ import type { NewsTopic } from "@/lib/topics";
 
 /*
  * What the pages show. Everything is written in the admin (/admin); a published change is on the site at once.
- * While a type has nothing published, its sample items are shown instead; the first published item replaces them all.
+ * While a type has nothing published, its sample items are shown instead; the first published item replaces them all. The gallery has no samples.
  * In the admin's preview (Next.js draft mode) drafts and items dated in the future show too, for that browser only.
  */
 
@@ -139,11 +139,15 @@ export async function getPressItems(): Promise<PressItem[]> {
   return items.map(({ date, title, file, link }) => ({ date, title: allLanguages(title), href: file ?? link ?? undefined }));
 }
 
-export async function getGallery(): Promise<{ caption: LocaleString; image: string }[]> {
-  const items = await rows<{ caption: LocaleString; image: string }>("galleryImage", `${byCreation}&limit=60`);
-  if (!items.length) return sample.galleryImages;
-  // A draft may not have its photo yet.
-  return items.flatMap(({ caption, image }) => (image ? [{ caption: allLanguages(caption), image }] : []));
+export type Album = { slug: string; title: LocaleString; details: LocaleString; images: string[] };
+
+/** Folders of photos, the last one added first. */
+export async function getGallery(): Promise<Album[]> {
+  const items = await rows<Album>("galleryImage", `${byCreation}&limit=60`);
+  // A draft may not have its photos yet.
+  return items.flatMap(({ slug, title, details, images }) =>
+    images?.length ? [{ slug, title: allLanguages(title), details: allLanguages(details), images }] : [],
+  );
 }
 
 export async function getResources(): Promise<{ title: LocaleString; type: string; href?: string }[]> {

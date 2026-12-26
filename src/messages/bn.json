@@ -19,6 +19,8 @@
     "events": "অনুষ্ঠান",
     "training": "প্রশিক্ষণ",
     "gallery": "গ্যালারি",
+    "galleryEmpty": "আমাদের অনুষ্ঠানের ছবি শিগগিরই এখানে প্রকাশ করা হবে।",
+    "galleryCount": "{n, number}টি ছবি",
     "resources": "রিসোর্স",
     "membership": "সদস্যপদ",
     "organisations": "সাংবাদিক সংগঠন",

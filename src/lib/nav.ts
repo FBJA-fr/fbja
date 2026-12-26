@@ -14,14 +14,14 @@ export const navGroups = [
     links: [
       { key: "news", href: "/news" },
       { key: "statements", href: "/news/statements" },
-      { key: "gallery", href: "/gallery" },
+      { key: "events", href: "/events" },
+      { key: "training", href: "/training" },
     ],
   },
   {
     key: "activities",
     links: [
-      { key: "events", href: "/events" },
-      { key: "training", href: "/training" },
+      { key: "gallery", href: "/gallery" },
       { key: "resources", href: "/resources" },
     ],
   },

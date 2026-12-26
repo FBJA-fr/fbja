@@ -46,6 +46,19 @@ test("homepage: accepts only our own photos", () => {
   assert.ok("error" in parseContent("homepage", f, media));
 });
 
+test("gallery: a folder holds more photos than the homepage", () => {
+  const f = form({ "title.en": "Iftar 2026" });
+  assert.ok("error" in parseContent("galleryImage", f, media));
+  for (let i = 0; i < 19; i++) {
+    f.append("images", `${media}${i}.jpg`);
+    f.append("hero", `${media}${i}.jpg`);
+  }
+  const result = parseContent("galleryImage", f, media);
+  assert.ok("row" in result && result.row.slug === "iftar-2026");
+  assert.equal((result.row.data.images as string[]).length, 19);
+  assert.ok("error" in parseContent("homepage", f, media));
+});
+
 test("pick: goes first, and a missing one changes nothing", () => {
   const items = ["a", "b", "c"].map((id) => ({ id }));
   const ids = (id?: string) => pickFirst(items, id).map((x) => x.id).join("");

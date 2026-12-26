@@ -7,14 +7,15 @@ export type Field = {
   required?: boolean;
   /** For "pick": the type to choose an item from. */
   from?: "news" | "statement" | "event";
+  /** For "images": the most it takes. */
+  max?: number;
 };
 
 /** `path`: where the site shows it, with the slug added when there is one. `single`: one item, opened directly instead of through a list. */
 type ContentType = { label: string; path: string; date?: string; slug?: boolean; single?: boolean; fields: Field[] };
 
 /** Hero photos until others are chosen in the admin. */
-export const defaultHero = ["/images/wide-cameras.jpg", "/images/wide-studio-mic.jpg"];
-export const maxHero = 6; // more slide buttons do not fit on a phone
+export const defaultHero = ["/images/wide-marseille-charter.jpg", "/images/wide-cameras.jpg", "/images/wide-studio-mic.jpg"];
 
 const title: Field = { name: "title", label: "Title", kind: "localized", required: true };
 
@@ -25,7 +26,7 @@ export const contentTypes = {
     path: "",
     single: true,
     fields: [
-      { name: "hero", label: "Large photos at the top", kind: "images", required: true },
+      { name: "hero", label: "Large photos at the top", kind: "images", required: true, max: 6 }, // more slide buttons do not fit on a phone
       { name: "statement", label: "Statement", kind: "pick", from: "statement" },
       { name: "news", label: "Main news, shown large", kind: "pick", from: "news" },
       { name: "event", label: "Main event, shown large", kind: "pick", from: "event" },
@@ -66,9 +67,11 @@ export const contentTypes = {
   galleryImage: {
     label: "Gallery",
     path: "/gallery",
+    slug: true,
     fields: [
-      { name: "image", label: "Photo", kind: "image", required: true },
-      { name: "caption", label: "Caption", kind: "localized" },
+      { ...title, label: "Folder name" },
+      { name: "details", label: "Place and date", kind: "localized" },
+      { name: "images", label: "Photos", kind: "images", required: true, max: 100 },
     ],
   },
   resource: {
@@ -120,7 +123,7 @@ export function parseContent(
   const { fields, date: dateLabel, slug, single } = contentType(type);
   const data: Record<string, unknown> = {};
 
-  for (const { name, label, kind, required } of fields) {
+  for (const { name, label, kind, required, max = Infinity } of fields) {
     if (kind === "localized" || kind === "localizedLong") {
       const value = { fr: text(`${name}.fr`), en: text(`${name}.en`), bn: text(`${name}.bn`) };
       if (required && !draft && !value.fr && !value.en && !value.bn) return { error: `${label}: fill in at least one language.` };
@@ -130,7 +133,7 @@ export function parseContent(
     if (kind === "images") {
       const urls = form.getAll(name).map(String);
       if (!urls.length && !draft) return { error: `${label}: add at least one.` };
-      if (urls.length > maxHero) return { error: `${label}: keep ${maxHero} at most.` };
+      if (urls.length > max) return { error: `${label}: keep ${max} at most.` };
       if (!urls.every((u) => u.startsWith(mediaUrl) || defaultHero.includes(u))) return { error: `${label}: upload the photos again.` };
       data[name] = urls;
       continue;
